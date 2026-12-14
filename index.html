@@ -19,7 +19,7 @@ body.edit #lainnya .adminbar{display:flex}
 .lainnya-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 @media(max-width:700px){.lainnya-grid{grid-template-columns:1fr}}
 .banner{aspect-ratio:16/9;border-radius:18px;border:0;cursor:pointer;color:#fff;text-align:left;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
-.banner b{font-family:'Sour Gummy',sans-serif;font-size:20px}.banner span{background:#fff;color:#111;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:800;align-self:flex-start}
+.banner b{text-shadow:0 2px 8px rgba(0,0,0,.6);font-family:'Sour Gummy',sans-serif;font-size:20px}.banner span{background:#fff;color:#111;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:800;align-self:flex-start}
 /* MODAL */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:12px;z-index:99}
 .modal.open{display:flex}.modal-box{background:#fff;border-radius:20px;max-width:600px;width:100%;padding:18px;max-height:92vh;overflow:auto}
@@ -53,9 +53,9 @@ input,select{padding:12px;border:1px solid #E2E8E7;border-radius:12px;width:100%
 
 <div class="wrap" id="produk"><h2>Pilih Snack-mu, Yuk! 🛒</h2>
 <div class="products">
-<div class="prod" onclick="openProd('Kripik Singkong Original',12000,'🍘')"><div class="img" style="background:#FFF3D6">🍘</div><div class="prod-body"><b>Kripik Singkong Original</b><p style="font-size:14px">Gurih, renyah, nagih.</p><div class="price">Rp 12.000</div></div></div>
-<div class="prod" onclick="openProd('Basreng Pedas',15000,'🌶️')"><div class="img" style="background:#FFE4E4">🌶️</div><div class="prod-body"><b>Basreng Pedas</b><p style="font-size:14px">Pedasnya pas, nggak lebay.</p><div class="price">Rp 15.000</div></div></div>
-<div class="prod" onclick="openProd('Makaroni Seblak',13000,'🍝')"><div class="img" style="background:#E6F6F3">🍝</div><div class="prod-body"><b>Makaroni Seblak</b><p style="font-size:14px">Gurih pedas, teman nugas.</p><div class="price">Rp 13.000</div></div></div>
+<div class="prod" onclick="openProd('Kripik Singkong Original',12000,'🍘')"><img src="images/kripik-singkong.webp" style="width:100%;aspect-ratio:16/11;object-fit:cover;display:block"><div class="prod-body"><b>Kripik Singkong Original</b><p style="font-size:14px">Gurih, renyah, nagih.</p><div class="price">Rp 12.000</div></div></div>
+<div class="prod" onclick="openProd('Basreng Pedas',15000,'🌶️')"><img src="images/basreng-pedas.webp" style="width:100%;aspect-ratio:16/11;object-fit:cover;display:block"><div class="prod-body"><b>Basreng Pedas</b><p style="font-size:14px">Pedasnya pas, nggak lebay.</p><div class="price">Rp 15.000</div></div></div>
+<div class="prod" onclick="openProd('Makaroni Seblak',13000,'🍝')"><img src="images/makaroni-seblak.webp" style="width:100%;aspect-ratio:16/11;object-fit:cover;display:block"><div class="prod-body"><b>Makaroni Seblak</b><p style="font-size:14px">Gurih pedas, teman nugas.</p><div class="price">Rp 13.000</div></div></div>
 </div></div>
 
 <!-- SECTION LAINNYA DARI TOKO INI -->
@@ -64,9 +64,9 @@ input,select{padding:12px;border:1px solid #E2E8E7;border-radius:12px;width:100%
 <h2 id="lainnyaTitle">Lainnya dari toko ini</h2>
 <p>Selain snack, toko ini juga punya produk & jasa lain. Klik banner untuk lihat lengkapnya.</p>
 <div class="lainnya-grid">
-<button class="banner" style="background:linear-gradient(135deg,#FF8A00,#FFC107)" onclick="openLainnya(0)"><span>Rp 75.000</span><b>Paket Hampers Lebaran</b><small>Paket • Siap kirim</small></button>
-<button class="banner" style="background:linear-gradient(135deg,#0EA5A0,#00C9A7)" onclick="openLainnya(1)"><span>Rp 5.000</span><b>Jasa Titip Jajanan Pasar</b><small>Jasa • Sameday Malang</small></button>
-<button class="banner" style="background:linear-gradient(135deg,#7C3AED,#EC4899)" onclick="openLainnya(2)"><span>Rp 45.000</span><b>Keripik Buat Reseller</b><small>Produk Lain • Grosir</small></button>
+<button class="banner" style="background:url(images/kripik-singkong.webp) center/cover" onclick="openLainnya(0)"><span>Rp 75.000</span><b>Paket Hampers Lebaran</b><small>Paket • Siap kirim</small></button>
+<button class="banner" style="background:url(images/basreng-pedas.webp) center/cover" onclick="openLainnya(1)"><span>Rp 5.000</span><b>Jasa Titip Jajanan Pasar</b><small>Jasa • Sameday Malang</small></button>
+<button class="banner" style="background:url(images/makaroni-seblak.webp) center/cover" onclick="openLainnya(2)"><span>Rp 45.000</span><b>Keripik Buat Reseller</b><small>Produk Lain • Grosir</small></button>
 </div>
 </div></section>
 
