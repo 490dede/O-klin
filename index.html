@@ -89,6 +89,20 @@ body.edit-lainnya .adminbar-lainnya,body.edit-lainnya .toolbar-lainnya,body.edit
 #modalLainnya [contenteditable]{outline:none;border:1px dashed transparent;border-radius:10px;padding:4px}
 body.edit-lainnya #modalLainnya [contenteditable]{border-color:#FFD166;background:#FFFEF5}
 .btn-edit-toggle{position:fixed;bottom:14px;right:14px;z-index:200;background:#111;color:#fff;border:0;padding:10px 14px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:700}
+
+/* TAMBAHAN LAINNYA - QUILL */
+#toolbarLainnya{display:none}
+body.edit-lainnya #toolbarLainnya{display:block}
+#editorWrapLainnya{display:none}
+body.edit-lainnya #editorWrapLainnya{display:block}
+#lainnyaDescView{display:block}
+body.edit-lainnya #lainnyaDescView{display:none}
+#lainnyaJudulView{display:block}
+body.edit-lainnya #lainnyaJudulView{display:none}
+#editorLainnya{background:#fff;border:1px solid #ddd;border-radius:0 0 12px 12px;min-height:160px}
+#toolbarLainnya{border:1px solid #ddd;border-radius:12px 12px 0 0;background:#fafafa}
+#toolbarLainnya .ql-formats{margin-right:10px}
+.quill-hint{font-size:13px;color:#888;margin:6px 0}
 </style></head>
 <body>
 <button class='btn-edit-toggle' onclick="document.body.classList.toggle('edit-lainnya');this.textContent=document.body.classList.contains('edit-lainnya')?'Mode Pembeli':'Mode Edit'">Mode Edit</button>
@@ -231,16 +245,23 @@ function checkout(){
 let _vc=false;window.addEventListener('scroll',()=>{if(_vc)return;if((window.scrollY+window.innerHeight)>document.body.scrollHeight*0.5){_vc=true;try{fbq('track','ViewContent',{content_name:'Kripzz Landing Page',content_type:'product'});}catch(e){}}},{passive:true});renderProducts();renderCart();
 </script>
 
-<!-- TAMBAHAN LAINNYA - MODAL BARU -->
+<!-- TAMBAHAN LAINNYA - MODAL BARU (QUILL) -->
 <div class='modal' id='modalLainnya'><div class='modal-box'>
 <button class='btn2' style='float:right' onclick='closeModalLainnya()'>Tutup</button>
 <div class='edit-only-lainnya'><input type='file' accept='image/*' onchange='uploadImgLainnya(event)'><input id='ytInputLainnya' placeholder='Paste link YouTube'><button class='btn2' onclick='setYTLainnya()'>Pasang YouTube</button></div>
 <div class='galeri-lainnya' id='galeriLainnya'><img src='images/hero-1x1.webp' alt='Lainnya'></div>
 <div class='thumbs-lainnya'><button onclick="setGaleriLainnya('images/hero-1x1.webp')">Gambar 1</button><button onclick="setGaleriLainnya('images/pain-paket.webp')">Gambar 2</button><button onclick="setGaleriLainnya('images/solusi-bayar.webp')">Gambar 3</button></div>
 <div class='yt-lainnya'><iframe id='ytFrameLainnya' src='https://www.youtube.com/embed/dQw4w9WgXcQ' allowfullscreen></iframe></div>
-<div class='toolbar-lainnya'><button onclick="document.execCommand('bold')">B</button><button onclick="document.execCommand('italic')">I</button><button onclick="document.execCommand('underline')">U</button></div>
-<h2 id='lainnyaJudul' contenteditable='true'>Paket Hampers Lebaran</h2>
-<div id='lainnyaDesc' contenteditable='true' style='line-height:1.7;color:#444'>Isi hampers: 3 snack best seller + kartu ucapan + box cantik. Cocok buat kirim ke keluarga / klien. Stok terbatas, pesan H-3.</div>
+<div class='edit-only-lainnya' style='margin-top:10px'><label style='width:100%'>Judul (Mode Edit)<input id='lainnyaJudulInput' value='Paket Hampers Lebaran' oninput="document.getElementById('lainnyaJudulView').textContent=this.value"></label></div>
+<h2 id='lainnyaJudulView'>Paket Hampers Lebaran</h2>
+<div id='toolbarLainnya'>
+<span class='ql-formats'><select class='ql-header'><option selected></option><option value='2'></option><option value='3'></option></select><button class='ql-bold'></button><button class='ql-italic'></button><button class='ql-underline'></button><button class='ql-strike'></button></span>
+<span class='ql-formats'><button class='ql-list' value='ordered'></button><button class='ql-list' value='bullet'></button><button class='ql-align' value=''></button><button class='ql-align' value='center'></button><button class='ql-align' value='right'></button></span>
+<span class='ql-formats'><button class='ql-link'></button><button class='ql-image'></button><button class='ql-video'></button><select class='ql-color'></select><select class='ql-background'></select></span>
+<span class='ql-formats'><button class='ql-clean'></button></span>
+</div>
+<div id='editorWrapLainnya'><div id='editorLainnya'></div><p class='quill-hint'>Quill Editor — tombol Link untuk sisip link, tombol Gambar untuk sisip gambar via link, atau pakai tombol di bawah untuk upload gambar dari HP. Di Mode Pembeli, editor ini tersembunyi, pembeli hanya lihat hasil jadinya.</p><div class='edit-only-lainnya' style='display:flex'><input type='file' accept='image/*' onchange='insertImageToQuill(event)'><button class='btn2' onclick='saveLainnya()'>Simpan Deskripsi</button></div></div>
+<div id='lainnyaDescView' style='line-height:1.7;color:#444'>Isi hampers: 3 snack best seller + kartu ucapan + box cantik.</div>
 <p>Harga: Rp <input id='lainnyaHarga' type='number' value='75000' style='width:130px;display:inline-block'></p>
 <div class='qty'><button onclick='chgQtyLainnya(-1)'>-</button><b id='qtyLainnya'>1</b><button onclick='chgQtyLainnya(1)'>+</button></div>
 <div class='share-row'><button onclick="shareLainnya('wa')">Share WA</button><button onclick="shareLainnya('fb')">Share Facebook</button><button onclick="shareLainnya('x')">Share X</button><button onclick='copyLinkLainnya()'>Copy Link</button></div>
@@ -252,23 +273,29 @@ let _vc=false;window.addEventListener('scroll',()=>{if(_vc)return;if((window.scr
 </div></div>
 
 <script>
-/* TAMBAHAN LAINNYA - JS BARU SAJA */
-var DATA_LAINNYA=[{name:'Paket Hampers Lebaran',price:75000,img:'images/hero-1x1.webp',desc:'Isi hampers: 3 snack best seller + kartu ucapan + box cantik.'},{name:'Jasa Titip Jajanan Pasar',price:5000,img:'images/pain-paket.webp',desc:'Titip jajan pasar pagi, diantar sameday Malang. Minimal order Rp 20.000.'},{name:'Keripik Buat Reseller',price:45000,img:'images/solusi-bayar.webp',desc:'Harga grosir untuk reseller. Minimal 10 pcs. Dapat foto produk + caption jualan.'}];
+/* TAMBAHAN LAINNYA - JS BARU (QUILL) */
+var DATA_LAINNYA=[{name:'Paket Hampers Lebaran',price:75000,img:'images/hero-1x1.webp',desc:'Isi hampers: 3 snack best seller + kartu ucapan + box cantik.',descHtml:'<p>Isi hampers: <b>3 snack best seller</b> + kartu ucapan + box cantik. Cocok buat kirim ke keluarga / klien.</p><p>Stok terbatas, pesan H-3. <a href="https://wa.me/">Chat admin untuk cek stok</a></p>'},{name:'Jasa Titip Jajanan Pasar',price:5000,img:'images/pain-paket.webp',desc:'Titip jajan pasar pagi, diantar sameday Malang.',descHtml:'<p>Titip jajan pasar pagi, diantar <b>sameday Malang</b>. Minimal order Rp 20.000.</p><p>List jajan bisa chat admin dulu.</p>'},{name:'Keripik Buat Reseller',price:45000,img:'images/solusi-bayar.webp',desc:'Harga grosir untuk reseller. Minimal 10 pcs.',descHtml:'<p>Harga grosir untuk reseller. Minimal <b>10 pcs</b>. Dapat foto produk + caption jualan.</p><p>Cocok buat mulai jualan tanpa stok besar.</p>'}];
 var curLainnya={idx:0,qty:1};
+var quillLainnya=null;var quillPromiseLainnya=null;
 function applyLainnya(){var bg=document.getElementById('cBgLainnya').value;var f=document.getElementById('cFontLainnya').value;var s=document.getElementById('cSizeLainnya').value;var inn=document.querySelector('#lainnya>div');if(inn)inn.style.background=bg;var t=document.getElementById('lainnyaTitle');if(t){t.style.fontFamily=f;t.style.fontSize=s+'px';}document.getElementById('cSizeValLainnya').textContent=s+'px';}
 function saveTampilanLainnya(){alert('Tampilan tersimpan di preview. Untuk permanen, ubah --warna-bg-lainnya / --font-judul-lainnya / --size-judul-lainnya di CSS TAMBAHAN LAINNYA.');}
-function openLainnya(i){var d=DATA_LAINNYA[i];curLainnya={idx:i,qty:1};document.getElementById('lainnyaJudul').textContent=d.name;document.getElementById('lainnyaDesc').textContent=d.desc;document.getElementById('lainnyaHarga').value=d.price;document.getElementById('galeriLainnya').innerHTML='<img src="'+d.img+'">';document.getElementById('qtyLainnya').textContent=1;updateTotalLainnya();document.getElementById('modalLainnya').classList.add('open');}
-function closeModalLainnya(){document.getElementById('modalLainnya').classList.remove('open');}
+function ensureQuillLainnya(){if(window.Quill)return Promise.resolve();if(quillPromiseLainnya)return quillPromiseLainnya;quillPromiseLainnya=new Promise(function(res,rej){var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.quilljs.com/1.3.6/quill.snow.css';document.head.appendChild(l);var s=document.createElement('script');s.src='https://cdn.quilljs.com/1.3.6/quill.min.js';s.onload=function(){res()};s.onerror=function(){rej()};document.head.appendChild(s);});return quillPromiseLainnya;}
+function syncQuillToView(){try{if(quillLainnya){var html=quillLainnya.root.innerHTML;document.getElementById('lainnyaDescView').innerHTML=html;var d=DATA_LAINNYA[curLainnya.idx];d.descHtml=html;d.desc=quillLainnya.getText().trim();}var ti=document.getElementById('lainnyaJudulInput');if(ti){document.getElementById('lainnyaJudulView').textContent=ti.value;DATA_LAINNYA[curLainnya.idx].name=ti.value;}}catch(e){}}
+function saveLainnya(){syncQuillToView();alert('Deskripsi tersimpan di preview ini. Untuk permanen, copy HTML dari editor ke DATA_LAINNYA -> descHtml di kode.');}
+function openLainnya(i){var d=DATA_LAINNYA[i];curLainnya={idx:i,qty:1};document.getElementById('lainnyaJudulView').textContent=d.name;var ti=document.getElementById('lainnyaJudulInput');if(ti)ti.value=d.name;document.getElementById('lainnyaDescView').innerHTML=d.descHtml||d.desc;document.getElementById('lainnyaHarga').value=d.price;document.getElementById('galeriLainnya').innerHTML='<img src="'+d.img+'">';document.getElementById('qtyLainnya').textContent=1;updateTotalLainnya();document.getElementById('modalLainnya').classList.add('open');ensureQuillLainnya().then(function(){if(!quillLainnya){quillLainnya=new Quill('#editorLainnya',{theme:'snow',modules:{toolbar:'#toolbarLainnya'}});quillLainnya.on('text-change',function(){syncQuillToView();});}quillLainnya.root.innerHTML=d.descHtml||d.desc;}).catch(function(){});}
+function closeModalLainnya(){syncQuillToView();document.getElementById('modalLainnya').classList.remove('open');}
 function setGaleriLainnya(src){document.getElementById('galeriLainnya').innerHTML='<img src="'+src+'">';}
 function uploadImgLainnya(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){document.getElementById('galeriLainnya').innerHTML='<img src="'+e.target.result+'">';};r.readAsDataURL(f);}
+function insertImageToQuill(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){ensureQuillLainnya().then(function(){if(!quillLainnya)return;var range=quillLainnya.getSelection(true);quillLainnya.insertEmbed(range?range.index:0,'image',e.target.result);syncQuillToView();});};r.readAsDataURL(f);}
 function setYTLainnya(){var v=document.getElementById('ytInputLainnya').value||'';var id=v;if(v.indexOf('v=')>-1)id=v.split('v=')[1].split('&')[0];else if(v.indexOf('youtu.be/')>-1)id=v.split('youtu.be/')[1].split('?')[0];if(id)document.getElementById('ytFrameLainnya').src='https://www.youtube.com/embed/'+id;}
 function chgQtyLainnya(d){curLainnya.qty=Math.max(1,curLainnya.qty+d);document.getElementById('qtyLainnya').textContent=curLainnya.qty;updateTotalLainnya();}
 function updateTotalLainnya(){var h=parseInt(document.getElementById('lainnyaHarga').value||0);document.getElementById('totalLainnya').textContent='Rp '+(h*curLainnya.qty).toLocaleString('id-ID');}
 document.getElementById('lainnyaHarga').addEventListener('input',updateTotalLainnya);
-function addLainnyaToCart(){var h=parseInt(document.getElementById('lainnyaHarga').value||0);var n=document.getElementById('lainnyaJudul').textContent;try{var nid=1000+curLainnya.idx;var ex=PRODUCTS.find(function(x){return x.id===nid});if(!ex){PRODUCTS.push({id:nid,name:n,price:h,desc:document.getElementById('lainnyaDesc').textContent,img:DATA_LAINNYA[curLainnya.idx].img});}else{ex.name=n;ex.price=h;}cart[nid]=(cart[nid]||0)+curLainnya.qty;renderCart();}catch(e){}closeModalLainnya();}
+function addLainnyaToCart(){syncQuillToView();var h=parseInt(document.getElementById('lainnyaHarga').value||0);var n=document.getElementById('lainnyaJudulView').textContent;try{var nid=1000+curLainnya.idx;var ex=PRODUCTS.find(function(x){return x.id===nid});var plain=document.getElementById('lainnyaDescView').textContent;if(!ex){PRODUCTS.push({id:nid,name:n,price:h,desc:plain,img:DATA_LAINNYA[curLainnya.idx].img});}else{ex.name=n;ex.price=h;ex.desc=plain;}cart[nid]=(cart[nid]||0)+curLainnya.qty;renderCart();}catch(e){}closeModalLainnya();}
 function checkoutLainnya(){addLainnyaToCart();}
-function shareLainnya(via){var t=document.getElementById('lainnyaJudul').textContent;var url=location.href.split('?')[0].split('#')[0];if(via==='wa')window.open('https://wa.me/?text='+encodeURIComponent(t+' - '+url),'_blank');else if(via==='fb')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank');else if(via==='x')window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(url),'_blank');}
+function shareLainnya(via){var t=document.getElementById('lainnyaJudulView').textContent;var url=location.href.split('?')[0].split('#')[0];if(via==='wa')window.open('https://wa.me/?text='+encodeURIComponent(t+' - '+url),'_blank');else if(via==='fb')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank');else if(via==='x')window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(url),'_blank');}
 function copyLinkLainnya(){navigator.clipboard.writeText(location.href.split('?')[0].split('#')[0]);alert('Link tersalin!');}
 try{applyLainnya();}catch(e){}
 </script>
+
 </body></html>
