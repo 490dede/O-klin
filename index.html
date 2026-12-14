@@ -1,129 +1,274 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kripzz - Laper? Ngemil Dulu Aja, Yuk!</title>
-<link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<!-- EDIT DI SINI: WA_NUMBER, PIXEL, WARNA, FONT -->
-<script>const WA_NUMBER="6281234567890"; const PIXEL_ID=""; const CONFIG={lainnyaBg:"#FFF7E6",lainnyaFont:"'Sour Gummy',sans-serif",lainnyaSize:32};</script>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kripzz - Toko Snack Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script>window.META_PIXEL_ID="GANTI_ID_PIXEL_KAMU";if(window.META_PIXEL_ID!=="GANTI_ID_PIXEL_KAMU"){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",window.META_PIXEL_ID);fbq("track","PageView");}else{window.fbq=window.fbq||function(){};}</script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Nunito',sans-serif;color:#1A2A28;background:#fff}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.badge{display:inline-block;background:#E6F6F3;color:#0B7A75;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em}
-h1{font-family:'Sour Gummy',sans-serif;font-size:54px;line-height:.95;margin:14px 0}h2{font-family:'Sour Gummy',sans-serif;font-size:34px;margin:10px 0}p{line-height:1.65;color:#4A5A57}
-.btn{background:#0EA5A0;color:#fff;border:0;padding:15px 18px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;font-family:'Sour Gummy',sans-serif;font-size:18px}
-.btn2{background:#fff;border:1px solid #ddd;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{border:1px solid #EAF0EE;border-radius:20px;padding:16px;background:#fff}
-.products{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.prod{border:1px solid #EAF0EE;border-radius:18px;overflow:hidden;cursor:pointer;background:#fff}.prod .img{aspect-ratio:16/11;display:flex;align-items:center;justify-content:center;font-size:60px}.prod-body{padding:14px}.price{font-weight:800;color:#0B7A75}
-@media(max-width:700px){h1{font-size:40px}.grid2,.products{grid-template-columns:1fr 1fr}}
-/* LAINNYA */
-#lainnya{padding:44px 0}
-#lainnya .adminbar{display:none;gap:8px;flex-wrap:wrap;align-items:center;background:#111;color:#fff;padding:12px;border-radius:14px;margin-bottom:14px}
-body.edit #lainnya .adminbar{display:flex}
-.lainnya-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+:root{
+  --font-judul: 'Sour Gummy', sans-serif;
+  --font-teks: 'Nunito', sans-serif;
+  --size-judul-hero: 62px;
+  --size-judul-section: 34px;
+  --size-subjudul: 25px;
+  --size-teks: 19px;
+  --size-teks-kecil: 16px;
+  --font-bubble: 'Nunito', sans-serif;
+  --size-bubble: 19px;
+  --font-tombol-cta: 'Poppins', sans-serif;
+  --size-tombol-cta: 23px;
+  --size-pilihan: 20px;
+  --size-totalan: 20px;
+  --jarak-totalan: 17px;
+  /* TEKS DESKRIPSI UMUM - semua paragraf deskripsi pakai ini */
+  --font-deskripsi: 'Nunito', sans-serif;
+  --size-deskripsi: 21px;
+  /* DESKRIPSI HOOK - teks pendek di bawah gambar hook */
+  --font-deskripsi-hook: 'Nunito', sans-serif;
+  --size-deskripsi-hook: 17px;
+}
+/*
+@font-face{ font-family: 'Spooky Pumpkins'; src: url('fonts/spooky-pumpkins.ttf') format('truetype'); }
+*/
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-teks);font-size:var(--size-teks);background:#FFFFFF;color:#222}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px}
+.badge{display:inline-block;background:#FFF1D6;border:1px solid #FFE0A8;padding:6px 12px;border-radius:999px;font-size:var(--size-bubble);font-weight:700;font-family:var(--font-bubble)}
+h1{font-family:var(--font-judul);font-size:var(--size-judul-hero);line-height:1.05;margin:14px 0}
+h2{font-family:var(--font-judul);font-size:var(--size-judul-section);line-height:1.15;margin:10px 0}
+h3{font-family:var(--font-judul);font-size:var(--size-subjudul)}
+p{line-height:1.6;color:#444;font-family:var(--font-deskripsi);font-size:var(--size-deskripsi)}.muted{color:#666}
+img{max-width:100%;border-radius:18px;display:block}
+.hero-img{margin:16px 0}
+.pill{display:inline-block;background:#FFF4E0;border:1px solid #FFE0A8;padding:8px 14px;border-radius:999px;margin:4px 4px 0 0;font-size:var(--size-bubble);font-family:var(--font-bubble);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid #eee;border-radius:18px;padding:14px;background:#fff}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.chip{display:inline-block;background:#F3F3F3;padding:7px 12px;border-radius:999px;margin:3px;font-size:var(--size-bubble);font-family:var(--font-bubble);font-weight:600}
+.testi{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.testi figure{min-width:280px;scroll-snap-align:start;margin:0}.testi img{aspect-ratio:9/16;object-fit:cover}
+.products{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){h1{font-size:38px}.grid2{grid-template-columns:1fr}.products{grid-template-columns:1fr 1fr}}
+.prod{border:1px solid #eee;border-radius:16px;overflow:hidden;cursor:pointer;background:#fff}.prod img{aspect-ratio:16/9;object-fit:cover;border-radius:0}.prod-body{padding:12px}.price{font-weight:800;color:#E85D04}
+.btn{background:#FF7A00;color:#fff;border:0;padding:16px 18px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;font-family:var(--font-tombol-cta);font-size:var(--size-tombol-cta)}
+.btn2{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:999px;cursor:pointer;font-family:var(--font-bubble);font-size:var(--size-bubble)}
+input,select{padding:12px;border:1px solid #ddd;border-radius:12px;width:100%;font-family:var(--font-teks)}
+label{font-size:var(--size-pilihan);font-weight:700;display:block}
+#ship,#pay,#promo{font-size:var(--size-pilihan);padding:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modal-box{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:16px;max-height:90vh;overflow:auto}
+.qty{display:flex;gap:8px;align-items:center}.qty button{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px}
+.cart-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #eee}
+#totals{display:grid;gap:var(--jarak-totalan);font-size:var(--size-totalan);line-height:1.7;margin:14px 0;padding:14px 0;border-top:1px solid #eee;border-bottom:1px solid #eee}
+#totals b{font-size:18px}
+.small{font-size:var(--size-teks-kecil);color:#888}
+/* HOOK GALLERY - gambar hook 1,2,3 + deskripsi pendeknya */
+.hook-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.hook-item{margin:0}
+.hook-item img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.hook-desc{font-family:var(--font-deskripsi-hook);font-size:var(--size-deskripsi-hook);line-height:1.6;color:#444;margin:8px 0 0;text-align:center}
+@media(max-width:700px){.hook-gallery{grid-template-columns:1fr}}
+
+/* TAMBAHAN LAINNYA - HANYA TAMBAHAN, KODE LAMA TIDAK DIUBAH */
+:root{--warna-bg-lainnya:#FFF7E6;--font-judul-lainnya:'Sour Gummy',sans-serif;--size-judul-lainnya:36px}
+#lainnya h2{font-family:var(--font-judul-lainnya);font-size:var(--size-judul-lainnya)}
+.lainnya-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 @media(max-width:700px){.lainnya-grid{grid-template-columns:1fr}}
-.banner{aspect-ratio:16/9;border-radius:18px;border:0;cursor:pointer;color:#fff;text-align:left;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
-.banner b{text-shadow:0 2px 8px rgba(0,0,0,.6);font-family:'Sour Gummy',sans-serif;font-size:20px}.banner span{background:#fff;color:#111;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:800;align-self:flex-start}
-/* MODAL */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:12px;z-index:99}
-.modal.open{display:flex}.modal-box{background:#fff;border-radius:20px;max-width:600px;width:100%;padding:18px;max-height:92vh;overflow:auto}
-.gallery{aspect-ratio:16/9;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:80px;background:#FFF3D6}
-.thumbs{display:flex;gap:8px;margin:8px 0}.thumbs button{width:56px;height:40px;border-radius:10px;border:1px solid #ddd;cursor:pointer;font-size:22px}
-.yt{position:relative;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden;margin:10px 0}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.toolbar{display:none;gap:6px;flex-wrap:wrap;margin:8px 0}body.edit .toolbar,body.edit .edit-only{display:flex}
-.edit-only{display:none;gap:8px;flex-wrap:wrap}.edit-only input{padding:10px;border:1px solid #ddd;border-radius:12px;flex:1}
-.toolbar button{padding:8px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:800}
-[contenteditable]{outline:none;border:1px dashed transparent;border-radius:10px;padding:4px}body.edit [contenteditable]{border-color:#FFD166;background:#FFFEF5}
-.qty{display:flex;gap:10px;align-items:center}.qty button{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:18px}
-.share{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.share button{border:1px solid #D9EDE9;background:#EFFAF8;padding:9px 12px;border-radius:999px;font-weight:700;cursor:pointer}
-input,select{padding:12px;border:1px solid #E2E8E7;border-radius:12px;width:100%}
-.cart-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee}
-.edit-toggle{position:fixed;bottom:14px;right:14px;z-index:100;background:#111;color:#fff;border:0;padding:10px 14px;border-radius:999px;cursor:pointer;font-size:12px}
+.banner-lainnya{aspect-ratio:16/9;border:0;border-radius:18px;cursor:pointer;color:#fff;text-align:left;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.banner-lainnya::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.banner-lainnya>*{position:relative;z-index:1}
+.banner-lainnya b{font-family:var(--font-judul-lainnya);font-size:20px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.banner-lainnya span{background:#fff;color:#111;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:800;align-self:flex-start}
+.adminbar-lainnya{display:none;gap:8px;flex-wrap:wrap;align-items:center;background:#111;color:#fff;padding:12px;border-radius:14px;margin-bottom:14px}
+body.edit-lainnya .adminbar-lainnya,body.edit-lainnya .toolbar-lainnya,body.edit-lainnya .edit-only-lainnya{display:flex}
+.toolbar-lainnya{display:none;gap:6px;flex-wrap:wrap;margin:8px 0}
+.toolbar-lainnya button{padding:8px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:800}
+.edit-only-lainnya{display:none;gap:8px;flex-wrap:wrap}
+.edit-only-lainnya input{padding:10px;border:1px solid #ddd;border-radius:12px;flex:1}
+.galeri-lainnya{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#FFF3D6}
+.galeri-lainnya img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.thumbs-lainnya{display:flex;gap:8px;margin:8px 0}
+.thumbs-lainnya button{width:56px;height:40px;border-radius:10px;border:1px solid #ddd;cursor:pointer;background:#fff}
+.yt-lainnya{position:relative;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden;margin:10px 0}
+.yt-lainnya iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#modalLainnya [contenteditable]{outline:none;border:1px dashed transparent;border-radius:10px;padding:4px}
+body.edit-lainnya #modalLainnya [contenteditable]{border-color:#FFD166;background:#FFFEF5}
+.btn-edit-toggle{position:fixed;bottom:14px;right:14px;z-index:200;background:#111;color:#fff;border:0;padding:10px 14px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:700}
 </style></head>
 <body>
-<button class="edit-toggle" onclick="document.body.classList.toggle('edit');this.textContent=document.body.classList.contains('edit')?'Mode Pembeli':'Mode Edit'">Mode Edit</button>
-
-<div class="wrap" style="padding:44px 20px">
-<span class="badge">TOKO SNACK • 100% ONLINE</span>
-<h1>Laper? Ngemil Dulu Aja, Yuk!</h1>
-<p>Snack enak, harga anak kos friendly. Kamu pesan, kami kirim sampai depan rumah.</p>
-<button class="btn" onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">Lihat Snack-mu 🛒</button>
-<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge">Snack Sehat</span><span class="badge">Kirim Cepat</span><span class="badge">Harga Anak Kos</span></div>
+<button class='btn-edit-toggle' onclick="document.body.classList.toggle('edit-lainnya');this.textContent=document.body.classList.contains('edit-lainnya')?'Mode Pembeli':'Mode Edit'">Mode Edit</button>
+<div class="wrap">
+<span class="badge">✦ TOKO SNACK ONLINE ✦ 100% ONLINE, NO RIBET-RIBET</span>
+<h1>Laper?<br>Ngemil Dulu<br>Aja, Yuk!</h1>
+<!-- ===== GAMBAR HOOK - TAMBAH DI SINI ===== -->
+<!-- Gambar Hook 1 sudah ada. Untuk tambah Hook 2 / 3, copy 1 blok <figure> di bawah ini, paste di bawahnya, ganti nama file + teksnya -->
+<div class="hook-gallery">
+  <figure class="hook-item">
+    <img src="images/hero-1x1.webp" alt="Kripzz">
+    <p class="hook-desc">Snack sehat, harga anak kos. Stok dapur aman, ngemil tenang.</p>
+  </figure>
+  <!-- CONTOH HOOK 2 - hapus tanda <!-- dan --> kalau mau dipakai, atau copy blok ini -->
+  <!--
+  <figure class="hook-item">
+    <img src="images/hook-2.webp" alt="Hook 2">
+    <p class="hook-desc">[ISI DESKRIPSI PENDEK HOOK 2 DI SINI]</p>
+  </figure>
+  -->
+  <!-- CONTOH HOOK 3 - copy blok di atas untuk Hook 3 -->
+  <!--
+  <figure class="hook-item">
+    <img src="images/hook-3.webp" alt="Hook 3">
+    <p class="hook-desc">[ISI DESKRIPSI PENDEK HOOK 3 DI SINI]</p>
+  </figure>
+  -->
+</div>
+<!-- ===== AKHIR GAMBAR HOOK ===== -->
+<p>Di Kripzz, snack sehat tapi murah semua kumpul. Ada krupuk, kripik buah, makaroni, sampai brownies kering. Cocok buat stok dapur, temen belajar, atau temen nonton drakor. Kamu pesan, kami yang kirimin sampai depan rumah.</p>
+<div><span class="pill">💰 Harga Anak Kos Friendly</span><span class="pill">🥦 Snack Sehat</span><span class="pill">📦 Produk Baru Terus Nongol</span></div>
+<p class="small">Pesan Online • Dikirim Ke Rumah • Halal • Stok Update Tiap Minggu<br>Krupuk • Kripik Buah • Makaroni • Brownies • + Banyak Lagi</p>
+<p>Scroll ke bawah, kita cerita dulu ya 👇</p>
 </div>
 
-<div class="wrap"><h2>Relate Nggak?</h2><div class="grid2"><div class="card">😩 Laper tengah malam, warung tutup.</div><div class="card">💸 Jajan di luar mahal, isinya dikit.</div><div class="card">📦 Mau kirim ke temen, ribet packing.</div><div class="card">🤔 Bingung cari snack sehat buat anak.</div></div></div>
+<div class="wrap"><span class="badge">RELATE NGGAK? 🤔</span><h2>Pernah Gini Juga Nggak Sih?</h2><p>Ngemil itu harusnya seneng, bukan was-was. Tapi jujur aja, ini yang sering bikin kita mikir 2x sebelum checkout snack online...</p>
+<div class="grid2"><div class="card"><img src="images/pain-higienis.webp"><h3>Duh, Snack-nya Higienis Nggak Ya?</h3><p>Beli snack online tuh deg-degan. Kemasannya rapat nggak? Dibuatnya bersih nggak? Jangan sampai udah murah, eh malah melempem, kotor, atau bikin perut nggak enak. Apalagi buat anak & keluarga di rumah.</p><span class="chip">Takut nggak higienis • Takut melempem</span></div>
+<div class="card"><img src="images/pain-paket.webp"><h3>Paketnya Aman Sampai Rumah Nggak Ya?</h3><p>Udah semangat checkout, eh paket datang penyok, isinya remuk, atau malah nyasar. Belum lagi ribet harus keluar rumah, nunggu kurir, dan nggak tahu paketnya dipacking beneran aman apa nggak.</p><span class="chip">Takut paket remuk • Takut ribet nungguin kurir</span></div></div>
+<p>Tenang, di Kripzz semua rasa was-was itu kita beresin. Lanjut ke bawah ya 👇<br><span class="small">Catatan: Kripzz adalah toko online yang menjual produk sebagai distributor berbagai produsen. Kemasan produk tetap asli dari produsen.</span></p></div>
 
-<div class="wrap"><h2>Solusinya di Kripzz ✨</h2><div class="grid2"><div class="card"><b>Harga Anak Kos Friendly</b><p>Mulai Rp 12.000, kenyang tanpa bikin dompet nangis.</p></div><div class="card"><b>Snack Sehat</b><p>Dipilih yang higienis, bukan asal murah.</p></div><div class="card"><b>Kirim Cepat</b><p>Sameday Malang, JNE / JNT / SPX / Lion untuk luar kota.</p></div><div class="card"><b>Bayar Gampang</b><p>QRIS, E-Wallet, Transfer. Konfirmasi lewat WA.</p></div></div></div>
+<div class="wrap"><span class="badge">SOLUSINYA DI KRIPZZ ✨</span><h2>Pesan Gampang, Bayar Gampang, Sampai Cepat.</h2><p>Udah nggak ada lagi drama was-was. Di Kripzz, semuanya kita bikin semudah jajan di warung sebelah.</p>
+<img src="images/solusi-bayar.webp">
+<h3>Kirimnya Ngebut, Pilihannya Banyak</h3><p>Buat kamu di Kota Malang, bisa SAME DAY — pesan hari ini, snack sampai hari ini juga. Buat luar kota, aman via ekspedisi: JNE, J&T, SPX / Shopee Express, Lion Parcel, dan ekspedisi lainnya. Semua dipacking rapat + bubble wrap biar nggak remuk di jalan.</p>
+<div><span class="chip">SAME DAY • Malang Kota</span><span class="chip">JNE</span><span class="chip">J&T</span><span class="chip">SPX</span><span class="chip">Lion Parcel</span><span class="chip">+ Lainnya</span></div>
+<h3>Bayarnya Bebas, Nggak Ribet</h3><p>Tinggal pilih yang paling enak buat kamu: QRIS — scan langsung beres, E-Wallet — DANA / OVO / GoPay / ShopeePay, Transfer Bank — tinggal transfer, kirim bukti, beres. Nggak perlu ribet, nggak perlu keluar rumah buat bayar.</p>
+<div><span class="chip">QRIS</span><span class="chip">E-Wallet</span><span class="chip">Transfer Bank</span></div>
+<p><b>"Pilih snack, pilih jumlah sekalian pilih cara bayarnya dan pengiriman, konfirmasi WA Admin sekalian bayar, tunggu di rumah. Udah, segampang itu".</b></p></div>
 
-<div class="wrap" id="produk"><h2>Pilih Snack-mu, Yuk! 🛒</h2>
-<div class="products">
-<div class="prod" onclick="openProd('Kripik Singkong Original',12000,'🍘')"><img src="images/kripik-singkong.webp" style="width:100%;aspect-ratio:16/11;object-fit:cover;display:block"><div class="prod-body"><b>Kripik Singkong Original</b><p style="font-size:14px">Gurih, renyah, nagih.</p><div class="price">Rp 12.000</div></div></div>
-<div class="prod" onclick="openProd('Basreng Pedas',15000,'🌶️')"><img src="images/basreng-pedas.webp" style="width:100%;aspect-ratio:16/11;object-fit:cover;display:block"><div class="prod-body"><b>Basreng Pedas</b><p style="font-size:14px">Pedasnya pas, nggak lebay.</p><div class="price">Rp 15.000</div></div></div>
-<div class="prod" onclick="openProd('Makaroni Seblak',13000,'🍝')"><img src="images/makaroni-seblak.webp" style="width:100%;aspect-ratio:16/11;object-fit:cover;display:block"><div class="prod-body"><b>Makaroni Seblak</b><p style="font-size:14px">Gurih pedas, teman nugas.</p><div class="price">Rp 13.000</div></div></div>
-</div></div>
+<div class="wrap"><span class="badge">KATA MEREKA 💬</span><h2>Kata Mereka Yang Udah Jajan di Kripzz</h2><p>Bukan kata kita, tapi kata chat mereka ke Admin. Geser untuk lihat semua.</p>
+<div class="testi" id="testi">
+<figure><img src="images/testi-1.webp"><figcaption>Rina - Malang - Kripik renyah nagih</figcaption></figure>
+<figure><img src="images/testi-2.webp"><figcaption>Dimas - Sameday Malang super cepat</figcaption></figure>
+<figure><img src="images/testi-3.webp"><figcaption>Bu Sari - Krupuk higienis, anak suka</figcaption></figure>
+<figure><img src="images/testi-4.webp"><figcaption>Aulia - Pesan ulang kedua kali</figcaption></figure>
+<figure><img src="images/testi-5.webp"><figcaption>Fajar - Bayar QRIS gampang</figcaption></figure>
+<figure><img src="images/testi-6.webp"><figcaption>Nia - Paket J&T aman</figcaption></figure>
+<figure><img src="images/testi-7.webp"><figcaption>Intan - Harga murah anak kos</figcaption></figure>
+</div>
+<button class="btn2" onclick="document.getElementById('testi').scrollBy({left:-300,behavior:'smooth'})">← Prev</button>
+<button class="btn2" onclick="document.getElementById('testi').scrollBy({left:300,behavior:'smooth'})">Next →</button>
+</div>
 
-<!-- SECTION LAINNYA DARI TOKO INI -->
-<section id="lainnya"><div class="wrap">
-<div class="adminbar"><b>KUSTOM SECTION</b><button class="btn2" onclick="saveTampilan()">Simpan tampilan</button><label>Warna background <input type="color" id="cBg" value="#FFF7E6" onchange="applyLainnya()"></label><label>Font judul <select id="cFont" onchange="applyLainnya()"><option value="'Sour Gummy',sans-serif">Sour Gummy</option><option value="'Nunito',sans-serif">Nunito</option><option value="Poppins,sans-serif">Poppins</option><option value="Fredoka,sans-serif">Fredoka</option></select></label><label>Ukuran <input type="range" id="cSize" min="20" max="48" value="32" oninput="applyLainnya()"> <span id="cSizeVal">32px</span></label></div>
-<h2 id="lainnyaTitle">Lainnya dari toko ini</h2>
+<div class="wrap" style="background:#FFF7E6;border-radius:24px"><h2>Pilih Snack-mu, Yuk! 🛒</h2><p>Semua produk di bawah ini bisa kamu isi / tambah sendiri nanti di kode.</p>
+<div class="products" id="products"></div>
+<p class="small">kamu bisa banget beli lebih dari 1 varian dengan jumlah berapapun, aman.</p></div>
+
+
+<!-- TAMBAHAN LAINNYA - SECTION BARU, KODE LAMA DI ATAS & BAWAH TIDAK DIUBAH -->
+<div class='wrap' id='lainnya'><div style='background:var(--warna-bg-lainnya);border-radius:24px;padding:24px 16px'>
+<div class='adminbar-lainnya'><b>KUSTOM SECTION - Lainnya</b><button class='btn2' onclick='saveTampilanLainnya()'>Simpan tampilan</button><label style='font-size:14px'>Warna background <input type='color' id='cBgLainnya' value='#FFF7E6' onchange='applyLainnya()' style='width:60px'></label><label style='font-size:14px'>Font judul <select id='cFontLainnya' onchange='applyLainnya()' style='width:auto'><option value="'Sour Gummy',sans-serif">Sour Gummy</option><option value="'Nunito',sans-serif">Nunito</option></select></label><label style='font-size:14px'>Ukuran <input type='range' id='cSizeLainnya' min='20' max='48' value='36' oninput='applyLainnya()' style='width:110px'> <span id='cSizeValLainnya'>36px</span></label></div>
+<span class='badge'>LAINNYA DARI TOKO INI</span>
+<h2 id='lainnyaTitle'>Lainnya dari toko ini</h2>
 <p>Selain snack, toko ini juga punya produk & jasa lain. Klik banner untuk lihat lengkapnya.</p>
-<div class="lainnya-grid">
-<button class="banner" style="background:url(images/kripik-singkong.webp) center/cover" onclick="openLainnya(0)"><span>Rp 75.000</span><b>Paket Hampers Lebaran</b><small>Paket • Siap kirim</small></button>
-<button class="banner" style="background:url(images/basreng-pedas.webp) center/cover" onclick="openLainnya(1)"><span>Rp 5.000</span><b>Jasa Titip Jajanan Pasar</b><small>Jasa • Sameday Malang</small></button>
-<button class="banner" style="background:url(images/makaroni-seblak.webp) center/cover" onclick="openLainnya(2)"><span>Rp 45.000</span><b>Keripik Buat Reseller</b><small>Produk Lain • Grosir</small></button>
-</div>
-</div></section>
-
-<div class="wrap"><h2>FAQ</h2><div class="card"><b>Bayarnya gimana?</b><p>QRIS, E-Wallet, Transfer. Konfirmasi lewat WA Admin.</p></div><div class="card"><b>Kirimnya berapa lama?</b><p>Sameday untuk Malang, ekspedisi untuk luar kota.</p></div></div>
-<div class="wrap" style="padding-bottom:60px"><button class="btn" onclick="openCart()">🛒 Lihat Keranjang (<span id="cartCount">0</span>)</button></div>
-
-<!-- MODAL PRODUK BIASA -->
-<div class="modal" id="modalProd"><div class="modal-box"><button class="btn2" style="float:right" onclick="closeModal('modalProd')">✕</button><div id="prodImg" style="font-size:80px;text-align:center"></div><h2 id="prodName"></h2><div class="price" id="prodPrice"></div><div class="qty"><button onclick="chgQty(-1)">-</button><b id="qty">1</b><button onclick="chgQty(1)">+</button></div><br><button class="btn" onclick="addToCart()">Masukkan ke Keranjang</button></div></div>
-
-<!-- MODAL MINI LANDING PAGE -->
-<div class="modal" id="modalLainnya"><div class="modal-box">
-<button class="btn2" style="float:right" onclick="closeModal('modalLainnya')">✕ Tutup</button>
-<div class="edit-only"><input type="file" accept="image/*" onchange="uploadImg(event)"><input id="ytInput" placeholder="Paste link YouTube, contoh: https://youtu.be/xxxx"><button class="btn2" onclick="setYT()">Pasang YouTube</button></div>
-<div class="gallery" id="galeri">🎁</div>
-<div class="thumbs"><button onclick="setGaleri('🎁')">🎁</button><button onclick="setGaleri('📦')">📦</button><button onclick="setGaleri('🍘')">🍘</button></div>
-<div class="yt"><iframe id="ytFrame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe></div>
-<div class="toolbar"><button onclick="document.execCommand('bold')">B</button><button onclick="document.execCommand('italic')">I</button><button onclick="document.execCommand('underline')">U</button><select onchange="document.execCommand('fontSize',false,this.value)"><option value="3">Normal</option><option value="5">Besar</option><option value="6">Jumbo</option></select><input type="color" onchange="document.execCommand('foreColor',false,this.value)"></div>
-<h2 id="lainnyaJudul" contenteditable="true">Paket Hampers Lebaran</h2>
-<div id="lainnyaDesc" contenteditable="true" style="line-height:1.7;color:#444">Isi hampers: 3 snack best seller + kartu ucapan + box cantik. Cocok buat kirim ke keluarga / klien. Stok terbatas, pesan H-3.</div>
-<p>Harga: Rp <input id="lainnyaHarga" type="number" value="75000" style="width:130px;display:inline-block"></p>
-<div class="qty"><button onclick="chgQty2(-1)">-</button><b id="qty2">1</b><button onclick="chgQty2(1)">+</button></div>
-<div class="share"><button onclick="shareWA()">Share WA</button><button onclick="shareFB()">Share Facebook</button><button onclick="shareX()">Share X</button><button onclick="copyLink()">Copy Link</button></div>
-<label>Pengiriman <select id="ship"><option>Sameday Malang</option><option>JNE</option><option>JNT</option><option>SPX</option><option>Lion</option></select></label><br>
-<label>Pembayaran <select id="pay"><option>QRIS</option><option>E-Wallet</option><option>Transfer</option></select></label><br>
-<p><b>Total: <span id="totalLainnya">Rp 75.000</span></b> <small>(ongkir konfirmasi admin di WA)</small></p>
-<button class="btn" onclick="addLainnyaToCart()">Masukkan ke Keranjang</button><br><br>
-<button class="btn" style="background:#25D366" onclick="checkoutLainnya()">Konfirmasi Pesanan lewat WA</button>
+<div class='lainnya-grid'>
+<button class='banner-lainnya' style='background-image:url(images/hero-1x1.webp)' onclick='openLainnya(0)'><span>Rp 75.000</span><b>Paket Hampers Lebaran</b><small>Paket - Siap kirim</small></button>
+<button class='banner-lainnya' style='background-image:url(images/pain-paket.webp)' onclick='openLainnya(1)'><span>Rp 5.000</span><b>Jasa Titip Jajanan Pasar</b><small>Jasa - Sameday Malang</small></button>
+<button class='banner-lainnya' style='background-image:url(images/solusi-bayar.webp)' onclick='openLainnya(2)'><span>Rp 45.000</span><b>Keripik Buat Reseller</b><small>Produk Lain - Grosir</small></button>
+</div></div></div>
+<div class="wrap"><h2>Keranjangmu, Yuk Dicek Lagi 🛒</h2><div id="cart"></div>
+<div style="display:grid;gap:10px;max-width:560px">
+<label>Pilihan Pengiriman<select id="ship"></select></label>
+<label>Cara Bayar<select id="pay"></select></label>
+<label>Kode Promo<input id="promo" placeholder="Contoh: HEMAT10"></label>
+<div id="totals"></div>
+<button class="btn" onclick="checkout()">Konfirmasi Pesanan Lewat WA</button>
+<p class="small">Ongkir: konfirmasi admin di WA. Total bayar di atas belum termasuk ongkir.</p>
 </div></div>
 
-<!-- MODAL KERANJANG -->
-<div class="modal" id="modalCart"><div class="modal-box"><button class="btn2" style="float:right" onclick="closeModal('modalCart')">✕</button><h2>Keranjang 🛒</h2><div id="cartItems"></div><p><b>Total: <span id="cartTotal">Rp 0</span></b></p><button class="btn" style="background:#25D366" onclick="checkoutWA()">Konfirmasi Pesanan lewat WA</button></div></div>
+<div class="modal" id="modal"><div class="modal-box"><div id="modalContent"></div><button class="btn2" onclick="closeModal()">Tutup</button></div></div>
 
 <script>
-let cart=[],cur={name:'',price:0,qty:1},curLainnya={name:'Paket Hampers Lebaran',price:75000,qty:1,emoji:'🎁'};
-const DATA=[{name:'Paket Hampers Lebaran',price:75000,emoji:'🎁',desc:'Isi hampers: 3 snack best seller + kartu ucapan + box cantik. Cocok buat kirim ke keluarga / klien. Stok terbatas, pesan H-3.'},{name:'Jasa Titip Jajanan Pasar',price:5000,emoji:'🛵',desc:'Titip jajan pasar pagi, diantar sameday Malang. Minimal order Rp 20.000. List jajan bisa chat admin dulu.'},{name:'Keripik Buat Reseller',price:45000,emoji:'📦',desc:'Harga grosir untuk reseller. Minimal 10 pcs. Dapat foto produk + caption jualan. Cocok buat mulai jualan tanpa stok besar.'}];
-function applyLainnya(){let s=document.getElementById('lainnya');s.style.background=document.getElementById('cBg').value;let t=document.getElementById('lainnyaTitle');t.style.fontFamily=document.getElementById('cFont').value;t.style.fontSize=document.getElementById('cSize').value+'px';document.getElementById('cSizeVal').textContent=document.getElementById('cSize').value+'px';}
-function saveTampilan(){alert('Tampilan tersimpan di mode preview. Untuk permanen, ubah CONFIG di atas kode: lainnyaBg, lainnyaFont, lainnyaSize.');}
-applyLainnya();
-function openProd(n,p,e){cur={name:n,price:p,qty:1};document.getElementById('prodName').textContent=n;document.getElementById('prodPrice').textContent='Rp '+p.toLocaleString('id-ID');document.getElementById('prodImg').textContent=e;document.getElementById('qty').textContent=1;document.getElementById('modalProd').classList.add('open');}
-function chgQty(d){cur.qty=Math.max(1,cur.qty+d);document.getElementById('qty').textContent=cur.qty;}
-function addToCart(){cart.push({...cur});updateCart();closeModal('modalProd');alert('Masuk keranjang!');}
-function openLainnya(i){let d=DATA[i];curLainnya={...d,qty:1};document.getElementById('lainnyaJudul').textContent=d.name;document.getElementById('lainnyaDesc').textContent=d.desc;document.getElementById('lainnyaHarga').value=d.price;document.getElementById('galeri').textContent=d.emoji;document.getElementById('qty2').textContent=1;updateTotalLainnya();document.getElementById('modalLainnya').classList.add('open');}
-function setGaleri(e){document.getElementById('galeri').textContent=e;}
-function uploadImg(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let d=document.createElement('div');d.style.cssText='width:100%;height:100%;background:url('+e.target.result+') center/cover';document.getElementById('galeri').innerHTML='';document.getElementById('galeri').appendChild(d);};r.readAsDataURL(f);}
-function setYT(){let v=document.getElementById('ytInput').value;let id=v.includes('v=')?v.split('v=')[1].split('&')[0]:v.split('/').pop();document.getElementById('ytFrame').src='https://www.youtube.com/embed/'+id;}
-function chgQty2(d){curLainnya.qty=Math.max(1,curLainnya.qty+d);document.getElementById('qty2').textContent=curLainnya.qty;updateTotalLainnya();}
-function updateTotalLainnya(){let h=parseInt(document.getElementById('lainnyaHarga').value||0);document.getElementById('totalLainnya').textContent='Rp '+(h*curLainnya.qty).toLocaleString('id-ID');}
+// GANTI NOMOR WA ADMIN DI SINI
+const WA_NUMBER = "628XXXXXXXXX";
+// TAMBAH / EDIT PRODUK DI SINI - copy 1 baris ini
+const PRODUCTS = [
+ {id:1,name:"Krupuk Mbok Biuk",price:15000,desc:"Krupuk gurih renyah, teman makan paling setia.",img:"images/hero-1x1.webp"},
+ {id:2,name:"Kripik Buah Nanas",price:18000,desc:"Manis asam segar dari nanas asli, kriuknya nagih.",img:"images/hero-16x9.webp"},
+ {id:3,name:"Mac Cheese Pedas",price:16000,desc:"Makaroni pedas gurih, sekali coba langsung nagih.",img:"images/solusi-bayar.webp"},
+ {id:4,name:"[NAMA PRODUK BARU]",price:0,desc:"[ISI DESKRIPSI SINGKAT]",img:"images/hero-1x1.webp"},
+ {id:5,name:"[NAMA PRODUK BARU]",price:0,desc:"[ISI DESKRIPSI SINGKAT]",img:"images/hero-1x1.webp"},
+ {id:6,name:"[NAMA PRODUK BARU]",price:0,desc:"[ISI DESKRIPSI SINGKAT]",img:"images/hero-1x1.webp"},
+];
+// ISI PROMO DI SINI
+const PROMOS = [{code:"HEMAT10",type:"percent",value:10,active:true}]; // ubah active:false untuk pause promo
+// EDIT PEMBAYARAN DI SINI
+const PAYMENTS = ["QRIS","E-Wallet - DANA","E-Wallet - OVO","E-Wallet - GoPay","Transfer Bank"];
+// EDIT PENGIRIMAN DI SINI - tambah / hapus / ubah baris ini
+const SHIPPING = ["Same Day - Malang Kota","JNE","J&T","SPX","Lion Parcel"];
+let cart = {};
+function rp(n){return "Rp "+n.toLocaleString("id-ID")}
+function renderProducts(){
+ document.getElementById("products").innerHTML = PRODUCTS.map(p=>`<div class="prod" onclick="openModal(${p.id})"><img src="${p.img}"><div class="prod-body"><b>${p.name}</b><div class="price">${p.price?rp(p.price):"Rp [ISI HARGA]"}</div><div class="small">${p.desc}</div></div></div>`).join("");
+ document.getElementById("ship").innerHTML = SHIPPING.map(s=>`<option>${s}</option>`).join("");
+ document.getElementById("pay").innerHTML = PAYMENTS.map(s=>`<option>${s}</option>`).join("");
+}
+let curQty=1, curId=null;
+function openModal(id){curId=id;curQty=1;let p=PRODUCTS.find(x=>x.id===id);
+ document.getElementById("modalContent").innerHTML=`<img src="${p.img}"><h3>${p.name}</h3><div class="price">${rp(p.price)}</div><p>${p.desc}</p><div class="qty"><button onclick="chgQty(-1)">-</button><b id="q">1</b><button onclick="chgQty(1)">+</button></div><br><button class="btn" onclick="addToCart()">Masukkan ke Keranjang</button>`;
+ document.getElementById("modal").classList.add("open");}
+function chgQty(d){curQty=Math.max(1,curQty+d);document.getElementById("q").textContent=curQty}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+function addToCart(){cart[curId]=(cart[curId]||0)+curQty;closeModal();renderCart()}
+function renderCart(){
+ let el=document.getElementById("cart"); let items=Object.entries(cart);
+ if(!items.length){el.innerHTML="<p>Keranjangmu masih kosong, pilih snack di atas dulu ya.</p>"}
+ else{el.innerHTML=items.map(([id,q])=>{let p=PRODUCTS.find(x=>x.id==id);return `<div class="cart-row"><span>${p.name} x ${q}</span><span>${rp(p.price*q)} <button onclick="delItem(${id})">Hapus</button></span></div>`}).join("")}
+ let sub=items.reduce((s,[id,q])=>s+PRODUCTS.find(x=>x.id==id).price*q,0);
+ let code=document.getElementById("promo")?.value?.trim().toUpperCase()||""; let promo=PROMOS.find(x=>x.code===code && x.active); let disc=promo?Math.round(sub*promo.value/100):0;
+ document.getElementById("totals").innerHTML=`<div>Subtotal: ${rp(sub)}</div><div>Ongkir: konfirmasi admin di WA</div><div>Promo: -${rp(disc)}</div><b>Total bayar (belum ongkir): ${rp(sub-disc)}</b>`;
+}
+function delItem(id){delete cart[id];renderCart()}
+document.getElementById("promo")?.addEventListener("input",renderCart);
+function checkout(){
+ let items=Object.entries(cart); if(!items.length){alert("Keranjang masih kosong");return}
+ let sub=items.reduce((s,[id,q])=>s+PRODUCTS.find(x=>x.id==id).price*q,0);
+ let code=document.getElementById("promo").value.trim().toUpperCase(); let promo=PROMOS.find(x=>x.code===code && x.active); let disc=promo?Math.round(sub*promo.value/100):0;
+ let msg="Halo Admin Kripzz, saya mau pesan:\n"+items.map(([id,q])=>{let p=PRODUCTS.find(x=>x.id==id);return `- ${p.name} x ${q} = ${rp(p.price*q)}`}).join("\n")+`\nSubtotal: ${rp(sub)}\nPromo ${code||"-"}: -${rp(disc)}\nTotal (belum ongkir): ${rp(sub-disc)}\nPengiriman: ${document.getElementById("ship").value}\nBayar: ${document.getElementById("pay").value}\nOngkir: konfirmasi admin di WA`;
+ let contents=items.map(([id,q])=>{let pr=PRODUCTS.find(x=>x.id==id);return{id:String(pr.id),quantity:q,item_price:pr.price};}); let cname=items.map(([id,q])=>{let pr=PRODUCTS.find(x=>x.id==id);return pr.name+" x "+q;}).join(", "); try{fbq("track","InitiateCheckout",{content_ids:contents.map(c=>c.id),contents:contents,content_name:cname,content_type:"product",value:sub-disc,currency:"IDR"});}catch(e){} window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
+}
+let _vc=false;window.addEventListener('scroll',()=>{if(_vc)return;if((window.scrollY+window.innerHeight)>document.body.scrollHeight*0.5){_vc=true;try{fbq('track','ViewContent',{content_name:'Kripzz Landing Page',content_type:'product'});}catch(e){}}},{passive:true});renderProducts();renderCart();
+</script>
+
+<!-- TAMBAHAN LAINNYA - MODAL BARU -->
+<div class='modal' id='modalLainnya'><div class='modal-box'>
+<button class='btn2' style='float:right' onclick='closeModalLainnya()'>Tutup</button>
+<div class='edit-only-lainnya'><input type='file' accept='image/*' onchange='uploadImgLainnya(event)'><input id='ytInputLainnya' placeholder='Paste link YouTube'><button class='btn2' onclick='setYTLainnya()'>Pasang YouTube</button></div>
+<div class='galeri-lainnya' id='galeriLainnya'><img src='images/hero-1x1.webp' alt='Lainnya'></div>
+<div class='thumbs-lainnya'><button onclick="setGaleriLainnya('images/hero-1x1.webp')">Gambar 1</button><button onclick="setGaleriLainnya('images/pain-paket.webp')">Gambar 2</button><button onclick="setGaleriLainnya('images/solusi-bayar.webp')">Gambar 3</button></div>
+<div class='yt-lainnya'><iframe id='ytFrameLainnya' src='https://www.youtube.com/embed/dQw4w9WgXcQ' allowfullscreen></iframe></div>
+<div class='toolbar-lainnya'><button onclick="document.execCommand('bold')">B</button><button onclick="document.execCommand('italic')">I</button><button onclick="document.execCommand('underline')">U</button></div>
+<h2 id='lainnyaJudul' contenteditable='true'>Paket Hampers Lebaran</h2>
+<div id='lainnyaDesc' contenteditable='true' style='line-height:1.7;color:#444'>Isi hampers: 3 snack best seller + kartu ucapan + box cantik. Cocok buat kirim ke keluarga / klien. Stok terbatas, pesan H-3.</div>
+<p>Harga: Rp <input id='lainnyaHarga' type='number' value='75000' style='width:130px;display:inline-block'></p>
+<div class='qty'><button onclick='chgQtyLainnya(-1)'>-</button><b id='qtyLainnya'>1</b><button onclick='chgQtyLainnya(1)'>+</button></div>
+<div class='share-row'><button onclick="shareLainnya('wa')">Share WA</button><button onclick="shareLainnya('fb')">Share Facebook</button><button onclick="shareLainnya('x')">Share X</button><button onclick='copyLinkLainnya()'>Copy Link</button></div>
+<label>Pengiriman <select id='shipLainnya'><option>Same Day - Malang Kota</option><option>JNE</option><option>J&amp;T</option><option>SPX</option><option>Lion Parcel</option></select></label><br>
+<label>Pembayaran <select id='payLainnya'><option>QRIS</option><option>E-Wallet</option><option>Transfer Bank</option></select></label><br>
+<p><b>Total: <span id='totalLainnya'>Rp 75.000</span></b> <small>(ongkir konfirmasi admin di WA)</small></p>
+<button class='btn' onclick='addLainnyaToCart()'>Masukkan ke Keranjang</button><br><br>
+<button class='btn' style='background:#25D366' onclick='checkoutLainnya()'>Konfirmasi Pesanan lewat WA</button>
+</div></div>
+
+<script>
+/* TAMBAHAN LAINNYA - JS BARU SAJA */
+var DATA_LAINNYA=[{name:'Paket Hampers Lebaran',price:75000,img:'images/hero-1x1.webp',desc:'Isi hampers: 3 snack best seller + kartu ucapan + box cantik.'},{name:'Jasa Titip Jajanan Pasar',price:5000,img:'images/pain-paket.webp',desc:'Titip jajan pasar pagi, diantar sameday Malang. Minimal order Rp 20.000.'},{name:'Keripik Buat Reseller',price:45000,img:'images/solusi-bayar.webp',desc:'Harga grosir untuk reseller. Minimal 10 pcs. Dapat foto produk + caption jualan.'}];
+var curLainnya={idx:0,qty:1};
+function applyLainnya(){var bg=document.getElementById('cBgLainnya').value;var f=document.getElementById('cFontLainnya').value;var s=document.getElementById('cSizeLainnya').value;var inn=document.querySelector('#lainnya>div');if(inn)inn.style.background=bg;var t=document.getElementById('lainnyaTitle');if(t){t.style.fontFamily=f;t.style.fontSize=s+'px';}document.getElementById('cSizeValLainnya').textContent=s+'px';}
+function saveTampilanLainnya(){alert('Tampilan tersimpan di preview. Untuk permanen, ubah --warna-bg-lainnya / --font-judul-lainnya / --size-judul-lainnya di CSS TAMBAHAN LAINNYA.');}
+function openLainnya(i){var d=DATA_LAINNYA[i];curLainnya={idx:i,qty:1};document.getElementById('lainnyaJudul').textContent=d.name;document.getElementById('lainnyaDesc').textContent=d.desc;document.getElementById('lainnyaHarga').value=d.price;document.getElementById('galeriLainnya').innerHTML='<img src="'+d.img+'">';document.getElementById('qtyLainnya').textContent=1;updateTotalLainnya();document.getElementById('modalLainnya').classList.add('open');}
+function closeModalLainnya(){document.getElementById('modalLainnya').classList.remove('open');}
+function setGaleriLainnya(src){document.getElementById('galeriLainnya').innerHTML='<img src="'+src+'">';}
+function uploadImgLainnya(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){document.getElementById('galeriLainnya').innerHTML='<img src="'+e.target.result+'">';};r.readAsDataURL(f);}
+function setYTLainnya(){var v=document.getElementById('ytInputLainnya').value||'';var id=v;if(v.indexOf('v=')>-1)id=v.split('v=')[1].split('&')[0];else if(v.indexOf('youtu.be/')>-1)id=v.split('youtu.be/')[1].split('?')[0];if(id)document.getElementById('ytFrameLainnya').src='https://www.youtube.com/embed/'+id;}
+function chgQtyLainnya(d){curLainnya.qty=Math.max(1,curLainnya.qty+d);document.getElementById('qtyLainnya').textContent=curLainnya.qty;updateTotalLainnya();}
+function updateTotalLainnya(){var h=parseInt(document.getElementById('lainnyaHarga').value||0);document.getElementById('totalLainnya').textContent='Rp '+(h*curLainnya.qty).toLocaleString('id-ID');}
 document.getElementById('lainnyaHarga').addEventListener('input',updateTotalLainnya);
-function addLainnyaToCart(){let h=parseInt(document.getElementById('lainnyaHarga').value||0);let n=document.getElementById('lainnyaJudul').textContent;cart.push({name:n,price:h,qty:curLainnya.qty});updateCart();closeModal('modalLainnya');alert('Masuk keranjang!');}
-function checkoutLainnya(){addLainnyaToCart();openCart();}
-function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0);let t=cart.reduce((a,b)=>a+b.price*b.qty,0);document.getElementById('cartTotal').textContent='Rp '+t.toLocaleString('id-ID');document.getElementById('cartItems').innerHTML=cart.map((c,i)=>'<div class="cart-row"><span>'+c.name+' x '+c.qty+'</span><b>Rp '+(c.price*c.qty).toLocaleString('id-ID')+'</b></div>').join('')||'<p>Keranjang masih kosong.</p>';}
-function openCart(){updateCart();document.getElementById('modalCart').classList.add('open');}
-function closeModal(id){document.getElementById(id).classList.remove('open');}
-function checkoutWA(){let txt='Halo Kripzz, saya mau pesan:%0A'+cart.map(c=>'- '+c.name+' x '+c.qty+' = Rp '+(c.price*c.qty).toLocaleString('id-ID')).join('%0A')+'%0ATotal: '+document.getElementById('cartTotal').textContent;window.open('https://wa.me/'+WA_NUMBER+'?text='+txt,'_blank');}
-function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('lainnyaJudul').textContent+' - '+location.href),'_blank');}
-function shareFB(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank');}
-function shareX(){window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(document.getElementById('lainnyaJudul').textContent)+'&url='+encodeURIComponent(location.href),'_blank');}
-function copyLink(){navigator.clipboard.writeText(location.href);alert('Link tersalin!');}
+function addLainnyaToCart(){var h=parseInt(document.getElementById('lainnyaHarga').value||0);var n=document.getElementById('lainnyaJudul').textContent;try{var nid=1000+curLainnya.idx;var ex=PRODUCTS.find(function(x){return x.id===nid});if(!ex){PRODUCTS.push({id:nid,name:n,price:h,desc:document.getElementById('lainnyaDesc').textContent,img:DATA_LAINNYA[curLainnya.idx].img});}else{ex.name=n;ex.price=h;}cart[nid]=(cart[nid]||0)+curLainnya.qty;renderCart();}catch(e){}closeModalLainnya();}
+function checkoutLainnya(){addLainnyaToCart();}
+function shareLainnya(via){var t=document.getElementById('lainnyaJudul').textContent;var url=location.href.split('?')[0].split('#')[0];if(via==='wa')window.open('https://wa.me/?text='+encodeURIComponent(t+' - '+url),'_blank');else if(via==='fb')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank');else if(via==='x')window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(url),'_blank');}
+function copyLinkLainnya(){navigator.clipboard.writeText(location.href.split('?')[0].split('#')[0]);alert('Link tersalin!');}
+try{applyLainnya();}catch(e){}
 </script>
 </body></html>
