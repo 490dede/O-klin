@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Sour+Gummy:wght@600;700;800&family=Nunito:wght@600;700;800&family=Poppins:wght@600;700;800&family=Fredoka:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FFF7E6;
+  --cream-deep: #FFEFD0;
+  --orange: #FF7A00;
+  --orange-deep: #E85D00;
+  --pink: #FF4D6D;
+  --ink: #2D1F14;
+  --muted: #6B5543;
+  --white: #FFFFFF;
+  --line: #F2DDBB;
+  --warna-bg-lainnya: #FFF7E6;
+  --font-judul-lainnya: 'Sour Gummy', sans-serif;
+  --size-judul-lainnya: 36px;
+  --font-judul: 'Sour Gummy', sans-serif;
+  --warna-tombol-cta: #FF7A00;
+  --warna-bg-produk: #FFF7E6;
+  --warna-bg-keranjang: #FFFFFF;
+  --warna-harga: #E85D04;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: var(--ink);
+  font-family: 'Nunito', system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+body,
+#root,
+main,
+section[aria-labelledby="kripzz-hook"],
+section[aria-labelledby="kripzz-pain"],
+section[aria-labelledby="kripzz-solusi"],
+section[aria-labelledby="kripzz-testimoni"],
+section[aria-labelledby="kripzz-hook"] > div,
+section[aria-labelledby="kripzz-pain"] > div,
+section[aria-labelledby="kripzz-solusi"] > div,
+section[aria-labelledby="kripzz-testimoni"] > div {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+
+.font-display { font-family: 'Sour Gummy', 'Nunito', system-ui, sans-serif; }
+
+::selection { background: var(--pink); color: white; }
