@@ -2,11 +2,11 @@
   "PRODUCTS": [
     {
       "id": 1,
-      "nama": "Krupuk Bakso Super Gurih 100gr",
+      "nama": "Deterjen Cair 450ml",
       "harga": 35700,
       "coret": 38000,
-      "singkat": "Gurih, renyah, original.",
-      "desk": "Kripik bakso original, digoreng renyah.\n\nCocok buat temen nugas dimana aja, nonton, jalan jalan, bersama yang tersayang dirumah.\nBahan fresh pilihan, proses higienis, gak pake pengawet dan perasa buatan, kemasan aman.\n\nYang domisili kota Malang bisa sameday🏍 \nTanggal expired selalu aman\nDijamin order ulang karena enaknya nagih!\n\ndikirim dari kota Malang, Jawa Timur",
+      "singkat": "Bersih, wangi, hemat.",
+      "desk": "Deterjen cair kemasan 450ml, pas buat cucian harian keluarga maupun anak kos.\n\nTinggal tuang secukupnya, busanya pas, wanginya nempel di pakaian. Kemasan asli dari produsennya, bukan repack.\n\nYang di Kota Malang bisa SAME DAY 🏍️\nChat Admin dulu kalau mau sekalian tanya stok kebutuhan lain.\n\nDikirim dari Kota Malang, Jawa Timur",
       "img": "images/1000187406.jpg",
       "yt": "",
       "status": "Tersedia",
@@ -14,11 +14,11 @@
       "varianTipe": "ukuran",
       "varian": [
         {
-          "nama": "100gr",
+          "nama": "450ml",
           "harga": 32700
         },
         {
-          "nama": "35gr",
+          "nama": "900ml",
           "harga": 12700
         }
       ],
@@ -32,11 +32,11 @@
     },
     {
       "id": 2,
-      "nama": "Kripik Pisang Manis",
+      "nama": "Sabun Cuci Piring",
       "harga": 15000,
       "coret": 22000,
-      "singkat": "Manis, renyah, nagih.",
-      "desk": "Kripik pisang manis legit.\n\nManisnya pas, tidak eneg.\n\nChat Admin dulu kalau mau tanya rasa.",
+      "singkat": "Kesat, busa melimpah.",
+      "desk": "Sabun cuci piring yang busanya melimpah dan cepat mengangkat lemak.\n\nPiring dan gelas kesat lagi, tangan tetap nyaman.\n\nChat Admin dulu kalau mau tanya ukuran yang tersedia.",
       "img": "images/produk2.jpg",
       "yt": "",
       "status": "Sembunyikan",
@@ -47,11 +47,11 @@
     },
     {
       "id": 3,
-      "nama": "Kripik Tempe",
+      "nama": "Pembersih Lantai",
       "harga": 13000,
       "coret": 0,
-      "singkat": "Gurih tempe asli.",
-      "desk": "Kripik tempe gurih.\n\nProteinnya dapet, ngemilnya enak.",
+      "singkat": "Wangi, lantai kesat.",
+      "desk": "Pembersih lantai buat rumah dan kos yang pengin selalu wangi.\n\nSekali pel, lantai kesat dan ruangan segar lagi.",
       "img": "images/produk3.jpg",
       "yt": "",
       "status": "Sembunyikan",
@@ -62,11 +62,11 @@
     },
     {
       "id": 4,
-      "nama": "Keripik Ubi Ungu",
+      "nama": "Sabun Mandi Cair",
       "harga": 15000,
       "coret": 18000,
-      "singkat": "Ubi ungu manis alami.",
-      "desk": "Keripik ubi ungu.\n\nWarnanya cantik, rasanya manis alami.",
+      "singkat": "Lembut di kulit, wangi segar.",
+      "desk": "Sabun mandi cair yang lembut di kulit.\n\nWanginya segar, pas buat mandi pagi sebelum kerja atau kuliah.",
       "img": "images/produk4.jpg",
       "yt": "",
       "status": "Sembunyikan",
@@ -77,11 +77,11 @@
     },
     {
       "id": 5,
-      "nama": "Kripik Kentang Balado",
+      "nama": "Pewangi & Pelembut Pakaian",
       "harga": 14000,
       "coret": 0,
-      "singkat": "Pedas balado nampol.",
-      "desk": "Kripik kentang balado pedas.\n\nBuat yang suka pedas, ini wajib coba.",
+      "singkat": "Wangi nempel lebih lama.",
+      "desk": "Pewangi dan pelembut pakaian biar cucian nggak cuma bersih, tapi juga wangi dan lembut.\n\nPakaian keluarga dan anak kos jadi lebih pede dipakai.",
       "img": "images/produk5.jpg",
       "yt": "",
       "status": "Sembunyikan",
@@ -92,11 +92,11 @@
     },
     {
       "id": 6,
-      "nama": "Makaroni Pedas",
+      "nama": "Pembersih Kamar Mandi",
       "harga": 12000,
       "coret": 15000,
-      "singkat": "Makaroni pedas kriuk.",
-      "desk": "Makaroni pedas kriuk-kriuk.\n\nLevel pedasnya bikin nagih.",
+      "singkat": "Kerak dan lumut minggat.",
+      "desk": "Pembersih kamar mandi buat kerak dan lumut yang bandel.\n\nKamar mandi bersih lagi tanpa gosok berjam-jam.",
       "img": "images/produk6.jpg",
       "yt": "",
       "status": "Sembunyikan",
@@ -109,11 +109,11 @@
   "BANNERS": [
     {
       "id": 101,
-      "nama": "Paket Hemat Ngemil",
+      "nama": "Paket Hemat Kebutuhan Rumah",
       "harga": 29000,
       "coret": 39000,
-      "singkat": "Paket hemat isi 3.",
-      "desk": "Paket hemat isi 3 snack pilihan.\nHemat, cocok buat stok kosan.\nChat Admin dulu kalau mau tanya isi paket \nhttps://maps.app.goo.gl/5Whd8Ldevr3NSDZHA?g_st=ac",
+      "singkat": "Paket hemat isi 3 kebutuhan.",
+      "desk": "Paket hemat isi 3 kebutuhan harian pilihan.\nHemat buat stok rumah atau kos, nggak perlu bolak-balik beli.\nChat Admin dulu kalau mau tanya isi paketnya.",
       "img": "images/1000187406.jpg",
       "yt": "",
       "status": "Tersedia",
@@ -131,11 +131,11 @@
     },
     {
       "id": 102,
-      "nama": "Kripik Lumba",
+      "nama": "Deterjen Cair Andalan",
       "harga": 18000,
       "coret": 25000,
-      "singkat": "Kripik lumba renyah.",
-      "desk": "Kripik lumba renyah gurih.\n\nStok terbatas, buruan.",
+      "singkat": "Yang paling sering dipesan.",
+      "desk": "Deterjen cair yang paling sering dipesan ulang.\n\nStok terbatas, buruan amankan buat stok di rumah.",
       "img": "hero-16x9.webp",
       "yt": "",
       "status": "Sembunyikan",
@@ -147,15 +147,15 @@
     },
     {
       "id": 103,
-      "nama": "Snack Sehat Bundle",
+      "nama": "Paket Anak Kos",
       "harga": 35000,
       "coret": 45000,
-      "singkat": "Bundle snack sehat.",
-      "desk": "Bundle snack sehat.\n\nRendah gula, tetap enak.",
+      "singkat": "Kebutuhan kos dalam satu paket.",
+      "desk": "Deterjen, sabun, dan kawan-kawannya dalam satu paket.\n\nPraktis buat anak kos, sekali pesan stok aman beberapa minggu.",
       "img": "images/banner3.jpg",
       "yt": "",
       "status": "Sembunyikan",
-      "label": "Sehat",
+      "label": "Buat Kos",
       "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
@@ -164,8 +164,8 @@
   ],
   "PROMOS": [
     {
-      "judul": "KRIPZZ10 - Diskon 10%",
-      "kode": "KRIPZZ10",
+      "judul": "OKLIN10 - Diskon 10%",
+      "kode": "OKLIN10",
       "nilai": "Diskon 10%",
       "desk": "Diskon 10% untuk semua produk.\n\nSyarat:\n- Berlaku 1x per pesanan\n- Tidak bisa digabung promo lain",
       "aktif": true
@@ -181,28 +181,28 @@
   "PAIN": [
     {
       "img": "images/pain1.jpg",
-      "judul": "Duh, Snack-nya Higienis Nggak Ya?",
-      "desk": "Beli snack online tuh deg-degan. Kemasannya rapat nggak? Dibuatnya bersih nggak? Jangan sampai udah murah, eh malah melempem, kotor, atau bikin perut nggak enak. Apalagi buat anak & keluarga di rumah.",
-      "pill1": "Takut nggak higienis",
-      "pill2": "Takut melempem"
+      "judul": "Barang Datang, Kok Nggak Sesuai Foto?",
+      "desk": "Ini yang paling bikin was-was belanja online. Di foto kelihatan bagus, pas datang ukurannya beda, kemasannya penyok, atau malah bukan barang aslinya. Apalagi buat kebutuhan keluarga di rumah, nggak mau coba-coba.",
+      "pill1": "Takut nggak sesuai foto",
+      "pill2": "Takut barang nggak asli"
     },
     {
       "img": "images/pain2.jpg",
-      "judul": "Paketnya Aman Sampai Rumah Nggak Ya?",
-      "desk": "Udah semangat checkout, eh paket datang penyok, isinya remuk, atau malah nyasar. Belum lagi ribet harus keluar rumah, nunggu kurir, dan nggak tahu paketnya dipacking beneran aman apa nggak.",
-      "pill1": "Takut paket remuk",
-      "pill2": "Takut ribet nungguin kurir"
+      "judul": "Stok Habis Pas Lagi Nggak Sempat Keluar?",
+      "desk": "Deterjen habis pas cucian numpuk, sabun habis pas lagi buru-buru. Mau keluar males, barangnya berat, belum antri dan macetnya. Buat anak kos sama aja, pulang kuliah udah capek, masih harus mampir beli kebutuhan.",
+      "pill1": "Takut kehabisan stok",
+      "pill2": "Males bawa barang berat"
     }
   ],
   "SOLUSI": {
     "img": "images/solusi.jpg",
-    "judul": "Pesan Gampang, Bayar Gampang, Sampai Cepat.",
-    "kirim": "Buat kamu di Kota Malang, bisa SAME DAY — pesan hari ini, snack sampai hari ini juga. Buat luar kota, aman via ekspedisi: JNE, J&T, SPX / Shopee Express, Lion Parcel, dan ekspedisi lainnya. Semua dipacking rapat + bubble wrap biar nggak remuk di jalan.",
-    "bayar": "Tinggal pilih yang paling enak buat kamu: QRIS — scan langsung beres, E-Wallet — DANA / OVO / GoPay / ShopeePay, Transfer Bank — tinggal transfer, kirim bukti, beres. Nggak perlu ribet, nggak perlu keluar rumah buat bayar.",
-    "alur": "➡️Pilih snack, jumlah sekalian cara bayar dan pengirimannya, konfirmasi WA Admin sekaligus bayar, tunggu di rumah. Udah, segampang itu🥰💯💢",
-    "label": "SOLUSINYA DI KRIPZZ ✨",
-    "sub": "Udah nggak ada lagi drama was-was. Di Kripzz, semuanya kita bikin semudah jajan di warung sebelah.",
-    "kirimJudul": "Kirimnya Ngebut, Pilihannya Banyak",
+    "judul": "Pilih, Chat, Beres. Barang Kami Antar.",
+    "kirim": "Buat kamu di Kota Malang, bisa SAME DAY — pesan hari ini, kebutuhanmu sampai hari ini juga. Buat luar kota, aman via ekspedisi: JNE, J&T, SPX / Shopee Express, Lion Parcel, dan ekspedisi lainnya. Semua dipacking rapat biar nggak bocor atau penyok di jalan.",
+    "bayar": "Tinggal pilih yang paling enak buat kamu: QRIS — scan langsung beres, E-Wallet — DANA / OVO / GoPay / ShopeePay, Transfer Bank — tinggal transfer, kirim bukti, beres. Nggak perlu keluar rumah buat bayar.",
+    "alur": "➡️ Scroll santai, pilih kebutuhan yang lagi habis, masukkan keranjang sekalian atur kirim & bayarnya, konfirmasi lewat WA Admin, lalu tunggu di rumah atau kos. Udah, segampang itu 🥰",
+    "label": "GAMPANGNYA DI O-KLIN ✨",
+    "sub": "Nggak ada drama scroll berjam-jam. Di O-klin rasanya kayak titip belanja ke toko langganan dekat rumah, tinggal bilang butuh apa.",
+    "kirimJudul": "Diantar Cepat, Dekat Sini Aja",
     "kirimPill1": "SAME DAY • Malang Kota",
     "kirimPill2": "JNE J&T SPX Lion Parcel + Lainnya",
     "bayarJudul": "Bayarnya Bebas, Nggak Ribet",
@@ -213,9 +213,9 @@
   },
   "SET": {
     "wa": "62881082928759",
-    "pixel": "1105294762552962",
+    "pixel": "",
     "view": 30,
-    "webhook": "https://hook.eu1.make.com/bojmm1en3tn35qe98ro4sfkr3lbtpru1",
+    "webhook": "",
     "yt": "dQw4w9WgXcQ",
     "hookBg": "#fff8ee",
     "hookBgImg": "",
@@ -225,8 +225,8 @@
       "images/hook3.jpg"
     ]
   },
-  "hookT": "Laper? Ngemil Dulu Aja, Yuk!",
-  "hookD": "Snack sehat, harga anak kos friendly. Pesan online, dikirim ke rumah. Kemasan asli dari produsen.",
+  "hookT": "Kebutuhan Rumah & Kos, Tinggal Chat Aja",
+  "hookD": "Scroll santai, pilih yang lagi habis, biar kami yang antar. Deterjen, sabun, sampai kebutuhan harian lain, harga bersahabat buat keluarga dan anak kos. Kemasan asli, dari penjual lokal Malang.",
   "TESTI": [
     {
       "img": "images/testi1.jpg",
@@ -265,18 +265,18 @@
     }
   ],
   "TESTI_META": {
-    "judul": "Kata Mereka yang Sudah Ngemil",
-    "sub": "Bukan kata kita, tapi kata chat mereka ke Admin. Geser untuk lihat semua.",
+    "judul": "Kata Mereka yang Sudah Belanja",
+    "sub": "Bukan kata kami, tapi kata chat mereka ke Admin. Geser untuk lihat semua.",
     "mode": "geser",
     "autoplay": true,
     "interval": 4
   },
   "PAIN_META": {
-    "label": "RELATE NGGAK? 🤔",
-    "judul": "Pernah Gini Juga Nggak Sih?",
-    "sub": "Ngemil itu harusnya seneng, bukan was-was. Tapi jujur aja, ini yang sering bikin kita mikir 2x sebelum checkout snack online...",
-    "closing": "Tenang, di Kripzz semua rasa was-was itu kita beresin. Lanjut ke bawah ya 👇",
-    "catatan": "Catatan: Kripzz adalah toko online & distributor berbagai produsen & supplier. Kemasan & Produk dijaga tetap asli dari produsen/suppliernya."
+    "label": "PERNAH NGALAMIN? 🤔",
+    "judul": "Belanja Online, Kok Malah Ribet?",
+    "sub": "Niatnya hemat waktu dan tenaga, eh malah scroll berjam-jam banding-banding harga. Ujung-ujungnya ongkir lebih mahal dari barangnya...",
+    "closing": "Tenang, di O-klin belanjanya dibuat sesantai titip ke toko langganan. Lanjut ke bawah ya 👇",
+    "catatan": "Catatan: O-klin adalah toko online lokal yang membantu menjualkan produk berbagai produsen & supplier di sekitar Malang. Kemasan & produk dijaga tetap asli dari produsen/suppliernya."
   },
-  "IMG_VER": 1797574206202
+  "IMG_VER": 1797689810651
 }
