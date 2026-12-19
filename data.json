@@ -2,18 +2,33 @@
   "PRODUCTS": [
     {
       "id": 1,
-      "nama": "Kripik Singkong Original",
-      "harga": 12000,
-      "coret": 20000,
+      "nama": "Krupuk Bakso Super Gurih 100gr",
+      "harga": 35700,
+      "coret": 38000,
       "singkat": "Gurih, renyah, original.",
-      "desk": "Kripik singkong original, digoreng renyah.\n\nCocok buat temen nugas dan nonton.\nChat Admin dulu kalau mau tanya stok: https://wa.me/6281234567890",
-      "img": "images/produk1.jpg",
+      "desk": "Kripik bakso original, digoreng renyah.\n\nCocok buat temen nugas dimana aja, nonton, jalan jalan, bersama yang tersayang dirumah.\nBahan fresh pilihan, proses higienis, gak pake pengawet dan perasa buatan, kemasan aman.\n\nYang domisili kota Malang bisa sameday🏍 \nTanggal expired selalu aman\nDijamin order ulang karena enaknya nagih!\n\ndikirim dari kota Malang, Jawa Timur",
+      "img": "images/1000187406.jpg",
       "yt": "",
       "status": "Tersedia",
-      "varianAktif": false,
-      "varianTipe": "warna",
-      "varian": [],
-      "imgs": []
+      "varianAktif": true,
+      "varianTipe": "ukuran",
+      "varian": [
+        {
+          "nama": "100gr",
+          "harga": 32700
+        },
+        {
+          "nama": "35gr",
+          "harga": 12700
+        }
+      ],
+      "imgs": [
+        "images/1000187133.jpg",
+        "images/1000187132.jpg",
+        "images/1000187134.jpg",
+        "images/1000187131.jpg",
+        "images/1000187406.jpg"
+      ]
     },
     {
       "id": 2,
@@ -24,11 +39,11 @@
       "desk": "Kripik pisang manis legit.\n\nManisnya pas, tidak eneg.\n\nChat Admin dulu kalau mau tanya rasa.",
       "img": "images/produk2.jpg",
       "yt": "",
-      "status": "Tersedia",
+      "status": "Sembunyikan",
+      "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": [],
-      "imgs": []
+      "varian": []
     },
     {
       "id": 3,
@@ -39,11 +54,11 @@
       "desk": "Kripik tempe gurih.\n\nProteinnya dapet, ngemilnya enak.",
       "img": "images/produk3.jpg",
       "yt": "",
-      "status": "Tersedia",
+      "status": "Sembunyikan",
+      "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": [],
-      "imgs": []
+      "varian": []
     },
     {
       "id": 4,
@@ -54,11 +69,11 @@
       "desk": "Keripik ubi ungu.\n\nWarnanya cantik, rasanya manis alami.",
       "img": "images/produk4.jpg",
       "yt": "",
-      "status": "Tersedia",
+      "status": "Sembunyikan",
+      "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": [],
-      "imgs": []
+      "varian": []
     },
     {
       "id": 5,
@@ -69,11 +84,11 @@
       "desk": "Kripik kentang balado pedas.\n\nBuat yang suka pedas, ini wajib coba.",
       "img": "images/produk5.jpg",
       "yt": "",
-      "status": "Tersedia",
+      "status": "Sembunyikan",
+      "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": [],
-      "imgs": []
+      "varian": []
     },
     {
       "id": 6,
@@ -84,11 +99,11 @@
       "desk": "Makaroni pedas kriuk-kriuk.\n\nLevel pedasnya bikin nagih.",
       "img": "images/produk6.jpg",
       "yt": "",
-      "status": "Tersedia",
+      "status": "Sembunyikan",
+      "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": [],
-      "imgs": []
+      "varian": []
     }
   ],
   "BANNERS": [
@@ -98,15 +113,21 @@
       "harga": 29000,
       "coret": 39000,
       "singkat": "Paket hemat isi 3.",
-      "desk": "Paket hemat isi 3 snack pilihan.\n\nHemat, cocok buat stok kosan.\n\nChat Admin dulu kalau mau tanya isi paket.",
-      "img": "images/banner1.jpg",
+      "desk": "Paket hemat isi 3 snack pilihan.\nHemat, cocok buat stok kosan.\nChat Admin dulu kalau mau tanya isi paket \nhttps://maps.app.goo.gl/5Whd8Ldevr3NSDZHA?g_st=ac",
+      "img": "images/1000187406.jpg",
       "yt": "",
       "status": "Tersedia",
       "label": "Paket Hemat",
+      "imgs": [
+        "images/1000187406.jpg",
+        "images/1000187134.jpg",
+        "images/1000187133.jpg",
+        "images/1000187132.jpg",
+        "images/1000187131.jpg"
+      ],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": [],
-      "imgs": []
+      "varian": []
     },
     {
       "id": 102,
@@ -115,14 +136,14 @@
       "coret": 25000,
       "singkat": "Kripik lumba renyah.",
       "desk": "Kripik lumba renyah gurih.\n\nStok terbatas, buruan.",
-      "img": "images/banner2.jpg",
+      "img": "hero-16x9.webp",
       "yt": "",
-      "status": "Tersedia",
+      "status": "Sembunyikan",
       "label": "Best Seller",
+      "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": [],
-      "imgs": []
+      "varian": []
     },
     {
       "id": 103,
@@ -133,12 +154,12 @@
       "desk": "Bundle snack sehat.\n\nRendah gula, tetap enak.",
       "img": "images/banner3.jpg",
       "yt": "",
-      "status": "Tersedia",
+      "status": "Sembunyikan",
       "label": "Sehat",
+      "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": [],
-      "imgs": []
+      "varian": []
     }
   ],
   "PROMOS": [
@@ -157,22 +178,6 @@
       "aktif": true
     }
   ],
-  "SET": {
-    "wa": "6281234567890",
-    "pixel": "",
-    "view": 50,
-    "webhook": "",
-    "yt": "dQw4w9WgXcQ",
-    "hookBg": "#FFF8EE",
-    "hookBgImg": "",
-    "hookImgs": [
-      "images/hook1.jpg",
-      "images/hook2.jpg",
-      "images/hook3.jpg"
-    ]
-  },
-  "hookT": "Laper? Ngemil Dulu Aja, Yuk!",
-  "hookD": "Snack sehat, harga anak kos friendly. Pesan online, dikirim ke rumah. Kemasan asli dari produsen.",
   "PAIN": [
     {
       "img": "images/pain1.jpg",
@@ -191,28 +196,37 @@
   ],
   "SOLUSI": {
     "img": "images/solusi.jpg",
-    "label": "SOLUSINYA DI KRIPZZ ✨",
     "judul": "Pesan Gampang, Bayar Gampang, Sampai Cepat.",
+    "kirim": "Buat kamu di Kota Malang, bisa SAME DAY — pesan hari ini, snack sampai hari ini juga. Buat luar kota, aman via ekspedisi: JNE, J&T, SPX / Shopee Express, Lion Parcel, dan ekspedisi lainnya. Semua dipacking rapat + bubble wrap biar nggak remuk di jalan.",
+    "bayar": "Tinggal pilih yang paling enak buat kamu: QRIS — scan langsung beres, E-Wallet — DANA / OVO / GoPay / ShopeePay, Transfer Bank — tinggal transfer, kirim bukti, beres. Nggak perlu ribet, nggak perlu keluar rumah buat bayar.",
+    "alur": "➡️Pilih snack, jumlah sekalian cara bayar dan pengirimannya, konfirmasi WA Admin sekaligus bayar, tunggu di rumah. Udah, segampang itu🥰💯💢",
+    "label": "SOLUSINYA DI KRIPZZ ✨",
     "sub": "Udah nggak ada lagi drama was-was. Di Kripzz, semuanya kita bikin semudah jajan di warung sebelah.",
     "kirimJudul": "Kirimnya Ngebut, Pilihannya Banyak",
-    "kirim": "Buat kamu di Kota Malang, bisa SAME DAY — pesan hari ini, snack sampai hari ini juga. Buat luar kota, aman via ekspedisi: JNE, J&T, SPX / Shopee Express, Lion Parcel, dan ekspedisi lainnya. Semua dipacking rapat + bubble wrap biar nggak remuk di jalan.",
     "kirimPill1": "SAME DAY • Malang Kota",
     "kirimPill2": "JNE J&T SPX Lion Parcel + Lainnya",
     "bayarJudul": "Bayarnya Bebas, Nggak Ribet",
-    "bayar": "Tinggal pilih yang paling enak buat kamu: QRIS — scan langsung beres, E-Wallet — DANA / OVO / GoPay / ShopeePay, Transfer Bank — tinggal transfer, kirim bukti, beres. Nggak perlu ribet, nggak perlu keluar rumah buat bayar.",
     "bayarPill1": "QRIS",
     "bayarPill2": "E-Wallet",
     "bayarPill3": "Transfer Bank",
-    "alur": "➡️Pilih snack, jumlah sekalian cara bayar dan pengirimannya, konfirmasi WA Admin sekaligus bayar, tunggu di rumah. Udah, segampang itu🥰💯💢",
     "solusiImgs": []
   },
-  "PAIN_META": {
-    "label": "RELATE NGGAK? 🤔",
-    "judul": "Pernah Gini Juga Nggak Sih?",
-    "sub": "Ngemil itu harusnya seneng, bukan was-was. Tapi jujur aja, ini yang sering bikin kita mikir 2x sebelum checkout snack online...",
-    "closing": "Tenang, di Kripzz semua rasa was-was itu kita beresin. Lanjut ke bawah ya 👇",
-    "catatan": "Catatan: Kripzz adalah toko online & distributor berbagai produsen & supplier. Kemasan & Produk dijaga tetap asli dari produsen/suppliernya."
+  "SET": {
+    "wa": "62881082928759",
+    "pixel": "1105294762552962",
+    "view": 30,
+    "webhook": "https://hook.eu1.make.com/bojmm1en3tn35qe98ro4sfkr3lbtpru1",
+    "yt": "dQw4w9WgXcQ",
+    "hookBg": "#fff8ee",
+    "hookBgImg": "",
+    "hookImgs": [
+      "images/hook1.jpg",
+      "images/hook2.jpg",
+      "images/hook3.jpg"
+    ]
   },
+  "hookT": "Laper? Ngemil Dulu Aja, Yuk!",
+  "hookD": "Snack sehat, harga anak kos friendly. Pesan online, dikirim ke rumah. Kemasan asli dari produsen.",
   "TESTI": [
     {
       "img": "images/testi1.jpg",
@@ -228,6 +242,26 @@
       "img": "images/testi3.jpg",
       "nama": "Pembeli 3",
       "caption": "Chat WA testimoni 3"
+    },
+    {
+      "img": "images/testi4.jpg",
+      "nama": "Pembeli 4",
+      "caption": "Chat WA testimoni 4"
+    },
+    {
+      "img": "images/testi5.jpg",
+      "nama": "Pembeli 5",
+      "caption": "Chat WA testimoni 5"
+    },
+    {
+      "img": "images/testi6.jpg",
+      "nama": "Pembeli 6",
+      "caption": "Chat WA testimoni 6"
+    },
+    {
+      "img": "images/testi7.jpg",
+      "nama": "Pembeli 7",
+      "caption": "Chat WA testimoni 7"
     }
   ],
   "TESTI_META": {
@@ -237,5 +271,12 @@
     "autoplay": true,
     "interval": 4
   },
-  "IMG_VER": 1797429152376
+  "PAIN_META": {
+    "label": "RELATE NGGAK? 🤔",
+    "judul": "Pernah Gini Juga Nggak Sih?",
+    "sub": "Ngemil itu harusnya seneng, bukan was-was. Tapi jujur aja, ini yang sering bikin kita mikir 2x sebelum checkout snack online...",
+    "closing": "Tenang, di Kripzz semua rasa was-was itu kita beresin. Lanjut ke bawah ya 👇",
+    "catatan": "Catatan: Kripzz adalah toko online & distributor berbagai produsen & supplier. Kemasan & Produk dijaga tetap asli dari produsen/suppliernya."
+  },
+  "IMG_VER": 1797574206202
 }
