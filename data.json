@@ -6,7 +6,7 @@
       "harga": 35700,
       "coret": 38000,
       "singkat": "Bersih, wangi, hemat.",
-      "desk": "Deterjen cair kemasan 450ml, pas buat cucian harian keluarga maupun anak kos.\n\nTinggal tuang secukupnya, busanya pas, wanginya nempel di pakaian. Kemasan asli dari produsennya, bukan repack.\n\nYang di Kota Malang bisa SAME DAY 🏍️\nChat Admin dulu kalau mau sekalian tanya stok kebutuhan lain.\n\nDikirim dari Kota Malang, Jawa Timur",
+      "desk": "Deterjen cair kemasan 450ml, pas buat cucian harian keluarga maupun anak kos.\n\nTinggal tuang secukupnya, busanya pas, wanginya nempel di pakaian. Kemasan asli dari produsennya, bukan repack.\n\nKalau sekota dengan penjualnya, bisa sameday pakai ojek online pilihanmu atau antar mandiri, atur santai di WA 🏍️\nChat Admin dulu kalau mau sekalian tanya stok kebutuhan lain.\n\nAsal pengiriman dan aturan sameday bisa ditanyakan ke Admin di WA.",
       "img": "images/1000187406.jpg",
       "yt": "",
       "status": "Tersedia",
@@ -28,7 +28,9 @@
         "images/1000187134.jpg",
         "images/1000187131.jpg",
         "images/1000187406.jpg"
-      ]
+      ],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
     },
     {
       "id": 2,
@@ -43,7 +45,9 @@
       "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": []
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
     },
     {
       "id": 3,
@@ -58,7 +62,9 @@
       "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": []
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
     },
     {
       "id": 4,
@@ -73,7 +79,9 @@
       "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": []
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
     },
     {
       "id": 5,
@@ -88,7 +96,9 @@
       "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": []
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
     },
     {
       "id": 6,
@@ -103,7 +113,9 @@
       "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": []
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
     }
   ],
   "BANNERS": [
@@ -127,7 +139,9 @@
       ],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": []
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
     },
     {
       "id": 102,
@@ -143,7 +157,9 @@
       "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": []
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
     },
     {
       "id": 103,
@@ -159,25 +175,12 @@
       "imgs": [],
       "varianAktif": false,
       "varianTipe": "warna",
-      "varian": []
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
     }
   ],
-  "PROMOS": [
-    {
-      "judul": "OKLIN10 - Diskon 10%",
-      "kode": "OKLIN10",
-      "nilai": "Diskon 10%",
-      "desk": "Diskon 10% untuk semua produk.\n\nSyarat:\n- Berlaku 1x per pesanan\n- Tidak bisa digabung promo lain",
-      "aktif": true
-    },
-    {
-      "judul": "GRATIS ONGKIR Malang",
-      "kode": "MALANGFREE",
-      "nilai": "Ongkir Rp0 (Same Day Malang)",
-      "desk": "Gratis ongkir untuk pengiriman Same Day Malang.\n\nSyarat:\n- Lokasi di Kota Malang\n- Konfirmasi admin di WA",
-      "aktif": true
-    }
-  ],
+  "PROMOS": [],
   "PAIN": [
     {
       "img": "images/pain1.jpg",
@@ -197,13 +200,13 @@
   "SOLUSI": {
     "img": "images/solusi.jpg",
     "judul": "Pilih, Chat, Beres. Barang Kami Antar.",
-    "kirim": "Buat kamu di Kota Malang, bisa SAME DAY — pesan hari ini, kebutuhanmu sampai hari ini juga. Buat luar kota, aman via ekspedisi: JNE, J&T, SPX / Shopee Express, Lion Parcel, dan ekspedisi lainnya. Semua dipacking rapat biar nggak bocor atau penyok di jalan.",
+    "kirim": "Asal pengiriman tertera di deskripsi tiap produk. Kalau sekota dengan penjualnya, bisa sameday pakai ojek online pilihanmu atau antar mandiri, atur santai di WA. Kalau beda kota, aman via ekspedisi JNE, J&T, SPX, Lion Parcel, dan lainnya. Semua dipacking rapat biar nggak bocor atau penyok di jalan.",
     "bayar": "Tinggal pilih yang paling enak buat kamu: QRIS — scan langsung beres, E-Wallet — DANA / OVO / GoPay / ShopeePay, Transfer Bank — tinggal transfer, kirim bukti, beres. Nggak perlu keluar rumah buat bayar.",
     "alur": "➡️ Scroll santai, pilih kebutuhan yang lagi habis, masukkan keranjang sekalian atur kirim & bayarnya, konfirmasi lewat WA Admin, lalu tunggu di rumah atau kos. Udah, segampang itu 🥰",
     "label": "GAMPANGNYA DI O-KLIN ✨",
-    "sub": "Nggak ada drama scroll berjam-jam. Di O-klin rasanya kayak titip belanja ke toko langganan dekat rumah, tinggal bilang butuh apa.",
+    "sub": "Nggak ada drama scroll berjam-jam. Di O-klin rasanya kayak titip belanja ke toko langganan dekat rumah, tinggal bilang butuh apa. Tiap penjual menentukan cashback-nya sendiri, ada yang rupiah ada yang persen, semuanya langsung motong total tanpa kode promo.",
     "kirimJudul": "Diantar Cepat, Dekat Sini Aja",
-    "kirimPill1": "SAME DAY • Malang Kota",
+    "kirimPill1": "SAME DAY • Jika Sekota",
     "kirimPill2": "JNE J&T SPX Lion Parcel + Lainnya",
     "bayarJudul": "Bayarnya Bebas, Nggak Ribet",
     "bayarPill1": "QRIS",
@@ -217,7 +220,7 @@
     "view": 30,
     "webhook": "",
     "yt": "dQw4w9WgXcQ",
-    "hookBg": "#fff8ee",
+    "hookBg": "#ffffff",
     "hookBgImg": "",
     "hookImgs": [
       "images/hook1.jpg",
@@ -226,7 +229,7 @@
     ]
   },
   "hookT": "Kebutuhan Rumah & Kos, Tinggal Chat Aja",
-  "hookD": "Scroll santai, pilih yang lagi habis, biar kami yang antar. Deterjen, sabun, sampai kebutuhan harian lain, harga bersahabat buat keluarga dan anak kos. Kemasan asli, dari penjual lokal Malang.",
+  "hookD": "Scroll santai, pilih yang lagi habis, biar kami yang antar. Deterjen, sabun, sampai kebutuhan harian lain, harga bersahabat buat keluarga dan anak kos. Kemasan asli dari penjualnya, dan banyak produk ada cashback dari penjual yang langsung dipotong di total belanjamu.",
   "TESTI": [
     {
       "img": "images/testi1.jpg",
@@ -276,7 +279,7 @@
     "judul": "Belanja Online, Kok Malah Ribet?",
     "sub": "Niatnya hemat waktu dan tenaga, eh malah scroll berjam-jam banding-banding harga. Ujung-ujungnya ongkir lebih mahal dari barangnya...",
     "closing": "Tenang, di O-klin belanjanya dibuat sesantai titip ke toko langganan. Lanjut ke bawah ya 👇",
-    "catatan": "Catatan: O-klin adalah toko online lokal yang membantu menjualkan produk berbagai produsen & supplier di sekitar Malang. Kemasan & produk dijaga tetap asli dari produsen/suppliernya."
+    "catatan": "Catatan: O-klin adalah toko online yang membantu menjualkan produk berbagai produsen & supplier. Kemasan & produk dijaga tetap asli dari produsen/suppliernya."
   },
   "IMG_VER": 1797689810651
 }
