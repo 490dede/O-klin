@@ -58,7 +58,35 @@ input,select,textarea{width:100%;padding:11px 12px;border:2px solid #ffd9a0;bord
 #painGrid .kartu img{width:100%;height:auto;object-fit:contain}
 #solusi .kartu img{width:100%;height:auto;object-fit:contain}
 #solusiGallery img{width:100% !important;height:auto !important;object-fit:contain}
-</style></head>
+</style><!-- ADD-ONLY V8.25: Rem awal anti-loop gambar. Dipasang di head sebelum gambar bawaan template dimuat, memutus pengulangan src yang sama persis setelah gagal. Kode lama tidak diubah/dihapus, UI pembeli tidak berubah. -->
+<script>
+(function(){
+try{
+var CAD825="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#f3e9d7"/><text x="50%" y="50%" font-family="sans-serif" font-size="34" fill="#a08b6d" text-anchor="middle">Gambar belum ada</text></svg>');
+var proto=HTMLImageElement.prototype;
+var desc=Object.getOwnPropertyDescriptor(proto,"src");
+if(!desc||!desc.get||!desc.set) return;
+function href825(v){ try{ return new URL(String(v),location.href).href; }catch(e){ return String(v); } }
+function putus825(img,v){
+  var now="";
+  try{ now=desc.get.call(img); }catch(e){}
+  return !!now && String(v).indexOf("data:")!==0 && href825(v)===now && img.complete && img.naturalWidth===0;
+}
+Object.defineProperty(proto,"src",{
+  configurable:true,
+  enumerable:desc.enumerable,
+  get:function(){ return desc.get.call(this); },
+  set:function(v){ if(putus825(this,v)) v=CAD825; desc.set.call(this,v); }
+});
+var setAttr825=Element.prototype.setAttribute;
+Element.prototype.setAttribute=function(n,v){
+  if(this.tagName==="IMG" && String(n).toLowerCase()==="src" && putus825(this,v)) v=CAD825;
+  return setAttr825.call(this,n,v);
+};
+}catch(e){}
+})();
+</script>
+</head>
 <body>
 <header><div class="wrap topbar"><div class="logo">Kripzz<span>.</span></div><div><a href="#produk" class="btn" style="text-decoration:none">Lihat Snack</a></div></div></header>
 <main class="wrap">
@@ -1130,4 +1158,343 @@ downloadPendingImages=function(){
 })();
 </script>
 
+
+<!-- ADD-ONLY V8.16: lebar LP 430px -> 470px (jarak pinggir di HP layar lebar jadi separuh). Header disamakan 470px supaya sejajar. Kode lama tidak diubah/dihapus. -->
+<style>
+.wrap{max-width:470px}
+header{max-width:470px}
+</style>
+
+
+<!-- ADD-ONLY V8.17: Editor - Download File Bagikan sesuai data terbaru (og:title/description/image per produk & banner). Kode lama tidak diubah/dihapus. -->
+<script>
+(function(){
+function esc817(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function base817(){var b=location.href.split("?")[0].split("#")[0].replace(/index\.html$/,"");if(b.slice(-1)!=="/")b+="/";return b;}
+function stub817(it,isB){
+ var toko=(document.querySelector(".logo")?document.querySelector(".logo").textContent.trim():"")||document.title;
+ var judul=it.nama+" - "+toko;
+ var img=it.img||""; if(img && !/^https?:\/\//.test(img)) img=base817()+img.replace(/^\//,"");
+ var file=(isB?"banner-":"produk-")+it.id+".html";
+ var tujuan="../?"+(isB?"banner=":"produk=")+it.id;
+ return {name:file,isi:'<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>'+esc817(judul)+'</title>'
+ +'<meta property="og:type" content="product"><meta property="og:title" content="'+esc817(judul)+'">'
+ +'<meta property="og:description" content="'+esc817(it.singkat||"")+'">'
+ +'<meta property="og:url" content="'+base817()+'bagikan/'+file+'">'
+ +'<meta property="og:image" content="'+esc817(img)+'">'
+ +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc817(img)+'">'
+ +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script>
+</body></html>'};
+}
+window.downloadBagikan=function(){
+ var files=[];
+ (typeof PRODUCTS!=="undefined"?PRODUCTS:[]).forEach(function(p){files.push(stub817(p,false));});
+ (typeof BANNERS!=="undefined"?BANNERS:[]).forEach(function(b){files.push(stub817(b,true));});
+ if(!files.length){alert("Data produk/banner belum terbaca.");return;}
+ files.forEach(function(f,i){setTimeout(function(){dlBlob(f.name,new Blob([f.isi],{type:"text/html"}));},i*700);});
+ alert("File bagikan terdownload ("+files.length+" file: produk-1.html dst, banner-101.html dst). Upload Replace file yang produknya berubah ke folder bagikan/ di GitHub. data.json dan gambar TIDAK perlu di-upload ulang untuk ini.");
+};
+function pasang817(){
+ var btn=document.querySelector('button[onclick="downloadPendingImages()"]');
+ if(!btn||document.getElementById("btnBagikan817"))return;
+ var b=document.createElement("button");b.id="btnBagikan817";b.className="btn";b.style.margin="6px 0 0 6px";
+ b.textContent="Download File Bagikan";b.onclick=function(){downloadBagikan();};
+ btn.parentNode.insertBefore(b,btn.nextSibling);
+}
+setInterval(pasang817,800);pasang817();
+})();
+</script>
+
+
+<!-- ADD-ONLY V8.18: (1) Pixel Meta sungguhan dari SET.pixel: PageView, ViewContent scroll, AddToCart, InitiateCheckout. (2) Webhook checkout untuk bahan CAPI Purchase di Make. (3) Pesan WA dienkode aman. (4) Alamat gambar dibersihkan dari spasi nyasar. Kode lama tidak diubah/dihapus. -->
+<script>
+(function(){
+function bersihPath818(p){return typeof p==="string"?p.trim().replace(/\s*\/\s*/g,"/"):p;}
+function bersihData818(){try{(PRODUCTS||[]).concat(BANNERS||[]).forEach(function(it){if(it.img)it.img=bersihPath818(it.img);if(it.imgs)it.imgs=it.imgs.map(bersihPath818);});}catch(e){}}
+setInterval(bersihData818,1500);
+var __dl818=null;
+setInterval(function(){if(typeof downloadData==="function"&&downloadData!==__dl818){var asli=downloadData;__dl818=function(){bersihData818();asli();};downloadData=__dl818;}},1000);
+/* ---- Pixel ---- */
+var pixelSiap818=false;
+function muatPixel818(){
+ if(pixelSiap818)return;
+ var id=(typeof SET!=="undefined"&&SET.pixel)?String(SET.pixel).trim():"";
+ if(!/^\d{5,}$/.test(id))return;
+ pixelSiap818=true;
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init',id);
+ fbq('track','PageView');
+ var el=document.getElementById("pixelStatus");if(el)el.textContent="Pixel Aktif ("+id+")";
+}
+setInterval(muatPixel818,800);muatPixel818();
+function track818(nama,data,eventId){try{if(window.fbq)fbq('track',nama,data||{},eventId?{eventID:eventId}:undefined);}catch(e){}}
+function isiKeranjang818(){return (typeof CART!=="undefined"?CART:[]).map(function(c){return{id:String(c.id),quantity:c.qty,item_price:c.harga};});}
+function total818(){return (typeof CART!=="undefined"?CART:[]).reduce(function(s,c){return s+c.harga*c.qty;},0);}
+/* ViewContent saat scroll mencapai SET.view % */
+var vcTerkirim818=false;
+window.addEventListener('scroll',function(){
+ if(vcTerkirim818||!pixelSiap818)return;
+ var persen=(typeof SET!=="undefined"&&SET.view)?+SET.view:50;
+ var maks=document.documentElement.scrollHeight-window.innerHeight;
+ if(maks>0&&(window.scrollY/maks*100)>=persen){vcTerkirim818=true;track818('ViewContent',{content_name:document.title,value:0,currency:'IDR'});}
+},{passive:true});
+/* AddToCart: dengarkan tombol Masukkan di modal */
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.id==="mAdd"){
+  setTimeout(function(){
+   var c=(typeof CART!=="undefined"&&CART.length)?CART[CART.length-1]:null;
+   if(c)track818('AddToCart',{content_ids:[String(c.id)],content_name:c.nama,content_type:'product',contents:[{id:String(c.id),quantity:c.qty,item_price:c.harga}],value:c.harga*c.qty,currency:'IDR'});
+  },300);
+ }
+},true);
+/* ---- Checkout WA: pesan dienkode aman + InitiateCheckout + webhook ---- */
+function pasangCheckout818(){
+ var btn=document.getElementById("waBtn");if(!btn||btn.__v818)return;btn.__v818=true;
+ btn.onclick=function(){
+  var v=(typeof validateCart==="function")?validateCart():{ok:false};
+  if(!v.ok){
+   if(!v.nama)document.getElementById("eNama").textContent="Wajib diisi";
+   if(!v.lok)document.getElementById("eLokasi").textContent="Wajib diisi";
+   if(!v.kir)document.getElementById("eKirim").textContent="Pilih 1 dulu";
+   if(!v.bay)document.getElementById("eBayar").textContent="Pilih 1 dulu";
+   var first=document.getElementById(!v.nama?"fNama":!v.lok?"fLokasi":!v.kir?"fKirim":"fBayar");
+   if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
+   return;
+  }
+  var sub=total818();
+  var kode=document.getElementById("fPromoKode").value.trim();
+  var cp=(typeof calcPromo==="function")?calcPromo(sub,kode,v.kir):{disc:0,freeOngkir:false};
+  var toko=(document.querySelector(".logo")?document.querySelector(".logo").textContent.trim():"Toko");
+  var baris=["Halo "+toko+"! Saya mau pesan:"];
+  CART.forEach(function(c){baris.push("- "+c.nama+(c.varian?" ("+c.varian+")":"")+" x "+c.qty+" = "+rp(c.harga*c.qty));});
+  baris.push("Subtotal: "+rp(sub));
+  baris.push("Promo ("+(kode||"Tanpa Promo")+"): -"+rp(cp.disc));
+  if(cp.freeOngkir)baris.push("Ongkir: GRATIS (Promo)");
+  baris.push("Total (belum ongkir): "+rp(sub-cp.disc));
+  baris.push("Nama: "+v.nama);
+  baris.push("Lokasi Pengiriman: "+v.lok);
+  baris.push("Pengiriman: "+v.kir);
+  baris.push("Pembayaran: "+v.bay);
+  var eventId="checkout-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+  track818('InitiateCheckout',{content_ids:CART.map(function(c){return String(c.id);}),contents:isiKeranjang818(),content_type:'product',value:sub-cp.disc,currency:'IDR',num_items:CART.reduce(function(s,c){return s+c.qty;},0)},eventId);
+  var hook=(typeof SET!=="undefined"&&SET.webhook)?String(SET.webhook).trim():"";
+  if(/^https?:\/\//.test(hook)){
+   var payload=JSON.stringify({event:"InitiateCheckout",event_id:eventId,event_time:Math.floor(Date.now()/1000),value:sub-cp.disc,currency:"IDR",contents:isiKeranjang818(),nama:v.nama,lokasi:v.lok,pengiriman:v.kir,pembayaran:v.bay,promo:kode,url:location.href});
+   try{if(navigator.sendBeacon)navigator.sendBeacon(hook,new Blob([payload],{type:"text/plain"}));else fetch(hook,{method:"POST",body:payload,keepalive:true,mode:"no-cors"});}catch(e){}
+  }
+  window.open("https://wa.me/"+SET.wa+"?text="+encodeURIComponent(baris.join("\n")),"_blank");
+ };
+}
+setInterval(pasangCheckout818,800);pasangCheckout818();
+})();
+</script>
+
+
+<!-- ADD-ONLY V8.19: Pembeli selalu membaca data.json live dari GitHub. Ingatan browser (localStorage) hanya dipakai saat Dashboard pemilik terbuka. Kode lama tidak diubah/dihapus. -->
+<script>
+(function(){
+function dashboardTerbuka819(){var d=document.getElementById("dashboard");return d&&d.style.display!=="none"&&d.style.display!=="";}
+function gambarUlang819(){
+ try{renderHook();}catch(e){}
+ try{renderPain();}catch(e){}
+ try{renderSolusi();}catch(e){}
+ try{renderTesti();}catch(e){}
+ try{renderGrids();}catch(e){}
+ try{renderPromos();}catch(e){}
+ try{renderCart();}catch(e){}
+}
+function terapkanLive819(){
+ if(dashboardTerbuka819())return;
+ fetch("data.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+  if(dashboardTerbuka819())return;
+  if(d.PRODUCTS)PRODUCTS=d.PRODUCTS;
+  if(d.BANNERS)BANNERS=d.BANNERS;
+  if(d.PROMOS)PROMOS=d.PROMOS;
+  if(d.PAIN)PAIN=d.PAIN;
+  if(d.PAIN_META)PAIN_META=d.PAIN_META;
+  if(d.SOLUSI)SOLUSI=d.SOLUSI;
+  if(d.TESTI)TESTI=d.TESTI;
+  if(d.TESTI_META)TESTI_META=d.TESTI_META;
+  if(d.SET){var emailLama=SET.email;SET=Object.assign({},SET,d.SET);if(!SET.email)SET.email=emailLama;}
+  if(d.hookT)document.getElementById("hookTitle").textContent=d.hookT;
+  if(d.hookD)document.getElementById("hookDesc").textContent=d.hookD;
+  gambarUlang819();
+ }).catch(function(){});
+}
+var statusDash819=false;
+setInterval(function(){
+ var terbuka=dashboardTerbuka819();
+ if(terbuka&&!statusDash819){
+  /* Pemilik masuk Editor: pulihkan draft dari ingatan browser ini */
+  try{loadLocal();}catch(e){}
+  try{buildEditors();}catch(e){}
+  gambarUlang819();
+ }
+ if(!terbuka&&statusDash819){
+  /* Pemilik keluar Editor: pembeli kembali ke data live */
+  terapkanLive819();
+ }
+ statusDash819=terbuka;
+},700);
+setTimeout(terapkanLive819,900);
+setTimeout(terapkanLive819,2500);
+})();
+</script>
+
+
+<!-- ADD-ONLY V8.20: Editor selalu dibuka dari data.json live (produk, banner, setting). Draft lama di ingatan browser perangkat lain tidak menimpa Editor. Kode lama tidak diubah/dihapus. -->
+<script>
+(function(){
+function dashboardTerbuka820(){var d=document.getElementById("dashboard");return d&&d.style.display!=="none"&&d.style.display!=="";}
+function terapkanLiveKeEditor820(){
+ fetch("data.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+  if(!dashboardTerbuka820())return;
+  if(d.PRODUCTS)PRODUCTS=d.PRODUCTS;
+  if(d.BANNERS)BANNERS=d.BANNERS;
+  if(d.PROMOS)PROMOS=d.PROMOS;
+  if(d.PAIN)PAIN=d.PAIN;
+  if(d.PAIN_META)PAIN_META=d.PAIN_META;
+  if(d.SOLUSI)SOLUSI=d.SOLUSI;
+  if(d.TESTI)TESTI=d.TESTI;
+  if(d.TESTI_META)TESTI_META=d.TESTI_META;
+  if(d.SET){var emailLama=SET.email;SET=Object.assign({},SET,d.SET);if(!SET.email)SET.email=emailLama;}
+  if(d.hookT)document.getElementById("hookTitle").textContent=d.hookT;
+  if(d.hookD)document.getElementById("hookDesc").textContent=d.hookD;
+  try{buildEditors();}catch(e){}
+  try{renderHook();renderPain();renderSolusi();renderTesti();renderGrids();renderPromos();renderCart();}catch(e){}
+  var peta=[["wa","sWA"],["pixel","sPixel"],["webhook","sWebhook"],["yt","sYT"],["view","sView"],["email","sEmail"]];
+  peta.forEach(function(p){var el=document.getElementById(p[1]);if(el&&SET[p[0]]!==undefined&&SET[p[0]]!==null)el.value=SET[p[0]];});
+  var st=document.getElementById("pixelStatus");
+  if(st)st.textContent=SET.pixel?("Pixel Aktif ("+SET.pixel+")"):"Pixel Belum Diisi";
+ }).catch(function(){});
+}
+var statusDash820=false;
+setInterval(function(){
+ var terbuka=dashboardTerbuka820();
+ if(terbuka&&!statusDash820){setTimeout(terapkanLiveKeEditor820,300);setTimeout(terapkanLiveKeEditor820,1200);}
+ statusDash820=terbuka;
+},600);
+})();
+</script>
+
+
+
+<!-- ADD-ONLY V8.21: Download data.json selalu mengambil isi kolom Setting yang sedang tampil. -->
+<script>
+(function(){
+function sinkronKolom821(){
+ var peta=[["wa","sWA"],["pixel","sPixel"],["webhook","sWebhook"],["yt","sYT"],["email","sEmail"]];
+ peta.forEach(function(p){var el=document.getElementById(p[1]);if(el&&el.value&&String(el.value).trim()!=="")SET[p[0]]=String(el.value).trim();});
+ var sv=document.getElementById("sView");if(sv&&sv.value)SET.view=+sv.value||SET.view;
+}
+var __snap821=null;
+setInterval(function(){
+ if(typeof dataSnapshot==="function"&&dataSnapshot!==__snap821){var asli=dataSnapshot;__snap821=function(){sinkronKolom821();return asli();};dataSnapshot=__snap821;}
+},800);
+})();
+</script>
+<!-- ADD-ONLY V8.22: Penanda versi + Editor dipaksa sinkron ke data live tiap Dashboard terbuka. -->
+<script>
+(function(){
+window.__VERSI_LP="8.22";
+function dash822(){var d=document.getElementById("dashboard");return d&&d.style.display!=="none"&&d.style.display!=="";}
+var sudah822=false;
+setInterval(function(){
+ if(dash822()&&!sudah822){
+  sudah822=true;
+  fetch("data.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+   if(d.PRODUCTS)PRODUCTS=d.PRODUCTS;
+   if(d.BANNERS)BANNERS=d.BANNERS;
+   if(d.PROMOS)PROMOS=d.PROMOS;
+   if(d.PAIN)PAIN=d.PAIN;
+   if(d.SOLUSI)SOLUSI=d.SOLUSI;
+   if(d.TESTI)TESTI=d.TESTI;
+   if(d.SET){var em=SET.email;SET=Object.assign({},SET,d.SET);if(!SET.email)SET.email=em;}
+   if(d.hookT)document.getElementById("hookTitle").textContent=d.hookT;
+   if(d.hookD)document.getElementById("hookDesc").textContent=d.hookD;
+   try{buildEditors();}catch(e){}
+   [["wa","sWA"],["pixel","sPixel"],["webhook","sWebhook"],["yt","sYT"],["view","sView"],["email","sEmail"]].forEach(function(p){var el=document.getElementById(p[1]);if(el&&SET[p[0]]!==undefined&&SET[p[0]]!==null)el.value=SET[p[0]];});
+   try{renderGrids();renderPromos();renderCart();}catch(e){}
+  }).catch(function(){});
+ }
+ if(!dash822())sudah822=false;
+},600);
+})();
+</script>
+
+<!-- ADD-ONLY V8.23: Anti-loop gambar cadangan produk/banner. Kode lama tidak diubah/dihapus, UI pembeli tidak berubah. -->
+<script>
+(function(){
+window.__VERSI_LP="8.23";
+var CADANGAN823="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#f3e9d7"/><text x="50%" y="50%" font-family="sans-serif" font-size="34" fill="#a08b6d" text-anchor="middle">Gambar belum ada</text></svg>');
+function berhenti823(img){
+  try{ img.onerror=null; img.removeAttribute("onerror"); }catch(e){}
+  if(img.getAttribute("src")!==CADANGAN823) img.src=CADANGAN823;
+}
+function amankan823(img){
+  if(!img||img.tagName!=="IMG"||img.dataset.aman823) return;
+  img.dataset.aman823="1";
+  var asli=img.onerror;
+  try{ img.removeAttribute("onerror"); }catch(e){}
+  img.onerror=function(ev){
+    var gagal=img.src;
+    if(!asli){ berhenti823(img); return; }
+    try{ asli.call(img,ev); }catch(e){ berhenti823(img); return; }
+    if(img.src===gagal) berhenti823(img);
+  };
+}
+function pindai823(){ document.querySelectorAll("img").forEach(amankan823); }
+document.addEventListener("error",function(ev){
+  var img=ev.target;
+  if(img&&img.tagName==="IMG"&&!img.onerror&&String(img.src).indexOf("images/produk1.jpg")>=0) berhenti823(img);
+},true);
+pindai823();
+try{
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      m.addedNodes.forEach(function(n){
+        if(n.tagName==="IMG") amankan823(n);
+        else if(n.querySelectorAll) n.querySelectorAll("img").forEach(amankan823);
+      });
+    });
+  }).observe(document.documentElement,{childList:true,subtree:true});
+}catch(e){}
+setInterval(pindai823,1000);
+})();
+</script>
+<!-- ADD-ONLY V8.24: Rem keras anti-loop produk1.jpg. Error gambar cadangan diputus di capture sebelum handler lama jalan. Kode lama tidak diubah/dihapus, UI pembeli tidak berubah. -->
+<script>
+(function(){
+window.__VERSI_LP="8.24";
+var CADANGAN824="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#f3e9d7"/><text x="50%" y="50%" font-family="sans-serif" font-size="34" fill="#a08b6d" text-anchor="middle">Gambar belum ada</text></svg>');
+function berhenti824(img){
+  try{ img.onerror=null; img.removeAttribute("onerror"); }catch(e){}
+  if(img.getAttribute("src")!==CADANGAN824) img.src=CADANGAN824;
+}
+function isCadangan824(img){
+  return img&&img.tagName==="IMG"&&String(img.src).indexOf("images/produk1.jpg")>=0;
+}
+document.addEventListener("error",function(ev){
+  var img=ev.target;
+  if(!isCadangan824(img)) return;
+  var ei=parseInt(img.getAttribute("data-ei")||"99",10);
+  if(ei<4) return;
+  ev.stopPropagation();
+  if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+  berhenti824(img);
+},true);
+function pindai824(){
+  document.querySelectorAll("img").forEach(function(img){
+    if(isCadangan824(img)&&img.complete&&img.naturalWidth===0){
+      var ei=parseInt(img.getAttribute("data-ei")||"99",10);
+      if(ei>=4) berhenti824(img);
+    }
+  });
+}
+pindai824();
+setInterval(pindai824,500);
+})();
+</script>
+<!-- ADD-ONLY V8.25: Penanda versi rem awal anti-loop. -->
+<script>window.__VERSI_LP="8.25";</script>
 </body></html>
