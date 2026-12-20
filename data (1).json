@@ -1,0 +1,273 @@
+{
+  "PRODUCTS": [
+    {
+      "id": 1,
+      "nama": "Super Clean Super Hemat Deterjen Cair 450ml",
+      "harga": 22000,
+      "coret": 24700,
+      "singkat": "Super bersih, wangi & hemat.",
+      "desk": "Eco-Wash Liquid Detergent bahan 98% natural origin ingredients dengan kekuatan bahan nabati yang ampuh mengangkat noda membandel, namun tetap lembut untuk serat pakaian dan aman untuk kulit sensitif.\n\n🌱 Keunggulan Utama:\n\n✅ Plant-Based Formula\nSurfaktan dari tanaman, biodegradable & ramah lingkungan\n\n✅ 0% Toxic Chemicals\nBebas SLS/SLES, klorin (pemutih keras), dan paraben\n\n👶 Aman untuk Keluarga & Bayi\nMinim residu kimia, tidak memicu gatal atau alergi\n\n🌊 Easy Rinse\nBusa mudah dibilas, hemat air, tanpa rasa licin\n\n🙌 Gentle on Hands\nNyaman untuk cuci manual, tidak membuat tangan panas atau kasar\n\n🧪 Kandungan Unggulan:\n- Plant-Based Cleaning Agents – daya bersih tinggi & mudah terurai\n- Coco-Betaine – busa lembut dari kelapa, ramah kulit\n- Vegetable Glycerin – menjaga kelembutan kain & tangan\n- Natural Mineral Salt – pengental alami yang aman\n- Purified Water – air murni tersaring untuk kualitas higienis\n\n\n📌 Cara Pakai:\nMesin Cuci: 30–50 ml untuk 5–7 kg cucian\n\nCuci Tangan: 30 ml / 10 liter air, rendam 15–30 menit\n\nNoda Berat: Oleskan langsung ke noda sebelum dicuci\n\n\n💡 Kenapa Harus Necerel Eco-Wash?\nKarena detergen biasa sering meninggalkan residu kimia yang membuat kulit gatal dan tangan kasar. Necerel membersihkan tuntas dengan tetap menjaga kesehatan keluarga.\n\n🛒 Saatnya beralih ke detergen yang lebih aman & ramah lingkungan!\n\ndikirim dari: Malang, Jawa Timur\nSameday untuk pengiriman kab. Malang",
+      "img": "images/1000188322.jpg",
+      "yt": "",
+      "status": "Tersedia",
+      "varianAktif": false,
+      "varianTipe": "ukuran",
+      "varian": [],
+      "imgs": [
+        "images/1000188323.jpg",
+        "images/1000188322.jpg"
+      ],
+      "cashbackJenis": "rupiah",
+      "cashbackNilai": 2000
+    },
+    {
+      "id": 2,
+      "nama": "Sabun Cuci Piring",
+      "harga": 15000,
+      "coret": 22000,
+      "singkat": "Kesat, busa melimpah.",
+      "desk": "Sabun cuci piring yang busanya melimpah dan cepat mengangkat lemak.\n\nPiring dan gelas kesat lagi, tangan tetap nyaman.\n\nChat Admin dulu kalau mau tanya ukuran yang tersedia.",
+      "img": "images/produk2.jpg",
+      "yt": "",
+      "status": "Sembunyikan",
+      "imgs": [],
+      "varianAktif": false,
+      "varianTipe": "warna",
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
+    },
+    {
+      "id": 3,
+      "nama": "Pembersih Lantai",
+      "harga": 13000,
+      "coret": 0,
+      "singkat": "Wangi, lantai kesat.",
+      "desk": "Pembersih lantai buat rumah dan kos yang pengin selalu wangi.\n\nSekali pel, lantai kesat dan ruangan segar lagi.",
+      "img": "images/produk3.jpg",
+      "yt": "",
+      "status": "Sembunyikan",
+      "imgs": [],
+      "varianAktif": false,
+      "varianTipe": "warna",
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
+    },
+    {
+      "id": 4,
+      "nama": "Sabun Mandi Cair",
+      "harga": 15000,
+      "coret": 18000,
+      "singkat": "Lembut di kulit, wangi segar.",
+      "desk": "Sabun mandi cair yang lembut di kulit.\n\nWanginya segar, pas buat mandi pagi sebelum kerja atau kuliah.",
+      "img": "images/produk4.jpg",
+      "yt": "",
+      "status": "Sembunyikan",
+      "imgs": [],
+      "varianAktif": false,
+      "varianTipe": "warna",
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
+    },
+    {
+      "id": 5,
+      "nama": "Pewangi & Pelembut Pakaian",
+      "harga": 14000,
+      "coret": 0,
+      "singkat": "Wangi nempel lebih lama.",
+      "desk": "Pewangi dan pelembut pakaian biar cucian nggak cuma bersih, tapi juga wangi dan lembut.\n\nPakaian keluarga dan anak kos jadi lebih pede dipakai.",
+      "img": "images/produk5.jpg",
+      "yt": "",
+      "status": "Sembunyikan",
+      "imgs": [],
+      "varianAktif": false,
+      "varianTipe": "warna",
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
+    },
+    {
+      "id": 6,
+      "nama": "Pembersih Kamar Mandi",
+      "harga": 12000,
+      "coret": 15000,
+      "singkat": "Kerak dan lumut minggat.",
+      "desk": "Pembersih kamar mandi buat kerak dan lumut yang bandel.\n\nKamar mandi bersih lagi tanpa gosok berjam-jam.",
+      "img": "images/produk6.jpg",
+      "yt": "",
+      "status": "Sembunyikan",
+      "imgs": [],
+      "varianAktif": false,
+      "varianTipe": "warna",
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
+    }
+  ],
+  "BANNERS": [
+    {
+      "id": 101,
+      "nama": "Paket Hemat Kebutuhan Rumah",
+      "harga": 29000,
+      "coret": 39000,
+      "singkat": "Paket hemat isi 3 kebutuhan.",
+      "desk": "Paket hemat isi 3 kebutuhan harian pilihan.\nHemat buat stok rumah atau kos, nggak perlu bolak-balik beli.\nChat Admin dulu kalau mau tanya isi paketnya.",
+      "img": "images/1000187406.jpg",
+      "yt": "",
+      "status": "Tersedia",
+      "label": "Paket Hemat",
+      "imgs": [
+        "images/1000187406.jpg",
+        "images/1000187134.jpg",
+        "images/1000187133.jpg",
+        "images/1000187132.jpg",
+        "images/1000187131.jpg"
+      ],
+      "varianAktif": false,
+      "varianTipe": "warna",
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
+    },
+    {
+      "id": 102,
+      "nama": "Deterjen Cair Andalan",
+      "harga": 18000,
+      "coret": 25000,
+      "singkat": "Yang paling sering dipesan.",
+      "desk": "Deterjen cair yang paling sering dipesan ulang.\n\nStok terbatas, buruan amankan buat stok di rumah.",
+      "img": "hero-16x9.webp",
+      "yt": "",
+      "status": "Sembunyikan",
+      "label": "Best Seller",
+      "imgs": [],
+      "varianAktif": false,
+      "varianTipe": "warna",
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
+    },
+    {
+      "id": 103,
+      "nama": "Paket Anak Kos",
+      "harga": 35000,
+      "coret": 45000,
+      "singkat": "Kebutuhan kos dalam satu paket.",
+      "desk": "Deterjen, sabun, dan kawan-kawannya dalam satu paket.\n\nPraktis buat anak kos, sekali pesan stok aman beberapa minggu.",
+      "img": "images/banner3.jpg",
+      "yt": "",
+      "status": "Sembunyikan",
+      "label": "Buat Kos",
+      "imgs": [],
+      "varianAktif": false,
+      "varianTipe": "warna",
+      "varian": [],
+      "cashbackJenis": "",
+      "cashbackNilai": 0
+    }
+  ],
+  "PROMOS": [],
+  "PAIN": [
+    {
+      "img": "images/pain1.jpg",
+      "judul": "Barang Datang, Kok Nggak Sesuai Foto?",
+      "desk": "Ini yang paling bikin was-was belanja online. Di foto kelihatan bagus, pas datang ukurannya beda, kemasannya penyok, atau malah bukan barang aslinya. Apalagi buat kebutuhan keluarga di rumah, nggak mau coba-coba.",
+      "pill1": "Takut nggak sesuai foto",
+      "pill2": "Takut barang nggak asli"
+    },
+    {
+      "img": "images/pain2.jpg",
+      "judul": "Stok Habis Pas Lagi Nggak Sempat Keluar?",
+      "desk": "Deterjen habis pas cucian numpuk, sabun habis pas lagi buru-buru. Mau keluar males, barangnya berat, belum antri dan macetnya. Buat anak kos sama aja, pulang kuliah udah capek, masih harus mampir beli kebutuhan.",
+      "pill1": "Takut kehabisan stok",
+      "pill2": "Males bawa barang berat"
+    }
+  ],
+  "SOLUSI": {
+    "img": "images/solusi.jpg",
+    "judul": "Pilih, Chat, Beres. Barang Kami Antar.",
+    "kirim": "Asal pengiriman tertera di deskripsi tiap produk. Kalau sekota dengan penjualnya, bisa sameday pakai ojek online pilihanmu atau antar mandiri, atur santai di WA. Kalau beda kota, aman via ekspedisi JNE, J&T, SPX, Lion Parcel, dan lainnya. Semua dipacking rapat biar nggak bocor atau penyok di jalan.",
+    "bayar": "Tinggal pilih yang paling enak buat kamu: QRIS — scan langsung beres, E-Wallet — DANA / OVO / GoPay / ShopeePay, Transfer Bank — tinggal transfer, kirim bukti, beres. Nggak perlu keluar rumah buat bayar.",
+    "alur": "➡️ Scroll santai, pilih kebutuhan yang lagi habis, masukkan keranjang sekalian atur kirim & bayarnya, konfirmasi lewat WA Admin, lalu tunggu di rumah atau kos. Udah, segampang itu 🥰",
+    "label": "GAMPANGNYA DI O-KLIN ✨",
+    "sub": "Nggak ada drama scroll berjam-jam. Di O-klin rasanya kayak titip belanja ke toko langganan dekat rumah, tinggal bilang butuh apa. Tiap penjual menentukan cashback-nya sendiri, ada yang rupiah ada yang persen, semuanya langsung motong total tanpa kode promo.",
+    "kirimJudul": "Diantar Cepat, Dekat Sini Aja",
+    "kirimPill1": "SAME DAY • Jika Sekota",
+    "kirimPill2": "JNE J&T SPX Lion Parcel + Lainnya",
+    "bayarJudul": "Bayarnya Bebas, Nggak Ribet",
+    "bayarPill1": "QRIS",
+    "bayarPill2": "E-Wallet",
+    "bayarPill3": "Transfer Bank",
+    "solusiImgs": []
+  },
+  "SET": {
+    "wa": "62881082928759",
+    "pixel": "",
+    "view": 30,
+    "webhook": "",
+    "yt": "dQw4w9WgXcQ",
+    "hookBg": "#ffffff",
+    "hookBgImg": "",
+    "hookImgs": [
+      "images/hook1.jpg",
+      "images/hook2.jpg",
+      "images/hook3.jpg"
+    ]
+  },
+  "hookT": "Kebutuhan Rumah & Kos, Tinggal Chat Aja",
+  "hookD": "Scroll santai, pilih yang lagi habis, biar kami yang antar. Deterjen, sabun, sampai kebutuhan harian lain, harga bersahabat buat keluarga dan anak kos. Kemasan asli dari penjualnya, dan banyak produk ada cashback dari penjual yang langsung dipotong di total belanjamu.",
+  "TESTI": [
+    {
+      "img": "images/testi1.jpg",
+      "nama": "Pembeli 1",
+      "caption": "Chat WA testimoni 1"
+    },
+    {
+      "img": "images/testi2.jpg",
+      "nama": "Pembeli 2",
+      "caption": "Chat WA testimoni 2"
+    },
+    {
+      "img": "images/testi3.jpg",
+      "nama": "Pembeli 3",
+      "caption": "Chat WA testimoni 3"
+    },
+    {
+      "img": "images/testi4.jpg",
+      "nama": "Pembeli 4",
+      "caption": "Chat WA testimoni 4"
+    },
+    {
+      "img": "images/testi5.jpg",
+      "nama": "Pembeli 5",
+      "caption": "Chat WA testimoni 5"
+    },
+    {
+      "img": "images/testi6.jpg",
+      "nama": "Pembeli 6",
+      "caption": "Chat WA testimoni 6"
+    },
+    {
+      "img": "images/testi7.jpg",
+      "nama": "Pembeli 7",
+      "caption": "Chat WA testimoni 7"
+    }
+  ],
+  "TESTI_META": {
+    "judul": "Kata Mereka yang Sudah Belanja",
+    "sub": "Bukan kata kami, tapi kata chat mereka ke Admin. Geser untuk lihat semua.",
+    "mode": "geser",
+    "autoplay": true,
+    "interval": 4
+  },
+  "PAIN_META": {
+    "label": "PERNAH NGALAMIN? 🤔",
+    "judul": "Belanja Online, Kok Malah Ribet?",
+    "sub": "Niatnya hemat waktu dan tenaga, eh malah scroll berjam-jam banding-banding harga. Ujung-ujungnya ongkir lebih mahal dari barangnya...",
+    "closing": "Tenang, di O-klin belanjanya dibuat sesantai titip ke toko langganan. Lanjut ke bawah ya 👇",
+    "catatan": "Catatan: O-klin adalah toko online yang membantu menjualkan produk berbagai produsen & supplier. Kemasan & produk dijaga tetap asli dari produsen/suppliernya."
+  },
+  "IMG_VER": 1797734575912
+}
