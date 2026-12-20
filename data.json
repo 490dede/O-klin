@@ -2,7 +2,7 @@
   "PRODUCTS": [
     {
       "id": 1,
-      "nama": "Super Clean Auper Hemat Deterjen Cair 450ml",
+      "nama": "Super Clean Super Hemat Deterjen Cair 450ml",
       "harga": 22000,
       "coret": 24700,
       "singkat": "Super bersih, wangi & hemat.",
@@ -10,7 +10,7 @@
       "img": "images/1000188322.jpg",
       "yt": "",
       "status": "Tersedia",
-      "varianAktif": true,
+      "varianAktif": false,
       "varianTipe": "ukuran",
       "varian": [],
       "imgs": [
