@@ -1771,4 +1771,24 @@ try{renderCart();}catch(e){}
 setInterval(function(){matikanPromo827();dekor827();suntikEditor827();},1500);
 })();
 </script>
+
+<!-- ADD-ONLY V8.32: sinkron ringkasan keranjang. Listener input lama masih menunjuk renderCart versi promo, sehingga mengetik di form menimpa cashback jadi Rp0. -->
+<script>
+(function(){
+function sinkron832(){
+ try{
+  if(typeof CART==="undefined"||typeof totalCb827!=="function")return;
+  var sub=CART.reduce(function(s,c){return s+c.harga*c.qty;},0);
+  var cb=totalCb827();
+  var st=document.getElementById("subtotal");if(st)st.textContent=rp(sub);
+  var pv=document.getElementById("promoVal");if(pv)pv.textContent="-"+rp(cb);
+  var tb=document.getElementById("totalBayar");if(tb)tb.textContent=rp(sub-cb);
+  var msg=document.getElementById("cbMsg827");
+  if(msg)msg.textContent=cb>0?("Kamu hemat "+rp(cb)+" dari cashback penjual."):"";
+ }catch(e){}
+}
+setInterval(sinkron832,400);sinkron832();
+window.__VERSI_LP="8.32";
+})();
+</script>
 </body></html>
