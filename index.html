@@ -111,12 +111,12 @@ Element.prototype.setAttribute=function(n,v){
 <div class="field"><label>Lokasi Pengiriman <span class="req">*</span></label><textarea id="fLokasi" rows="3" placeholder="Nama jalan, No rumah, RT/RW, Kecamatan, Kota/Kab, Patokan"></textarea><div class="err" id="eLokasi"></div></div>
 <div class="field"><label>Pilih Pengiriman <span class="req">*</span></label><select id="fKirim"><option value="">-- Pilih Pengiriman --</option><option>Sameday (Sekota, Atur di WA)</option><option>JNE</option><option>J&T</option><option>SPX</option><option>Lion Parcel</option><option>Lainnya</option></select><div class="err" id="eKirim"></div></div>
 <div class="field"><label>Pilih Cara Bayar <span class="req">*</span></label><select id="fBayar"><option value="">-- Pilih Cara Bayar --</option><option>QRIS</option><option>E-Wallet</option><option>Transfer Bank</option></select><div class="err" id="eBayar"></div></div>
-<div class="field" id="promoKodeField827" style="display:none"><label>Promo (Opsional)</label><div id="promoList"></div><input id="fPromoKode" placeholder="Kode promo"><button class="btn" type="button" onclick="applyPromoKode()" style="margin-top:8px;width:100%">Pakai Promo</button><div id="promoMsg" class="small" style="margin-top:6px"></div><p class="small">Atau klik salah satu promo di atas, lalu tekan Pakai Promo Ini.</p></div>
+<div class="field" id="promoKodeField827" style="display:none"><label>Promo (Opsional)</label><div id="promoList"></div><input id="fPromoKode" placeholder="Kode promo, contoh OKLIN10"><button class="btn" type="button" onclick="applyPromoKode()" style="margin-top:8px;width:100%">Pakai Promo</button><div id="promoMsg" class="small" style="margin-top:6px"></div><p class="small">Atau klik salah satu promo di atas, lalu tekan Pakai Promo Ini.</p></div>
 <div style="background:#ffffff;border-radius:12px;padding:12px"><div>Subtotal: <b id="subtotal">Rp0</b></div><div>Ongkir: <span id="ongkirVal">Konfirmasi admin di WA</span></div><div>Cashback Penjual: <b id="promoVal">-Rp0</b></div><div style="font-size:20px">Total bayar (belum ongkir): <b id="totalBayar">Rp0</b></div></div>
 <div class="field"><button id="waBtn" class="btn btn-green" style="width:100%;font-size:18px" disabled>Konfirmasi Pesanan lewat WA</button><div class="err" id="waHint">Lengkapi dulu: Nama, Lokasi Pengiriman, Pengiriman, Pembayaran</div></div>
 </div></section>
 </main>
-<footer class="footer wrap"><div>O-klin • Kebutuhan Rumah & Kos, Tinggal Chat Aja</div><div style="margin-top:10px"><a onclick="openLogin()">Masuk Pemilik</a> • <span id="pixelStatus"></span></div></footer>
+<footer class="footer wrap"><div>O-klin • Kebutuhan Rumah & Kos, Tinggal Chat Aja</div><div style="margin-top:10px"><a onclick="openLogin()" style="color:inherit;text-decoration:none;font-weight:400;font-style:normal;cursor:default">O-klin 2026</a><span id="pixelStatus" style="display:none"></span></div></footer>
 
 <!-- MODAL PRODUK / BANNER - SAMA PERSIS -->
 <div class="modal-bg" id="modalBg"><div class="modal"><span class="x" onclick="closeModal()">×</span>
@@ -1183,279 +1183,6 @@ function stub817(it,isB){
  +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc817(img)+'">'
  +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script>
 
-<!-- ADD-ONLY V8.27: Cashback penjual per produk/banner (Rupiah atau Persen, langsung dipotong di total),
-     kode promo momen dihapus, font Playfair Display + Plus Jakarta Sans, putih + hijau terang,
-     copy netral wilayah, sameday jika sekota. Kode lama tidak dihapus, fbq tetap. -->
-<style>
-body,button,input,select,textarea{font-family:'Plus Jakarta Sans',sans-serif}
-h1,h2,h3,.logo,.sec-title,.banner-overlay .b-title{font-family:'Playfair Display',serif}
-.hero h1{font-size:36px;line-height:1.12;letter-spacing:-.01em;font-weight:700}
-#hookDesc{line-height:1.6}
-.sec-title{font-size:30px;line-height:1.15;font-weight:700}
-.sec-sub{line-height:1.55}
-.logo{font-size:30px}
-section{margin:0 -14px;padding:28px 14px}
-#hook{background:#ffffff !important}
-#pain,#social{background:#f7fbf7}
-#solusi,#lainnya{background:#effaf1}
-#testimoni,#produk,#keranjang{background:#ffffff}
-.footer{margin:0 -14px;padding:24px 14px;background:#14532d;color:#dcfce7}
-.footer a{color:#ffffff}
-.badge{background:#dcfce7;color:#166534}
-.pill{border-color:#bbf7d0;color:#166534;background:#ffffff}
-.btn{background:#16a34a}
-.btn-outline{background:#ffffff;color:#16a34a;border:2px solid #16a34a}
-.btn-green{background:#25D366}
-.card,.kartu{border-color:#bbf7d0}
-.price{color:#15803d}
-.cb827{display:inline-block;background:#16a34a;color:#ffffff;font-weight:800;font-size:12px;padding:4px 9px;border-radius:999px;margin-top:6px}
-.cbModal827{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
-.cbCart827{color:#15803d;font-weight:800;font-size:13px}
-.cbField827 select,.cbField827 input{width:auto}
-</style>
-<script>
-(function(){
-window.__VERSI_LP="8.27";
-function itemById827(id){try{return (PRODUCTS||[]).concat(BANNERS||[]).find(function(x){return String(x.id)===String(id);});}catch(e){return null;}}
-function cbNilai827(it){return it?Math.max(0,parseFloat(it.cashbackNilai)||0):0;}
-function cbAda827(it){return !!(it&&(it.cashbackJenis==="rupiah"||it.cashbackJenis==="persen")&&cbNilai827(it)>0);}
-function cbLabel827(it){
-  if(!cbAda827(it))return "";
-  var n=cbNilai827(it);
-  return it.cashbackJenis==="persen"
-    ? ("Cashback "+(Math.round(n*10)/10).toString().replace(".",",")+"%")
-    : ("Cashback "+rp(n));
-}
-function cbPerUnit827(harga,it){
-  harga=+harga||0;
-  if(!cbAda827(it)||harga<=0)return 0;
-  var n=cbNilai827(it);
-  var cb=(it.cashbackJenis==="persen")?Math.floor(harga*n/100/100)*100:n;
-  return Math.min(harga,Math.max(0,cb));
-}
-function cbCart827(c){return cbPerUnit827(c.harga,itemById827(c.id))*(+c.qty||0);}
-function totalCb827(){try{return (CART||[]).reduce(function(s,c){return s+cbCart827(c);},0);}catch(e){return 0;}}
-
-/* ---- Badge cashback di kartu produk & banner ---- */
-function badge827(it){var s=document.createElement("span");s.className="cb827";s.textContent=cbLabel827(it);return s;}
-function dekor827(){
-  try{
-    var prods=(PRODUCTS||[]).filter(function(p){return p.status!=="Sembunyikan";});
-    document.querySelectorAll("#produkGrid .card").forEach(function(card,i){
-      var it=prods[i];
-      if(!cbAda827(it)||card.querySelector(".cb827"))return;
-      var box=card.querySelector(".p");
-      if(box)box.appendChild(badge827(it));
-    });
-    var bans=(BANNERS||[]).filter(function(p){return p.status!=="Sembunyikan";});
-    document.querySelectorAll("#bannerGrid .banner-card").forEach(function(card,i){
-      var it=bans[i];
-      if(!cbAda827(it)||card.querySelector(".cb827"))return;
-      var box=card.querySelector(".banner-overlay");
-      if(box){var wrap=document.createElement("div");wrap.appendChild(badge827(it));box.appendChild(wrap);}
-    });
-  }catch(e){}
-}
-if(typeof renderGrids==="function"){
-  var __renderGrids827=renderGrids;
-  renderGrids=function(){__renderGrids827();dekor827();};
-}
-
-/* ---- Cashback di modal produk/banner ---- */
-if(typeof openModal==="function"){
-  var __openModal827=openModal;
-  openModal=function(id){
-    __openModal827(id);
-    try{
-      var old=document.getElementById("cbModal827");
-      if(old)old.remove();
-      var it=itemById827(id);
-      if(cbAda827(it)){
-        var d=document.createElement("div");
-        d.id="cbModal827";d.className="cbModal827";
-        d.innerHTML="<b>"+cbLabel827(it)+"</b> dari penjual, langsung dipotong di total belanja. Tanpa kode promo.";
-        var desc=document.getElementById("mDesc");
-        if(desc&&desc.parentNode)desc.parentNode.insertBefore(d,desc);
-      }
-    }catch(e){}
-  };
-}
-
-/* ---- Keranjang: cashback per item, tanpa kode promo ---- */
-function pasangCbMsg827(){
-  try{
-    if(document.getElementById("cbMsg827"))return;
-    var pv=document.getElementById("promoVal");
-    if(pv&&pv.parentNode&&pv.parentNode.parentNode){
-      var d=document.createElement("div");
-      d.id="cbMsg827";
-      d.style.cssText="color:#15803d;font-weight:800;margin-top:6px";
-      pv.parentNode.parentNode.appendChild(d);
-    }
-  }catch(e){}
-}
-renderCart=function(){
-  pasangCbMsg827();
-  var el=document.getElementById("cartList");
-  if(el){
-    if(!CART.length){
-      el.innerHTML="<p class='small'>Keranjang masih kosong. Scroll dulu, siapa tahu ada yang lagi habis di rumah!</p>";
-    }else{
-      el.innerHTML=CART.map(function(c,i){
-        var cb=cbCart827(c);
-        return '<div class="cart-item"><img src="'+c.img+'" onerror="this.src=\'images/produk1.jpg\'">'
-          +'<div style="flex:1"><b>'+esc(c.nama)+'</b>'
-          +(c.varian?'<div class="small">'+esc(c.varian)+'</div>':'')
-          +'<div>'+rp(c.harga)+' x '+c.qty+' = <b>'+rp(c.harga*c.qty)+'</b></div>'
-          +(cb>0?'<div class="cbCart827">Cashback penjual -'+rp(cb)+'</div>':'')
-          +'</div><button class="btn btn-outline" onclick="CART.splice('+i+',1);renderCart()">Hapus</button></div>';
-      }).join("");
-    }
-  }
-  var sub=CART.reduce(function(s,c){return s+c.harga*c.qty;},0);
-  var cb=totalCb827();
-  var st=document.getElementById("subtotal");if(st)st.textContent=rp(sub);
-  var pv=document.getElementById("promoVal");if(pv)pv.textContent="-"+rp(cb);
-  var tb=document.getElementById("totalBayar");if(tb)tb.textContent=rp(sub-cb);
-  var msg=document.getElementById("cbMsg827");
-  if(msg)msg.textContent=cb>0?("Kamu hemat "+rp(cb)+" dari cashback penjual."):"";
-  var om=document.getElementById("ongkirVal");
-  var kir=document.getElementById("fKirim");
-  if(om)om.textContent=(kir&&kir.value.indexOf("Sameday")===0)?"Sameday sekota, ongkir atur di WA":"Konfirmasi admin di WA";
-  if(typeof validateCart==="function")validateCart();
-};
-try{
-  var fk=document.getElementById("fKirim");
-  if(fk)fk.addEventListener("change",function(){renderCart();});
-}catch(e){}
-
-/* ---- Checkout WA: rincian cashback per item, Pixel + webhook tetap jalan ---- */
-function pasangCheckout827(){
-  var btn=document.getElementById("waBtn");
-  if(!btn||btn.__v827)return;
-  btn.__v827=true;
-  btn.onclick=function(){
-    var v=(typeof validateCart==="function")?validateCart():{ok:false};
-    if(!v.ok){
-      if(!v.nama)document.getElementById("eNama").textContent="Wajib diisi";
-      if(!v.lok)document.getElementById("eLokasi").textContent="Wajib diisi";
-      if(!v.kir)document.getElementById("eKirim").textContent="Pilih 1 dulu";
-      if(!v.bay)document.getElementById("eBayar").textContent="Pilih 1 dulu";
-      var first=document.getElementById(!v.nama?"fNama":!v.lok?"fLokasi":!v.kir?"fKirim":"fBayar");
-      if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
-      return;
-    }
-    var sub=CART.reduce(function(s,c){return s+c.harga*c.qty;},0);
-    var cb=totalCb827();
-    var baris=["Halo O-klin! Saya mau pesan:"];
-    CART.forEach(function(c){
-      baris.push("- "+c.nama+(c.varian?" ("+c.varian+")":"")+" x "+c.qty+" = "+rp(c.harga*c.qty));
-      var cbi=cbCart827(c);
-      if(cbi>0)baris.push("  Cashback penjual: -"+rp(cbi));
-    });
-    baris.push("Subtotal: "+rp(sub));
-    if(cb>0)baris.push("Cashback Penjual: -"+rp(cb));
-    baris.push("Total (belum ongkir): "+rp(sub-cb));
-    baris.push("Nama: "+v.nama);
-    baris.push("Lokasi Pengiriman: "+v.lok);
-    baris.push("Pengiriman: "+v.kir);
-    baris.push("Pembayaran: "+v.bay);
-    var eventId="checkout-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
-    try{
-      if(window.fbq)fbq('track','InitiateCheckout',{
-        content_ids:CART.map(function(c){return String(c.id);}),
-        contents:CART.map(function(c){return{id:String(c.id),quantity:c.qty,item_price:c.harga};}),
-        content_type:'product',value:sub-cb,currency:'IDR',
-        num_items:CART.reduce(function(s,c){return s+c.qty;},0)
-      },{eventID:eventId});
-    }catch(e){}
-    var hook=(typeof SET!=="undefined"&&SET.webhook)?String(SET.webhook).trim():"";
-    if(/^https?:\/\//.test(hook)){
-      var payload=JSON.stringify({event:"InitiateCheckout",event_id:eventId,event_time:Math.floor(Date.now()/1000),value:sub-cb,currency:"IDR",contents:CART.map(function(c){return{id:String(c.id),quantity:c.qty,item_price:c.harga};}),nama:v.nama,lokasi:v.lok,pengiriman:v.kir,pembayaran:v.bay,promo:"",cashback:cb,url:location.href});
-      try{
-        if(navigator.sendBeacon)navigator.sendBeacon(hook,new Blob([payload],{type:"text/plain"}));
-        else fetch(hook,{method:"POST",body:payload,keepalive:true,mode:"no-cors"});
-      }catch(e){}
-    }
-    window.open("https://wa.me/"+SET.wa+"?text="+encodeURIComponent(baris.join("\n")),"_blank");
-  };
-}
-pasangCheckout827();
-setInterval(pasangCheckout827,800);
-
-/* ---- Editor: kolom Cashback Penjual per produk & banner ---- */
-function fieldCb827(prefix,i){
-  return '<div class="field cbField827"><label>Cashback Penjual</label>'
-    +'<div style="display:flex;gap:8px">'
-    +'<select id="'+prefix+'CbJenis'+i+'" style="flex:1"><option value="">Tidak ada</option><option value="rupiah">Rupiah (Rp)</option><option value="persen">Persen (%)</option></select>'
-    +'<input id="'+prefix+'CbNilai'+i+'" type="number" min="0" step="any" placeholder="Nilai" style="width:120px">'
-    +'</div><p class="small" style="margin:4px 0 0">Cashback dari penjual, langsung dipotong di total. Contoh Rupiah isi 2000, Persen isi 5. Tulis asal pengiriman dan aturan sameday penjual di deskripsi panjang.</p></div>';
-}
-function suntikEditor827(){
-  try{
-    [["produkEditor","p",PRODUCTS],["bannerEditor","b",BANNERS]].forEach(function(cfg){
-      var box=document.getElementById(cfg[0]);
-      if(!box)return;
-      box.querySelectorAll(":scope > .kartu").forEach(function(card,i){
-        if(card.querySelector(".cbField827"))return;
-        var it=(cfg[2]||[])[i];
-        var btn=card.querySelector("button.btn");
-        if(btn)btn.insertAdjacentHTML("beforebegin",fieldCb827(cfg[1],i));
-        else card.insertAdjacentHTML("beforeend",fieldCb827(cfg[1],i));
-        var sel=document.getElementById(cfg[1]+"CbJenis"+i);
-        var inp=document.getElementById(cfg[1]+"CbNilai"+i);
-        if(sel&&it)sel.value=it.cashbackJenis||"";
-        if(inp&&it)inp.value=it.cashbackNilai||"";
-      });
-    });
-  }catch(e){}
-}
-if(typeof buildEditors==="function"){
-  var __buildEditors827=buildEditors;
-  buildEditors=function(){__buildEditors827();suntikEditor827();};
-}
-function bacaCb827(prefix,i,it){
-  var j=document.getElementById(prefix+"CbJenis"+i);
-  var n=document.getElementById(prefix+"CbNilai"+i);
-  if(!j||!n||!it)return true;
-  var jenis=j.value;
-  var nilai=Math.max(0,parseFloat(n.value)||0);
-  if(!jenis)nilai=0;
-  var hargaEl=document.getElementById((prefix==="p"?"pHarga":"bHarga")+i);
-  var harga=hargaEl?(+hargaEl.value||0):(+it.harga||0);
-  var persen=(jenis==="persen")?nilai:((jenis==="rupiah"&&harga>0)?nilai/harga*100:0);
-  if(persen>30&&!confirm("Cashback ini lebih dari 30% harga. Yakin sudah benar, bukan salah ketik?"))return false;
-  it.cashbackJenis=jenis;
-  it.cashbackNilai=nilai;
-  return true;
-}
-if(typeof saveProd==="function"){
-  var __saveProd827=saveProd;
-  saveProd=function(i){if(!bacaCb827("p",i,PRODUCTS[i]))return;__saveProd827(i);};
-}
-if(typeof saveBanner==="function"){
-  var __saveBanner827=saveBanner;
-  saveBanner=function(i){if(!bacaCb827("b",i,BANNERS[i]))return;__saveBanner827(i);};
-}
-
-/* ---- Promo lama dimatikan total ---- */
-function matikanPromo827(){
-  try{
-    if(typeof PROMOS!=="undefined"&&PROMOS&&PROMOS.length)PROMOS=[];
-    var f=document.getElementById("promoKodeField827");
-    if(f)f.style.display="none";
-    document.querySelectorAll(".tab").forEach(function(t){
-      if((t.getAttribute("onclick")||"").indexOf("tPromo")>-1)t.style.display="none";
-    });
-  }catch(e){}
-}
-matikanPromo827();
-dekor827();
-suntikEditor827();
-try{renderCart();}catch(e){}
-setInterval(function(){matikanPromo827();dekor827();suntikEditor827();},1500);
-})();
-</script>
 </body></html>'};
 }
 window.downloadBagikan=function(){
@@ -1769,4 +1496,279 @@ setInterval(pindai824,500);
 </script>
 <!-- ADD-ONLY V8.25: Penanda versi rem awal anti-loop. -->
 <script>window.__VERSI_LP="8.26";</script>
+<!-- ADD-ONLY V8.28 (perbaikan penempatan V8.27 + footer): Cashback penjual per produk/banner (Rupiah atau Persen, langsung dipotong di total),
+     kode promo momen dihapus, font Playfair Display + Plus Jakarta Sans, putih + hijau terang,
+     copy netral wilayah, sameday jika sekota. Kode lama tidak dihapus, fbq tetap. -->
+<style>
+body,button,input,select,textarea{font-family:'Plus Jakarta Sans',sans-serif}
+h1,h2,h3,.logo,.sec-title,.banner-overlay .b-title{font-family:'Playfair Display',serif}
+.hero h1{font-size:36px;line-height:1.12;letter-spacing:-.01em;font-weight:700}
+#hookDesc{line-height:1.6}
+.sec-title{font-size:30px;line-height:1.15;font-weight:700}
+.sec-sub{line-height:1.55}
+.logo{font-size:30px}
+section{margin:0 -14px;padding:28px 14px}
+#hook{background:#ffffff !important}
+#pain,#social{background:#f7fbf7}
+#solusi,#lainnya{background:#effaf1}
+#testimoni,#produk,#keranjang{background:#ffffff}
+.footer{margin:0 auto;padding:24px 14px 50px;background:#14532d;color:#dcfce7}
+#pixelStatus{display:none !important}
+.footer a{text-decoration:none;font-weight:400;font-style:normal}
+.footer a{color:#ffffff}
+.badge{background:#dcfce7;color:#166534}
+.pill{border-color:#bbf7d0;color:#166534;background:#ffffff}
+.btn{background:#16a34a}
+.btn-outline{background:#ffffff;color:#16a34a;border:2px solid #16a34a}
+.btn-green{background:#25D366}
+.card,.kartu{border-color:#bbf7d0}
+.price{color:#15803d}
+.cb827{display:inline-block;background:#16a34a;color:#ffffff;font-weight:800;font-size:12px;padding:4px 9px;border-radius:999px;margin-top:6px}
+.cbModal827{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.cbCart827{color:#15803d;font-weight:800;font-size:13px}
+.cbField827 select,.cbField827 input{width:auto}
+</style>
+<script>
+(function(){
+window.__VERSI_LP="8.28";
+function itemById827(id){try{return (PRODUCTS||[]).concat(BANNERS||[]).find(function(x){return String(x.id)===String(id);});}catch(e){return null;}}
+function cbNilai827(it){return it?Math.max(0,parseFloat(it.cashbackNilai)||0):0;}
+function cbAda827(it){return !!(it&&(it.cashbackJenis==="rupiah"||it.cashbackJenis==="persen")&&cbNilai827(it)>0);}
+function cbLabel827(it){
+  if(!cbAda827(it))return "";
+  var n=cbNilai827(it);
+  return it.cashbackJenis==="persen"
+    ? ("Cashback "+(Math.round(n*10)/10).toString().replace(".",",")+"%")
+    : ("Cashback "+rp(n));
+}
+function cbPerUnit827(harga,it){
+  harga=+harga||0;
+  if(!cbAda827(it)||harga<=0)return 0;
+  var n=cbNilai827(it);
+  var cb=(it.cashbackJenis==="persen")?Math.floor(harga*n/100/100)*100:n;
+  return Math.min(harga,Math.max(0,cb));
+}
+function cbCart827(c){return cbPerUnit827(c.harga,itemById827(c.id))*(+c.qty||0);}
+function totalCb827(){try{return (CART||[]).reduce(function(s,c){return s+cbCart827(c);},0);}catch(e){return 0;}}
+
+/* ---- Badge cashback di kartu produk & banner ---- */
+function badge827(it){var s=document.createElement("span");s.className="cb827";s.textContent=cbLabel827(it);return s;}
+function dekor827(){
+  try{
+    var prods=(PRODUCTS||[]).filter(function(p){return p.status!=="Sembunyikan";});
+    document.querySelectorAll("#produkGrid .card").forEach(function(card,i){
+      var it=prods[i];
+      if(!cbAda827(it)||card.querySelector(".cb827"))return;
+      var box=card.querySelector(".p");
+      if(box)box.appendChild(badge827(it));
+    });
+    var bans=(BANNERS||[]).filter(function(p){return p.status!=="Sembunyikan";});
+    document.querySelectorAll("#bannerGrid .banner-card").forEach(function(card,i){
+      var it=bans[i];
+      if(!cbAda827(it)||card.querySelector(".cb827"))return;
+      var box=card.querySelector(".banner-overlay");
+      if(box){var wrap=document.createElement("div");wrap.appendChild(badge827(it));box.appendChild(wrap);}
+    });
+  }catch(e){}
+}
+if(typeof renderGrids==="function"){
+  var __renderGrids827=renderGrids;
+  renderGrids=function(){__renderGrids827();dekor827();};
+}
+
+/* ---- Cashback di modal produk/banner ---- */
+if(typeof openModal==="function"){
+  var __openModal827=openModal;
+  openModal=function(id){
+    __openModal827(id);
+    try{
+      var old=document.getElementById("cbModal827");
+      if(old)old.remove();
+      var it=itemById827(id);
+      if(cbAda827(it)){
+        var d=document.createElement("div");
+        d.id="cbModal827";d.className="cbModal827";
+        d.innerHTML="<b>"+cbLabel827(it)+"</b> dari penjual, langsung dipotong di total belanja. Tanpa kode promo.";
+        var desc=document.getElementById("mDesc");
+        if(desc&&desc.parentNode)desc.parentNode.insertBefore(d,desc);
+      }
+    }catch(e){}
+  };
+}
+
+/* ---- Keranjang: cashback per item, tanpa kode promo ---- */
+function pasangCbMsg827(){
+  try{
+    if(document.getElementById("cbMsg827"))return;
+    var pv=document.getElementById("promoVal");
+    if(pv&&pv.parentNode&&pv.parentNode.parentNode){
+      var d=document.createElement("div");
+      d.id="cbMsg827";
+      d.style.cssText="color:#15803d;font-weight:800;margin-top:6px";
+      pv.parentNode.parentNode.appendChild(d);
+    }
+  }catch(e){}
+}
+renderCart=function(){
+  pasangCbMsg827();
+  var el=document.getElementById("cartList");
+  if(el){
+    if(!CART.length){
+      el.innerHTML="<p class='small'>Keranjang masih kosong. Scroll dulu, siapa tahu ada yang lagi habis di rumah!</p>";
+    }else{
+      el.innerHTML=CART.map(function(c,i){
+        var cb=cbCart827(c);
+        return '<div class="cart-item"><img src="'+c.img+'" onerror="this.src=\'images/produk1.jpg\'">'
+          +'<div style="flex:1"><b>'+esc(c.nama)+'</b>'
+          +(c.varian?'<div class="small">'+esc(c.varian)+'</div>':'')
+          +'<div>'+rp(c.harga)+' x '+c.qty+' = <b>'+rp(c.harga*c.qty)+'</b></div>'
+          +(cb>0?'<div class="cbCart827">Cashback penjual -'+rp(cb)+'</div>':'')
+          +'</div><button class="btn btn-outline" onclick="CART.splice('+i+',1);renderCart()">Hapus</button></div>';
+      }).join("");
+    }
+  }
+  var sub=CART.reduce(function(s,c){return s+c.harga*c.qty;},0);
+  var cb=totalCb827();
+  var st=document.getElementById("subtotal");if(st)st.textContent=rp(sub);
+  var pv=document.getElementById("promoVal");if(pv)pv.textContent="-"+rp(cb);
+  var tb=document.getElementById("totalBayar");if(tb)tb.textContent=rp(sub-cb);
+  var msg=document.getElementById("cbMsg827");
+  if(msg)msg.textContent=cb>0?("Kamu hemat "+rp(cb)+" dari cashback penjual."):"";
+  var om=document.getElementById("ongkirVal");
+  var kir=document.getElementById("fKirim");
+  if(om)om.textContent=(kir&&kir.value.indexOf("Sameday")===0)?"Sameday sekota, ongkir atur di WA":"Konfirmasi admin di WA";
+  if(typeof validateCart==="function")validateCart();
+};
+try{
+  var fk=document.getElementById("fKirim");
+  if(fk)fk.addEventListener("change",function(){renderCart();});
+}catch(e){}
+
+/* ---- Checkout WA: rincian cashback per item, Pixel + webhook tetap jalan ---- */
+function pasangCheckout827(){
+  var btn=document.getElementById("waBtn");
+  if(!btn||btn.__v827)return;
+  btn.__v827=true;
+  btn.onclick=function(){
+    var v=(typeof validateCart==="function")?validateCart():{ok:false};
+    if(!v.ok){
+      if(!v.nama)document.getElementById("eNama").textContent="Wajib diisi";
+      if(!v.lok)document.getElementById("eLokasi").textContent="Wajib diisi";
+      if(!v.kir)document.getElementById("eKirim").textContent="Pilih 1 dulu";
+      if(!v.bay)document.getElementById("eBayar").textContent="Pilih 1 dulu";
+      var first=document.getElementById(!v.nama?"fNama":!v.lok?"fLokasi":!v.kir?"fKirim":"fBayar");
+      if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    var sub=CART.reduce(function(s,c){return s+c.harga*c.qty;},0);
+    var cb=totalCb827();
+    var baris=["Halo O-klin! Saya mau pesan:"];
+    CART.forEach(function(c){
+      baris.push("- "+c.nama+(c.varian?" ("+c.varian+")":"")+" x "+c.qty+" = "+rp(c.harga*c.qty));
+      var cbi=cbCart827(c);
+      if(cbi>0)baris.push("  Cashback penjual: -"+rp(cbi));
+    });
+    baris.push("Subtotal: "+rp(sub));
+    if(cb>0)baris.push("Cashback Penjual: -"+rp(cb));
+    baris.push("Total (belum ongkir): "+rp(sub-cb));
+    baris.push("Nama: "+v.nama);
+    baris.push("Lokasi Pengiriman: "+v.lok);
+    baris.push("Pengiriman: "+v.kir);
+    baris.push("Pembayaran: "+v.bay);
+    var eventId="checkout-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+    try{
+      if(window.fbq)fbq('track','InitiateCheckout',{
+        content_ids:CART.map(function(c){return String(c.id);}),
+        contents:CART.map(function(c){return{id:String(c.id),quantity:c.qty,item_price:c.harga};}),
+        content_type:'product',value:sub-cb,currency:'IDR',
+        num_items:CART.reduce(function(s,c){return s+c.qty;},0)
+      },{eventID:eventId});
+    }catch(e){}
+    var hook=(typeof SET!=="undefined"&&SET.webhook)?String(SET.webhook).trim():"";
+    if(/^https?:\/\//.test(hook)){
+      var payload=JSON.stringify({event:"InitiateCheckout",event_id:eventId,event_time:Math.floor(Date.now()/1000),value:sub-cb,currency:"IDR",contents:CART.map(function(c){return{id:String(c.id),quantity:c.qty,item_price:c.harga};}),nama:v.nama,lokasi:v.lok,pengiriman:v.kir,pembayaran:v.bay,promo:"",cashback:cb,url:location.href});
+      try{
+        if(navigator.sendBeacon)navigator.sendBeacon(hook,new Blob([payload],{type:"text/plain"}));
+        else fetch(hook,{method:"POST",body:payload,keepalive:true,mode:"no-cors"});
+      }catch(e){}
+    }
+    window.open("https://wa.me/"+SET.wa+"?text="+encodeURIComponent(baris.join("\n")),"_blank");
+  };
+}
+pasangCheckout827();
+setInterval(pasangCheckout827,800);
+
+/* ---- Editor: kolom Cashback Penjual per produk & banner ---- */
+function fieldCb827(prefix,i){
+  return '<div class="field cbField827"><label>Cashback Penjual</label>'
+    +'<div style="display:flex;gap:8px">'
+    +'<select id="'+prefix+'CbJenis'+i+'" style="flex:1"><option value="">Tidak ada</option><option value="rupiah">Rupiah (Rp)</option><option value="persen">Persen (%)</option></select>'
+    +'<input id="'+prefix+'CbNilai'+i+'" type="number" min="0" step="any" placeholder="Nilai" style="width:120px">'
+    +'</div><p class="small" style="margin:4px 0 0">Cashback dari penjual, langsung dipotong di total. Contoh Rupiah isi 2000, Persen isi 5. Tulis asal pengiriman dan aturan sameday penjual di deskripsi panjang.</p></div>';
+}
+function suntikEditor827(){
+  try{
+    [["produkEditor","p",PRODUCTS],["bannerEditor","b",BANNERS]].forEach(function(cfg){
+      var box=document.getElementById(cfg[0]);
+      if(!box)return;
+      box.querySelectorAll(":scope > .kartu").forEach(function(card,i){
+        if(card.querySelector(".cbField827"))return;
+        var it=(cfg[2]||[])[i];
+        var btn=card.querySelector("button.btn");
+        if(btn)btn.insertAdjacentHTML("beforebegin",fieldCb827(cfg[1],i));
+        else card.insertAdjacentHTML("beforeend",fieldCb827(cfg[1],i));
+        var sel=document.getElementById(cfg[1]+"CbJenis"+i);
+        var inp=document.getElementById(cfg[1]+"CbNilai"+i);
+        if(sel&&it)sel.value=it.cashbackJenis||"";
+        if(inp&&it)inp.value=it.cashbackNilai||"";
+      });
+    });
+  }catch(e){}
+}
+if(typeof buildEditors==="function"){
+  var __buildEditors827=buildEditors;
+  buildEditors=function(){__buildEditors827();suntikEditor827();};
+}
+function bacaCb827(prefix,i,it){
+  var j=document.getElementById(prefix+"CbJenis"+i);
+  var n=document.getElementById(prefix+"CbNilai"+i);
+  if(!j||!n||!it)return true;
+  var jenis=j.value;
+  var nilai=Math.max(0,parseFloat(n.value)||0);
+  if(!jenis)nilai=0;
+  var hargaEl=document.getElementById((prefix==="p"?"pHarga":"bHarga")+i);
+  var harga=hargaEl?(+hargaEl.value||0):(+it.harga||0);
+  var persen=(jenis==="persen")?nilai:((jenis==="rupiah"&&harga>0)?nilai/harga*100:0);
+  if(persen>30&&!confirm("Cashback ini lebih dari 30% harga. Yakin sudah benar, bukan salah ketik?"))return false;
+  it.cashbackJenis=jenis;
+  it.cashbackNilai=nilai;
+  return true;
+}
+if(typeof saveProd==="function"){
+  var __saveProd827=saveProd;
+  saveProd=function(i){if(!bacaCb827("p",i,PRODUCTS[i]))return;__saveProd827(i);};
+}
+if(typeof saveBanner==="function"){
+  var __saveBanner827=saveBanner;
+  saveBanner=function(i){if(!bacaCb827("b",i,BANNERS[i]))return;__saveBanner827(i);};
+}
+
+/* ---- Promo lama dimatikan total ---- */
+function matikanPromo827(){
+  try{
+    if(typeof PROMOS!=="undefined"&&PROMOS&&PROMOS.length)PROMOS=[];
+    var f=document.getElementById("promoKodeField827");
+    if(f)f.style.display="none";
+    document.querySelectorAll(".tab").forEach(function(t){
+      if((t.getAttribute("onclick")||"").indexOf("tPromo")>-1)t.style.display="none";
+    });
+  }catch(e){}
+}
+matikanPromo827();
+dekor827();
+suntikEditor827();
+try{renderCart();}catch(e){}
+setInterval(function(){matikanPromo827();dekor827();suntikEditor827();},1500);
+})();
+</script>
 </body></html>
