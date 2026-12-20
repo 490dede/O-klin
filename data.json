@@ -2,35 +2,22 @@
   "PRODUCTS": [
     {
       "id": 1,
-      "nama": "Deterjen Cair 450ml",
-      "harga": 35700,
-      "coret": 38000,
-      "singkat": "Bersih, wangi, hemat.",
-      "desk": "Deterjen cair kemasan 450ml, pas buat cucian harian keluarga maupun anak kos.\n\nTinggal tuang secukupnya, busanya pas, wanginya nempel di pakaian. Kemasan asli dari produsennya, bukan repack.\n\nKalau sekota dengan penjualnya, bisa sameday pakai ojek online pilihanmu atau antar mandiri, atur santai di WA 🏍️\nChat Admin dulu kalau mau sekalian tanya stok kebutuhan lain.\n\nAsal pengiriman dan aturan sameday bisa ditanyakan ke Admin di WA.",
-      "img": "images/1000187406.jpg",
+      "nama": "Super Clean Auper Hemat Deterjen Cair 450ml",
+      "harga": 22000,
+      "coret": 24700,
+      "singkat": "Super bersih, wangi & hemat.",
+      "desk": "Eco-Wash Liquid Detergent bahan 98% natural origin ingredients dengan kekuatan bahan nabati yang ampuh mengangkat noda membandel, namun tetap lembut untuk serat pakaian dan aman untuk kulit sensitif.\n\n🌱 Keunggulan Utama:\n\n✅ Plant-Based Formula\nSurfaktan dari tanaman, biodegradable & ramah lingkungan\n\n✅ 0% Toxic Chemicals\nBebas SLS/SLES, klorin (pemutih keras), dan paraben\n\n👶 Aman untuk Keluarga & Bayi\nMinim residu kimia, tidak memicu gatal atau alergi\n\n🌊 Easy Rinse\nBusa mudah dibilas, hemat air, tanpa rasa licin\n\n🙌 Gentle on Hands\nNyaman untuk cuci manual, tidak membuat tangan panas atau kasar\n\n🧪 Kandungan Unggulan:\n- Plant-Based Cleaning Agents – daya bersih tinggi & mudah terurai\n- Coco-Betaine – busa lembut dari kelapa, ramah kulit\n- Vegetable Glycerin – menjaga kelembutan kain & tangan\n- Natural Mineral Salt – pengental alami yang aman\n- Purified Water – air murni tersaring untuk kualitas higienis\n\n\n📌 Cara Pakai:\nMesin Cuci: 30–50 ml untuk 5–7 kg cucian\n\nCuci Tangan: 30 ml / 10 liter air, rendam 15–30 menit\n\nNoda Berat: Oleskan langsung ke noda sebelum dicuci\n\n\n💡 Kenapa Harus Necerel Eco-Wash?\nKarena detergen biasa sering meninggalkan residu kimia yang membuat kulit gatal dan tangan kasar. Necerel membersihkan tuntas dengan tetap menjaga kesehatan keluarga.\n\n🛒 Saatnya beralih ke detergen yang lebih aman & ramah lingkungan!\n\ndikirim dari: Malang, Jawa Timur\nSameday untuk pengiriman kab. Malang",
+      "img": "images/1000188322.jpg",
       "yt": "",
       "status": "Tersedia",
       "varianAktif": true,
       "varianTipe": "ukuran",
-      "varian": [
-        {
-          "nama": "450ml",
-          "harga": 32700
-        },
-        {
-          "nama": "900ml",
-          "harga": 12700
-        }
-      ],
+      "varian": [],
       "imgs": [
-        "images/1000187133.jpg",
-        "images/1000187132.jpg",
-        "images/1000187134.jpg",
-        "images/1000187131.jpg",
-        "images/1000187406.jpg"
+        "images/1000188323.jpg"
       ],
-      "cashbackJenis": "",
-      "cashbackNilai": 0
+      "cashbackJenis": "rupiah",
+      "cashbackNilai": 2000
     },
     {
       "id": 2,
@@ -281,5 +268,5 @@
     "closing": "Tenang, di O-klin belanjanya dibuat sesantai titip ke toko langganan. Lanjut ke bawah ya 👇",
     "catatan": "Catatan: O-klin adalah toko online yang membantu menjualkan produk berbagai produsen & supplier. Kemasan & produk dijaga tetap asli dari produsen/suppliernya."
   },
-  "IMG_VER": 1797689810651
+  "IMG_VER": 1797734575912
 }
