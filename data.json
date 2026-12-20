@@ -21,20 +21,24 @@
     },
     {
       "id": 2,
-      "nama": "Sabun Cuci Piring",
-      "harga": 15000,
-      "coret": 22000,
-      "singkat": "Kesat, busa melimpah.",
-      "desk": "Sabun cuci piring yang busanya melimpah dan cepat mengangkat lemak.\n\nPiring dan gelas kesat lagi, tangan tetap nyaman.\n\nChat Admin dulu kalau mau tanya ukuran yang tersedia.",
+      "nama": "Foam Pembersih Toilet 500ml | Pembersih WC ",
+      "harga": 48400,
+      "coret": 53000,
+      "singkat": "Bersihkan kerak bandel, kuman, bakteri",
+      "desk": "Foam Pembersih Toilet 500ml adalah solusi praktis untuk membersihkan WC dan toilet anda. Dengan busa lembut yang bekerja aktif, kotoran, noda membandel, dan bakteri dapat dibersihkan secara menyeluruh hingga ke bagian sulit dijangkau.\n\nKeunggulan Produk\n• Membantu membasmi kuman hingga 99.99%\n• Membuat toilet bersih higienis & mengkilap seperti baru\n• Busa lembut menempel lebih lama di permukaan\n• Aman digunakan untuk toilet duduk & jongkok\n• Aroma segar, membantu mengurangi bau tidak sedap\n\nCara Penggunaan\n• Semprotkan foam secukupnya ke permukaan toilet\n• Diamkan ±5–10 menit agar busa bekerja maksimal\n• Sikat Menyeluruh\n• Bilas dengan air hingga bersih\n\nSpesifikasi Produk\n• Nama Produk: GlowHome Foam Pembersih Toilet\n• Isi Bersih: 500 ml\n• Bentuk: Spray Foam\n• Fungsi: Pembersih WC / Toilet\n• Kemasan: Botol semprot ( Sudah termasuk Semprotan Nozle)",
       "img": "images/produk2.jpg",
       "yt": "",
-      "status": "Sembunyikan",
-      "imgs": [],
+      "status": "Tersedia",
+      "imgs": [
+        "images/aqmbkhs7-lbqshzfgmt_kcpx9csc52eof9khrnnyddw81urqpwpkocfe8ebmbritvkr5angprf2udh4ivcyeicamkjjb6tygwqofuklja8l2pcucxz8okyskrzqg1s0wvwwaktklgvyufdpesrv7emwbfnwudwex1bixax6g6dt2k1erpz4of9fo0k7quhgp.jpeg",
+        "images/aqpk6atb-lqwrdveh7hh8-xtbfublpgblmz7vdfeex4rsdidiqzuvclttpzlbv07neqg-hivlhrh5qq51yda6cbznzmey7fvqgaqhlmqjhxgstl5dl3iilkljcyawhub_1b3wwbdk4d6n13w0elbj36amvnxdqk3m2gafrtp_iduihhb0nhimm4s2xbypot2.jpeg",
+        "images/dari-gambar-ini---susun-ulang-dalam-rasio-169-deng-(3).webp"
+      ],
       "varianAktif": false,
       "varianTipe": "warna",
       "varian": [],
-      "cashbackJenis": "",
-      "cashbackNilai": 0
+      "cashbackJenis": "rupiah",
+      "cashbackNilai": 3000
     },
     {
       "id": 3,
@@ -268,5 +272,5 @@
     "closing": "Tenang, di O-klin belanjanya dibuat sesantai titip ke toko langganan. Lanjut ke bawah ya 👇",
     "catatan": "Catatan: O-klin adalah toko online yang membantu menjualkan produk berbagai produsen & supplier. Kemasan & produk dijaga tetap asli dari produsen/suppliernya."
   },
-  "IMG_VER": 1797734575912
+  "IMG_VER": 1797787714735
 }
