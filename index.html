@@ -1181,29 +1181,7 @@ function stub817(it,isB){
  +'<meta property="og:url" content="'+base817()+'bagikan/'+file+'">'
  +'<meta property="og:image" content="'+esc817(img)+'">'
  +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc817(img)+'">'
- +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script>
-
-
-<!-- ADD-ONLY V8.32: sinkron ringkasan keranjang. Listener input lama masih menunjuk renderCart versi promo, sehingga mengetik di form menimpa cashback jadi Rp0. Lapisan ini menulis ulang subtotal/cashback/total dari totalCb827. -->
-<script>
-(function(){
-function sinkron832(){
- try{
-  if(typeof CART==="undefined"||typeof totalCb827!=="function")return;
-  var sub=CART.reduce(function(s,c){return s+c.harga*c.qty;},0);
-  var cb=totalCb827();
-  var st=document.getElementById("subtotal");if(st)st.textContent=rp(sub);
-  var pv=document.getElementById("promoVal");if(pv)pv.textContent="-"+rp(cb);
-  var tb=document.getElementById("totalBayar");if(tb)tb.textContent=rp(sub-cb);
-  var msg=document.getElementById("cbMsg827");
-  if(msg)msg.textContent=cb>0?("Kamu hemat "+rp(cb)+" dari cashback penjual."):"";
- }catch(e){}
-}
-setInterval(sinkron832,400);sinkron832();
-window.__VERSI_LP="8.32";
-})();
-</script>
-</body></html>'};
+ +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script></body></html>'};
 }
 window.downloadBagikan=function(){
  var files=[];
@@ -1792,6 +1770,26 @@ setInterval(function(){matikanPromo827();dekor827();suntikEditor827();},1500);
 })();
 </script>
 
+<!-- ADD-ONLY V8.32: sinkron ringkasan keranjang. Listener input lama masih menunjuk renderCart versi promo, sehingga mengetik di form menimpa cashback jadi Rp0. Lapisan ini menulis ulang subtotal/cashback/total dari totalCb827. -->
+<script>
+(function(){
+function sinkron832(){
+ try{
+  if(typeof CART==="undefined"||typeof totalCb827!=="function")return;
+  var sub=CART.reduce(function(s,c){return s+c.harga*c.qty;},0);
+  var cb=totalCb827();
+  var st=document.getElementById("subtotal");if(st)st.textContent=rp(sub);
+  var pv=document.getElementById("promoVal");if(pv)pv.textContent="-"+rp(cb);
+  var tb=document.getElementById("totalBayar");if(tb)tb.textContent=rp(sub-cb);
+  var msg=document.getElementById("cbMsg827");
+  if(msg)msg.textContent=cb>0?("Kamu hemat "+rp(cb)+" dari cashback penjual."):"";
+ }catch(e){}
+}
+setInterval(sinkron832,400);sinkron832();
+window.__VERSI_LP="8.32";
+})();
+</script>
+
 <!-- ADD-ONLY V8.33: gambar di deskripsi panjang modal produk & banner. Tulis [gambar:images/namafile.jpg] di antara paragraf. -->
 <script>
 (function(){
@@ -1825,7 +1823,7 @@ function hint833(){
  });
 }
 setInterval(hint833,1200); hint833();
-window.__VERSI_LP="8.33";
+window.__VERSI_LP="8.34";
 })();
 </script>
 </body></html>
