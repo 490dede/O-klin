@@ -83,7 +83,7 @@
       "yt": "",
       "status": "Tersedia",
       "imgs": [],
-      "varianAktif": false,
+      "varianAktif": true,
       "varianTipe": "warna",
       "varian": [
         {
@@ -92,11 +92,15 @@
         },
         {
           "nama": "Pink",
-          "harga": 0
+          "harga": 48500
         },
         {
           "nama": "Hijau",
-          "harga": 0
+          "harga": 48500
+        },
+        {
+          "nama": "Ungu",
+          "harga": 48500
         }
       ],
       "cashbackJenis": "rupiah",
