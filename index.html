@@ -1182,6 +1182,60 @@ function stub817(it,isB){
  +'<meta property="og:image" content="'+esc817(img)+'">'
  +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc817(img)+'">'
  +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script>
+<!-- ADD-ONLY V8.38: ViewContent produk/banner ber-ID saat modal dibuka (sekali per item per kunjungan), URL & judul tab ikut modal, counter statis dan video placeholder disembunyikan. Scroll lama jadi event custom ScrollDepth. -->
+<script>
+(function(){
+ var vcSudah838={}, judulAwal838=document.title;
+ function hargaTampil838(it){
+   var el=document.getElementById("mPrice");
+   var n=el?parseInt(String(el.textContent).replace(/[^0-9]/g,""),10):0;
+   return n>0?n:(+it.harga||0);
+ }
+ function pasang838(){
+   if(typeof openModal!=="function"||openModal.__v838)return;
+   var asli=openModal;
+   openModal=function(id){
+     var r=asli.apply(this,arguments);
+     try{
+       var it=[].concat(typeof PRODUCTS!=="undefined"?PRODUCTS:[],typeof BANNERS!=="undefined"?BANNERS:[]).find(function(x){return x.id===id;});
+       if(it){
+         var isBanner=(typeof BANNERS!=="undefined")&&BANNERS.some(function(b){return b.id===id;});
+         document.title=it.nama+" - O-klin";
+         try{history.pushState({modal838:id},"",location.pathname+"?"+(isBanner?"banner=":"produk=")+id);}catch(e){}
+         if(!vcSudah838[id]&&window.fbq){
+           vcSudah838[id]=true;
+           var harga=hargaTampil838(it);
+           fbq('track','ViewContent',{content_ids:[String(it.id)],content_name:it.nama,content_type:'product',content_category:isBanner?'banner':'produk',contents:[{id:String(it.id),quantity:1,item_price:harga}],value:harga,currency:'IDR'});
+         }
+       }
+     }catch(e){}
+     return r;
+   };
+   openModal.__v838=true;
+ }
+ function pasangTutup838(){
+   if(typeof closeModal!=="function"||closeModal.__v838)return;
+   var asli=closeModal;
+   closeModal=function(){
+     var r=asli.apply(this,arguments);
+     try{
+       document.title=judulAwal838;
+       if(/[?&](produk|banner)=/.test(location.search))history.pushState({},"",location.pathname);
+     }catch(e){}
+     return r;
+   };
+   closeModal.__v838=true;
+ }
+ function bersih838(){
+   var vc=document.getElementById("viewCount");
+   if(vc&&vc.parentElement)vc.parentElement.style.display="none";
+   var vid=document.getElementById("solusiVideo");
+   if(vid&&(!vid.src||vid.src.indexOf("dQw4w9WgXcQ")>-1))vid.style.display="none";
+ }
+ pasang838();pasangTutup838();bersih838();
+ setInterval(function(){pasang838();pasangTutup838();bersih838();},800);
+})();
+</script>
 </body></html>'};
 }
 window.downloadBagikan=function(){
@@ -1876,64 +1930,19 @@ window.__VERSI_LP="8.34";
   window.__VERSI_LP="8.37";
 })();
 </script>
-<!-- ADD-ONLY V8.38: ViewContent produk/banner ber-ID saat modal dibuka (sekali per item per kunjungan), URL & judul tab ikut modal, counter statis dan video placeholder disembunyikan. Scroll lama jadi event custom ScrollDepth. -->
-<script>
-(function(){
- var vcSudah838={}, judulAwal838=document.title;
- function hargaTampil838(it){
-   var el=document.getElementById("mPrice");
-   var n=el?parseInt(String(el.textContent).replace(/[^0-9]/g,""),10):0;
-   return n>0?n:(+it.harga||0);
- }
- function pasang838(){
-   if(typeof openModal!=="function"||openModal.__v838)return;
-   var asli=openModal;
-   openModal=function(id){
-     var r=asli.apply(this,arguments);
-     try{
-       var it=[].concat(typeof PRODUCTS!=="undefined"?PRODUCTS:[],typeof BANNERS!=="undefined"?BANNERS:[]).find(function(x){return x.id===id;});
-       if(it){
-         var isBanner=(typeof BANNERS!=="undefined")&&BANNERS.some(function(b){return b.id===id;});
-         document.title=it.nama+" - O-klin";
-         try{history.pushState({modal838:id},"",location.pathname+"?"+(isBanner?"banner=":"produk=")+id);}catch(e){}
-         if(!vcSudah838[id]&&window.fbq){
-           vcSudah838[id]=true;
-           var harga=hargaTampil838(it);
-           fbq('track','ViewContent',{content_ids:[String(it.id)],content_name:it.nama,content_type:'product',content_category:isBanner?'banner':'produk',contents:[{id:String(it.id),quantity:1,item_price:harga}],value:harga,currency:'IDR'});
-         }
-       }
-     }catch(e){}
-     return r;
-   };
-   openModal.__v838=true;
- }
- function pasangTutup838(){
-   if(typeof closeModal!=="function"||closeModal.__v838)return;
-   var asli=closeModal;
-   closeModal=function(){
-     var r=asli.apply(this,arguments);
-     try{
-       document.title=judulAwal838;
-       if(/[?&](produk|banner)=/.test(location.search))history.pushState({},"",location.pathname);
-     }catch(e){}
-     return r;
-   };
-   closeModal.__v838=true;
- }
- function bersih838(){
-   var vc=document.getElementById("viewCount");
-   if(vc&&vc.parentElement)vc.parentElement.style.display="none";
-   var vid=document.getElementById("solusiVideo");
-   if(vid&&(!vid.src||vid.src.indexOf("dQw4w9WgXcQ")>-1))vid.style.display="none";
- }
- pasang838();pasangTutup838();bersih838();
- setInterval(function(){pasang838();pasangTutup838();bersih838();},800);
-})();
-</script>
 <script>/* V8.39-fix: fbp/fbc/user_agent untuk payload webhook CAPI */
 window.__cookie839=function(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';};
 window.__fbp839=function(){return window.__cookie839('_fbp');};
 window.__fbc839=function(){var c=window.__cookie839('_fbc');if(c)return c;try{var id=new URLSearchParams(location.search).get('fbclid');if(id)return 'fb.1.'+Date.now()+'.'+id;}catch(e){}return '';};
 window.__VERSI_LP="8.39";
+</script>
+<script>/* V8.40 debug Pixel: hanya tampil jika alamat ada ?debug=1 */
+(function(){if(location.search.indexOf('debug=1')<0)return;
+var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#111;color:#0f0;font:12px monospace;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all';
+document.body.appendChild(d);
+setInterval(function(){
+ var fbp=(document.cookie.match(/(?:^|; )_fbp=([^;]*)/)||[])[1]||'(kosong)';
+ d.textContent='DEBUG PIXEL\nSET.pixel: '+((typeof SET!=='undefined'&&SET.pixel)||'(kosong)')+'\nfbq ada: '+(typeof window.fbq)+'\nfbq loaded: '+!!(window.fbq&&window.fbq.loaded)+'\n_fbp: '+fbp+'\nURL: '+location.href;
+},700);})();
 </script>
 </body></html>
