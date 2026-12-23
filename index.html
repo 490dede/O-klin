@@ -1942,7 +1942,22 @@ var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;rig
 document.body.appendChild(d);
 setInterval(function(){
  var fbp=(document.cookie.match(/(?:^|; )_fbp=([^;]*)/)||[])[1]||'(kosong)';
- d.textContent='DEBUG PIXEL\nSET.pixel: '+((typeof SET!=='undefined'&&SET.pixel)||'(kosong)')+'\nfbq ada: '+(typeof window.fbq)+'\nfbq loaded: '+!!(window.fbq&&window.fbq.loaded)+'\n_fbp: '+fbp+'\nURL: '+location.href;
+ d.textContent='DEBUG PIXEL\nSET.pixel: '+((typeof SET!=='undefined'&&SET.pixel)||'(kosong)')+'\nPixel init: '+(window.__pixelInit842||'(belum)')+'\nfbq ada: '+(typeof window.fbq)+'\nfbq loaded: '+!!(window.fbq&&window.fbq.loaded)+'\n_fbp: '+fbp+'\nURL: '+location.href;
 },700);})();
+</script>
+<script>/* V8.42: Pixel init hanya dari data.json live, bukan simpanan browser lama */
+(function(){
+ try{ pixelSiap818=true; }catch(e){}
+ fetch("data.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+  var id=(d&&d.SET&&d.SET.pixel)?String(d.SET.pixel).trim():"";
+  if(!/^\d{5,}$/.test(id))return;
+  window.__pixelInit842=id;
+  if(!window.fbq){
+   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  }
+  fbq('init',id);
+  fbq('track','PageView');
+ }).catch(function(){});
+})();
 </script>
 </body></html>
