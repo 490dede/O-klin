@@ -1181,62 +1181,7 @@ function stub817(it,isB){
  +'<meta property="og:url" content="'+base817()+'bagikan/'+file+'">'
  +'<meta property="og:image" content="'+esc817(img)+'">'
  +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc817(img)+'">'
- +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script>
-<!-- ADD-ONLY V8.38: ViewContent produk/banner ber-ID saat modal dibuka (sekali per item per kunjungan), URL & judul tab ikut modal, counter statis dan video placeholder disembunyikan. Scroll lama jadi event custom ScrollDepth. -->
-<script>
-(function(){
- var vcSudah838={}, judulAwal838=document.title;
- function hargaTampil838(it){
-   var el=document.getElementById("mPrice");
-   var n=el?parseInt(String(el.textContent).replace(/[^0-9]/g,""),10):0;
-   return n>0?n:(+it.harga||0);
- }
- function pasang838(){
-   if(typeof openModal!=="function"||openModal.__v838)return;
-   var asli=openModal;
-   openModal=function(id){
-     var r=asli.apply(this,arguments);
-     try{
-       var it=[].concat(typeof PRODUCTS!=="undefined"?PRODUCTS:[],typeof BANNERS!=="undefined"?BANNERS:[]).find(function(x){return x.id===id;});
-       if(it){
-         var isBanner=(typeof BANNERS!=="undefined")&&BANNERS.some(function(b){return b.id===id;});
-         document.title=it.nama+" - O-klin";
-         try{history.pushState({modal838:id},"",location.pathname+"?"+(isBanner?"banner=":"produk=")+id);}catch(e){}
-         if(!vcSudah838[id]&&window.fbq){
-           vcSudah838[id]=true;
-           var harga=hargaTampil838(it);
-           fbq('track','ViewContent',{content_ids:[String(it.id)],content_name:it.nama,content_type:'product',content_category:isBanner?'banner':'produk',contents:[{id:String(it.id),quantity:1,item_price:harga}],value:harga,currency:'IDR'});
-         }
-       }
-     }catch(e){}
-     return r;
-   };
-   openModal.__v838=true;
- }
- function pasangTutup838(){
-   if(typeof closeModal!=="function"||closeModal.__v838)return;
-   var asli=closeModal;
-   closeModal=function(){
-     var r=asli.apply(this,arguments);
-     try{
-       document.title=judulAwal838;
-       if(/[?&](produk|banner)=/.test(location.search))history.pushState({},"",location.pathname);
-     }catch(e){}
-     return r;
-   };
-   closeModal.__v838=true;
- }
- function bersih838(){
-   var vc=document.getElementById("viewCount");
-   if(vc&&vc.parentElement)vc.parentElement.style.display="none";
-   var vid=document.getElementById("solusiVideo");
-   if(vid&&(!vid.src||vid.src.indexOf("dQw4w9WgXcQ")>-1))vid.style.display="none";
- }
- pasang838();pasangTutup838();bersih838();
- setInterval(function(){pasang838();pasangTutup838();bersih838();},800);
-})();
-</script>
-</body></html>'};
+ +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script></body></html>'};
 }
 window.downloadBagikan=function(){
  var files=[];
@@ -1928,6 +1873,61 @@ window.__VERSI_LP="8.34";
   }
   rapikan837(); setInterval(rapikan837,800);
   window.__VERSI_LP="8.37";
+})();
+</script>
+
+<!-- ADD-ONLY V8.38: ViewContent produk/banner ber-ID saat modal dibuka (sekali per item per kunjungan), URL & judul tab ikut modal, counter statis dan video placeholder disembunyikan. Scroll lama jadi event custom ScrollDepth. -->
+<script>
+(function(){
+ var vcSudah838={}, judulAwal838=document.title;
+ function hargaTampil838(it){
+   var el=document.getElementById("mPrice");
+   var n=el?parseInt(String(el.textContent).replace(/[^0-9]/g,""),10):0;
+   return n>0?n:(+it.harga||0);
+ }
+ function pasang838(){
+   if(typeof openModal!=="function"||openModal.__v838)return;
+   var asli=openModal;
+   openModal=function(id){
+     var r=asli.apply(this,arguments);
+     try{
+       var it=[].concat(typeof PRODUCTS!=="undefined"?PRODUCTS:[],typeof BANNERS!=="undefined"?BANNERS:[]).find(function(x){return x.id===id;});
+       if(it){
+         var isBanner=(typeof BANNERS!=="undefined")&&BANNERS.some(function(b){return b.id===id;});
+         document.title=it.nama+" - O-klin";
+         try{history.pushState({modal838:id},"",location.pathname+"?"+(isBanner?"banner=":"produk=")+id);}catch(e){}
+         if(!vcSudah838[id]&&window.fbq){
+           vcSudah838[id]=true;
+           var harga=hargaTampil838(it);
+           fbq('track','ViewContent',{content_ids:[String(it.id)],content_name:it.nama,content_type:'product',content_category:isBanner?'banner':'produk',contents:[{id:String(it.id),quantity:1,item_price:harga}],value:harga,currency:'IDR'});
+         }
+       }
+     }catch(e){}
+     return r;
+   };
+   openModal.__v838=true;
+ }
+ function pasangTutup838(){
+   if(typeof closeModal!=="function"||closeModal.__v838)return;
+   var asli=closeModal;
+   closeModal=function(){
+     var r=asli.apply(this,arguments);
+     try{
+       document.title=judulAwal838;
+       if(/[?&](produk|banner)=/.test(location.search))history.pushState({},"",location.pathname);
+     }catch(e){}
+     return r;
+   };
+   closeModal.__v838=true;
+ }
+ function bersih838(){
+   var vc=document.getElementById("viewCount");
+   if(vc&&vc.parentElement)vc.parentElement.style.display="none";
+   var vid=document.getElementById("solusiVideo");
+   if(vid&&(!vid.src||vid.src.indexOf("dQw4w9WgXcQ")>-1))vid.style.display="none";
+ }
+ pasang838();pasangTutup838();bersih838();
+ setInterval(function(){pasang838();pasangTutup838();bersih838();},800);
 })();
 </script>
 </body></html>
