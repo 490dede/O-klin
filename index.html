@@ -1855,4 +1855,24 @@ window.__VERSI_LP="8.34";
   }catch(e){}
 })();
 </script>
+
+<!-- ADD-ONLY V8.37: Rapikan Editor. Blok Cashback Penjual dipindah keluar dari kotak Varian (sebelumnya menyusup ke dalam dan menekan baris varian pertama sampai nama varian tidak terbaca). Baris varian dibuat tidak saling menekan. Kode lama tidak diubah/dihapus. -->
+<style>
+.varianIn92 .vRow{display:flex;gap:8px}
+.varianIn92 .vNama{flex:1 1 auto;min-width:0}
+.varianIn92 .vHarga{flex:0 0 110px;min-width:0}
+.cbField827{width:100%;box-sizing:border-box}
+</style>
+<script>
+(function(){
+  function rapikan837(){
+    document.querySelectorAll(".varianIn92 .cbField827").forEach(function(cb){
+      var blk=cb.closest(".varianIn92");
+      if(blk&&blk.parentNode) blk.parentNode.insertBefore(cb,blk.nextSibling);
+    });
+  }
+  rapikan837(); setInterval(rapikan837,800);
+  window.__VERSI_LP="8.37";
+})();
+</script>
 </body></html>
