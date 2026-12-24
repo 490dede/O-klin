@@ -249,8 +249,8 @@ document.getElementById("promoEditor").innerHTML=PROMOS.map((p,i)=>`<div class="
 function saveProd(i){let p=PRODUCTS[i];p.nama=document.getElementById("pNama"+i).value;p.harga=+document.getElementById("pHarga"+i).value||0;p.coret=+document.getElementById("pCoret"+i).value||0;p.singkat=document.getElementById("pSing"+i).value;p.desk=document.getElementById("pDesk"+i).value;p.img=document.getElementById("pImg"+i).value;p.yt=document.getElementById("pYT"+i).value;p.status=document.getElementById("pStat"+i).value;renderGrids();saveLocal();alert("Produk tersimpan di preview. Tekan Download data.json di atas, lalu upload data.json ke GitHub (Replace). Kalau ganti gambar, tekan juga Download Gambar Baru.")}
 function saveBanner(i){let p=BANNERS[i];p.nama=document.getElementById("bNama"+i).value;p.harga=+document.getElementById("bHarga"+i).value||0;p.coret=+document.getElementById("bCoret"+i).value||0;p.singkat=document.getElementById("bSing"+i).value;p.desk=document.getElementById("bDesk"+i).value;p.img=document.getElementById("bImg"+i).value;p.label=document.getElementById("bLabel"+i).value;p.yt=document.getElementById("bYT"+i).value;p.status=document.getElementById("bStat"+i).value;renderGrids();saveLocal();alert("Banner tersimpan di preview. Tekan Download data.json di atas, lalu upload ke GitHub (Replace). Kalau ganti gambar, tekan juga Download Gambar Baru.")}
 function savePromo(i){let p=PROMOS[i];p.judul=document.getElementById("prJudul"+i).value;p.kode=document.getElementById("prKode"+i).value;p.nilai=document.getElementById("prNilai"+i).value;p.desk=document.getElementById("prDesk"+i).value;p.aktif=document.getElementById("prAktif"+i).checked;renderPromos();saveLocal();alert("Promo tersimpan di preview. Tekan Download data.json di atas, lalu upload ke GitHub (Replace).")}
-function addProduct(){PRODUCTS.push({id:Date.now(),nama:"Produk Baru",harga:10000,coret:0,singkat:"Deskripsi singkat.",desk:"Deskripsi panjang.\n\nEnter 2x untuk paragraf baru.",img:"images/produk1.jpg",yt:"",status:"Tersedia"});buildEditors();renderGrids()}
-function addBanner(){BANNERS.push({id:Date.now(),nama:"Banner Baru",harga:10000,coret:0,singkat:"Deskripsi singkat.",desk:"Deskripsi panjang banner.",img:"images/banner1.jpg",yt:"",status:"Tersedia",label:"Lainnya"});buildEditors();renderGrids()}
+function addProduct(){PRODUCTS.push({id:Math.max(0,...PRODUCTS.map(p=>+p.id||0))+1,nama:"Produk Baru",harga:10000,coret:0,singkat:"Deskripsi singkat.",desk:"Deskripsi panjang.\n\nEnter 2x untuk paragraf baru.",img:"images/produk1.jpg",yt:"",status:"Tersedia"});buildEditors();renderGrids()}
+function addBanner(){BANNERS.push({id:Math.max(100,...BANNERS.map(b=>+b.id||0))+1,nama:"Banner Baru",harga:10000,coret:0,singkat:"Deskripsi singkat.",desk:"Deskripsi panjang banner.",img:"images/banner1.jpg",yt:"",status:"Tersedia",label:"Lainnya"});buildEditors();renderGrids()}
 function addPromo(){PROMOS.push({judul:"Promo Baru",kode:"BARU",nilai:"Diskon",desk:"Deskripsi promo.\n\nSyarat:\n- ...",aktif:true});buildEditors();renderPromos()}
 async function saveSettings(){SET.wa=document.getElementById("sWA").value;SET.pixel=document.getElementById("sPixel").value;SET.view=+document.getElementById("sView").value||50;SET.webhook=document.getElementById("sWebhook").value;SET.yt=document.getElementById("sYT").value;SET.email=document.getElementById("sEmail").value;let np=document.getElementById("sPassNew").value;if(np){window.__HASH=await sha256(np);alert("Password baru tersimpan sebagai hash. Catat password baru itu. Download HTML Baru untuk file final.")}try{let _sv=document.getElementById("solusiVideo");if(_sv)_sv.src="https://www.youtube.com/embed/"+SET.yt}catch(e){}document.getElementById("pixelStatus").textContent=SET.pixel?"Pixel Aktif":"Pixel Belum Diisi";saveLocal();alert("Setting tersimpan.")}
 function saveLocal(){try{localStorage.setItem("oklin_data",JSON.stringify({PRODUCTS,BANNERS,PROMOS,PAIN,SOLUSI,SET,hookT:document.getElementById("hookTitle").textContent,hookD:document.getElementById("hookDesc").textContent}))}catch(e){}}
@@ -1958,6 +1958,38 @@ setInterval(function(){
   fbq('init',id);
   fbq('track','PageView');
  }).catch(function(){});
+})();
+</script>
+<script>/* V8.44: pengingat alur produk/banner baru */
+(function(){var a=window.addProduct,b=window.addBanner;
+function ingat(){setTimeout(function(){alert("Item baru ditambahkan. Urutan wajib: 1) Isi nama, harga, deskripsi singkat, pilih gambar. 2) Simpan, Download data.json, upload replace. 3) Upload gambar ke folder images/. 4) Tap Download File Bagikan, upload file produk/banner barunya ke folder bagikan/. Bagikan ke Facebook sesudah langkah 4, sebelumnya preview akan kosong.");},300);}
+if(a)window.addProduct=function(){a();ingat();};
+if(b)window.addBanner=function(){b();ingat();};
+})();
+</script>
+<script>/* V8.45: bagikan cek file bagikan dulu, belum ada pakai link produk langsung */
+(function(){
+ var asli=window.doShare; if(!asli)return;
+ window.doShare=function(plat,scope){
+  if(scope==="lp")return asli(plat,scope);
+  var url=shareUrlFor(scope);
+  var win=null;
+  if(plat==="whatsapp"||plat==="facebook"||plat==="telegram"||plat==="x"){try{win=window.open("about:blank","_blank");}catch(e){}}
+  fetch(url.split("?")[0],{method:"HEAD",cache:"no-store"}).then(function(r){
+   if(r.ok){ if(win)win.close(); asli(plat,scope); return; }
+   throw new Error("belum ada");
+  }).catch(function(){
+   var isB=(typeof BANNERS!=="undefined")&&BANNERS.some(function(b){return b.id===scope});
+   var cadangan=baseUrl()+"?"+(isB?"banner=":"produk=")+scope;
+   var txt=titleFor(scope);
+   var u=encodeURIComponent(cadangan), t=encodeURIComponent(txt+" "+cadangan);
+   var tujuan=plat==="whatsapp"?"https://wa.me/?text="+t:plat==="facebook"?"https://www.facebook.com/sharer/sharer.php?u="+u:plat==="telegram"?"https://t.me/share/url?url="+u+"&text="+encodeURIComponent(txt):plat==="x"?"https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+u:"";
+   if(tujuan&&win){win.location.href=tujuan;}
+   else if(navigator.share){navigator.share({title:txt,url:cadangan}).catch(function(){});}
+   else if(navigator.clipboard){navigator.clipboard.writeText(cadangan);alert("Link tersalin: "+cadangan);}
+   else alert("Salin link ini: "+cadangan);
+  });
+ };
 })();
 </script>
 </body></html>
