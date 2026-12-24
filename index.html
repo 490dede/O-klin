@@ -1173,11 +1173,9 @@ function stub817(it,isB){
  return {name:file,isi:'<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>'+esc817(judul)+'</title>'
  +'<meta property="og:type" content="product"><meta property="og:title" content="'+esc817(judul)+'">'
  +'<meta property="og:description" content="'+esc817(it.singkat||"")+'">'
- +base817()+'bagikan/'+file+'">'
  +'<meta property="og:image" content="'+esc817(img)+'">'
  +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc817(img)+'">'
- +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script>
-</body></html>'};
+ +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")</script></body></html>'};
 }
 window.downloadBagikan=function(){
  var files=[];
@@ -1983,6 +1981,29 @@ if(b)window.addBanner=function(){b();ingat();};
    else if(navigator.share){navigator.share({title:txt,url:cadangan}).catch(function(){});}
    else if(navigator.clipboard){navigator.clipboard.writeText(cadangan);alert("Link tersalin: "+cadangan);}
    else alert("Salin link ini: "+cadangan);
+  });
+ };
+})();
+</script>
+<script>/* V8.47: Download File Bagikan hanya yang belum ada / berubah di GitHub */
+(function(){
+ window.downloadBagikan=function(){
+  var items=[];
+  (typeof PRODUCTS!=="undefined"?PRODUCTS:[]).forEach(function(p){items.push(stub817(p,false));});
+  (typeof BANNERS!=="undefined"?BANNERS:[]).forEach(function(b){items.push(stub817(b,true));});
+  if(!items.length){alert("Data produk/banner belum terbaca.");return;}
+  var perlu=[],selesai=0;
+  items.forEach(function(f){
+   fetch("bagikan/"+f.name+"?cek="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+    if(t.replace(/\s+/g,"")!==f.isi.replace(/\s+/g,""))perlu.push(f);
+   }).catch(function(){perlu.push(f);}).finally(function(){
+    selesai++;
+    if(selesai===items.length){
+     if(!perlu.length){alert("Semua file bagikan di GitHub sudah sama dengan data saat ini. Tidak ada yang perlu di-upload.");return;}
+     perlu.forEach(function(f,i){setTimeout(function(){dlBlob(f.name,new Blob([f.isi],{type:"text/html"}));},i*700);});
+     alert(perlu.length+" file bagikan terdownload: "+perlu.map(function(f){return f.name;}).join(", ")+". Upload ke folder bagikan/ di GitHub, replace kalau ditanya, lalu commit.");
+    }
+   });
   });
  };
 })();
