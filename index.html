@@ -1175,45 +1175,7 @@ function stub817(it,isB){
  +'<meta property="og:description" content="'+esc817(it.singkat||"")+'">'
  +'<meta property="og:image" content="'+esc817(img)+'">'
  +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc817(img)+'">'
- +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script><script>/* V8.49: perbaikan Download File Bagikan selektif, mandiri */
-(function(){
-function esc849(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function base849(){var b=location.href.split("?")[0].split("#")[0].replace(/index\.html$/,"");if(b.slice(-1)!=="/")b+="/";return b;}
-function stub849(it,isB){
- var toko=(document.querySelector(".logo")?document.querySelector(".logo").textContent.trim():"")||document.title;
- var judul=it.nama+" - "+toko;
- var img=it.img||""; if(img && !/^https?:\/\//.test(img)) img=base849()+img.replace(/^\//,"");
- var file=(isB?"banner-":"produk-")+it.id+".html";
- var tujuan="../?"+(isB?"banner=":"produk=")+it.id;
- return {name:file,isi:'<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>'+esc849(judul)+'</title>'
- +'<meta property="og:type" content="product"><meta property="og:title" content="'+esc849(judul)+'">'
- +'<meta property="og:description" content="'+esc849(it.singkat||"")+'">'
- +'<meta property="og:image" content="'+esc849(img)+'">'
- +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc849(img)+'">'
  +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script></body></html>'};
-}
-window.downloadBagikan=function(){
- var items=[];
- (typeof PRODUCTS!=="undefined"?PRODUCTS:[]).forEach(function(p){items.push(stub849(p,false));});
- (typeof BANNERS!=="undefined"?BANNERS:[]).forEach(function(b){items.push(stub849(b,true));});
- if(!items.length){alert("Data produk/banner belum terbaca.");return;}
- var perlu=[],selesai=0;
- items.forEach(function(f){
-  fetch("bagikan/"+f.name+"?cek="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
-   if(t.replace(/\s+/g,"")!==f.isi.replace(/\s+/g,""))perlu.push(f);
-  }).catch(function(){perlu.push(f);}).finally(function(){
-   selesai++;
-   if(selesai===items.length){
-    if(!perlu.length){alert("Semua file bagikan di GitHub sudah sama dengan data saat ini. Tidak ada yang perlu di-upload.");return;}
-    perlu.forEach(function(f,i){setTimeout(function(){dlBlob(f.name,new Blob([f.isi],{type:"text/html"}));},i*700);});
-    alert(perlu.length+" file bagikan terdownload: "+perlu.map(function(f){return f.name;}).join(", ")+". Upload ke folder bagikan/ di GitHub, replace kalau ditanya, lalu commit.");
-   }
-  });
- });
-};
-})();
-</script>
-</body></html>'};
 }
 window.downloadBagikan=function(){
  var files=[];
@@ -2044,6 +2006,44 @@ if(b)window.addBanner=function(){b();ingat();};
    });
   });
  };
+})();
+</script>
+<script>/* V8.49: perbaikan Download File Bagikan selektif, mandiri */
+(function(){
+function esc849(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function base849(){var b=location.href.split("?")[0].split("#")[0].replace(/index\.html$/,"");if(b.slice(-1)!=="/")b+="/";return b;}
+function stub849(it,isB){
+ var toko=(document.querySelector(".logo")?document.querySelector(".logo").textContent.trim():"")||document.title;
+ var judul=it.nama+" - "+toko;
+ var img=it.img||""; if(img && !/^https?:\/\//.test(img)) img=base849()+img.replace(/^\//,"");
+ var file=(isB?"banner-":"produk-")+it.id+".html";
+ var tujuan="../?"+(isB?"banner=":"produk=")+it.id;
+ return {name:file,isi:'<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>'+esc849(judul)+'</title>'
+ +'<meta property="og:type" content="product"><meta property="og:title" content="'+esc849(judul)+'">'
+ +'<meta property="og:description" content="'+esc849(it.singkat||"")+'">'
+ +'<meta property="og:image" content="'+esc849(img)+'">'
+ +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc849(img)+'">'
+ +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script></body></html>'};
+}
+window.downloadBagikan=function(){
+ var items=[];
+ (typeof PRODUCTS!=="undefined"?PRODUCTS:[]).forEach(function(p){items.push(stub849(p,false));});
+ (typeof BANNERS!=="undefined"?BANNERS:[]).forEach(function(b){items.push(stub849(b,true));});
+ if(!items.length){alert("Data produk/banner belum terbaca.");return;}
+ var perlu=[],selesai=0;
+ items.forEach(function(f){
+  fetch("bagikan/"+f.name+"?cek="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+   if(t.replace(/\s+/g,"")!==f.isi.replace(/\s+/g,""))perlu.push(f);
+  }).catch(function(){perlu.push(f);}).finally(function(){
+   selesai++;
+   if(selesai===items.length){
+    if(!perlu.length){alert("Semua file bagikan di GitHub sudah sama dengan data saat ini. Tidak ada yang perlu di-upload.");return;}
+    perlu.forEach(function(f,i){setTimeout(function(){dlBlob(f.name,new Blob([f.isi],{type:"text/html"}));},i*700);});
+    alert(perlu.length+" file bagikan terdownload: "+perlu.map(function(f){return f.name;}).join(", ")+". Upload ke folder bagikan/ di GitHub, replace kalau ditanya, lalu commit.");
+   }
+  });
+ });
+};
 })();
 </script>
 </body></html>
