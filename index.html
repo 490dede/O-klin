@@ -898,12 +898,7 @@ var PLAT=[
  {k:"tiktok",t:"Tiktok",c:"#000000",svg:'<path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4.2-1.3v6.6c0 3.5-2.5 5.8-5.7 5.8A5.6 5.6 0 0 1 5.1 15c0-3.2 2.7-5.7 6.1-5.5v3.2c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1.1 2.6-2.9V3h3.3z"/>'}
 ];
 function baseUrl(){ return location.href.split("?")[0].split("#")[0]; }
-function shareUrlFor(scope){
-  if(scope==="lp") return baseUrl()+"?v=831";
-  var isB = (typeof BANNERS!=="undefined") && BANNERS.some(function(b){return b.id===scope});
-  return baseUrl().replace(/index\.html$/,"")+"bagikan/"+(isB?"banner-":"produk-")+scope+".html?v=831";
-}
-function titleFor(scope){
+function shareUrlFor(scope){ if(scope==="lp") return baseUrl()+"?v=846"; var isB=(typeof BANNERS!=="undefined")&&BANNERS.some(function(b){return b.id===scope}); var it=[].concat(typeof PRODUCTS!=="undefined"?PRODUCTS:[],typeof BANNERS!=="undefined"?BANNERS:[]).find(function(x){return x.id===scope}); var s=it?(it.nama+"|"+it.img+"|"+(it.singkat||"")):""; var hash=0; for(var i=0;i<s.length;i++){hash=((hash<<5)-hash+s.charCodeAt(i))|0;} return baseUrl().replace(/index\.html$/,"")+"bagikan/"+(isB?"banner-":"produk-")+scope+".html?v=846"+Math.abs(hash); } function titleFor(scope){
   if(scope==="lp") return document.title;
   var it=[].concat(typeof PRODUCTS!=="undefined"?PRODUCTS:[],typeof BANNERS!=="undefined"?BANNERS:[]).find(function(x){return x.id===scope});
   return it ? (it.nama+" - O-klin") : document.title;
@@ -1178,7 +1173,7 @@ function stub817(it,isB){
  return {name:file,isi:'<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>'+esc817(judul)+'</title>'
  +'<meta property="og:type" content="product"><meta property="og:title" content="'+esc817(judul)+'">'
  +'<meta property="og:description" content="'+esc817(it.singkat||"")+'">'
- +'<meta property="og:url" content="'+base817()+'bagikan/'+file+'">'
+ +base817()+'bagikan/'+file+'">'
  +'<meta property="og:image" content="'+esc817(img)+'">'
  +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc817(img)+'">'
  +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script>
