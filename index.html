@@ -1270,7 +1270,7 @@ function pasangCheckout818(){
   track818('InitiateCheckout',{content_ids:CART.map(function(c){return String(c.id);}),contents:isiKeranjang818(),content_type:'product',value:sub-cp.disc,currency:'IDR',num_items:CART.reduce(function(s,c){return s+c.qty;},0)},eventId);
   var hook=(typeof SET!=="undefined"&&SET.webhook)?String(SET.webhook).trim():"";
   if(/^https?:\/\//.test(hook)){
-   var payload=JSON.stringify({event:"InitiateCheckout",event_id:eventId,event_time:Math.floor(Date.now()/1000),value:sub-cp.disc,currency:"IDR",contents:isiKeranjang818(),nama:v.nama,lokasi:v.lok,pengiriman:v.kir,pembayaran:v.bay,promo:kode,url:location.href,fbp:window.__fbp839(),fbc:window.__fbc839(),user_agent:navigator.userAgent});
+   var payload=JSON.stringify({event:"InitiateCheckout",toko:"O-klin",pesan:baris.join("\n"),event_id:eventId,event_time:Math.floor(Date.now()/1000),value:sub-cp.disc,currency:"IDR",contents:isiKeranjang818(),nama:v.nama,lokasi:v.lok,pengiriman:v.kir,pembayaran:v.bay,promo:kode,url:location.href,fbp:window.__fbp839(),fbc:window.__fbc839(),user_agent:navigator.userAgent});
    try{if(navigator.sendBeacon)navigator.sendBeacon(hook,new Blob([payload],{type:"text/plain"}));else fetch(hook,{method:"POST",body:payload,keepalive:true,mode:"no-cors"});}catch(e){}
   }
   window.open("https://wa.me/"+SET.wa+"?text="+encodeURIComponent(baris.join("\n")),"_blank");
@@ -1678,7 +1678,7 @@ function pasangCheckout827(){
     }catch(e){}
     var hook=(typeof SET!=="undefined"&&SET.webhook)?String(SET.webhook).trim():"";
     if(/^https?:\/\//.test(hook)){
-      var payload=JSON.stringify({event:"InitiateCheckout",event_id:eventId,event_time:Math.floor(Date.now()/1000),value:sub-cb,currency:"IDR",contents:CART.map(function(c){return{id:String(c.id),quantity:c.qty,item_price:c.harga};}),nama:v.nama,lokasi:v.lok,pengiriman:v.kir,pembayaran:v.bay,promo:"",cashback:cb,url:location.href,fbp:window.__fbp839(),fbc:window.__fbc839(),user_agent:navigator.userAgent});
+      var payload=JSON.stringify({event:"InitiateCheckout",toko:"O-klin",pesan:baris.join("\n"),event_id:eventId,event_time:Math.floor(Date.now()/1000),value:sub-cb,currency:"IDR",contents:CART.map(function(c){return{id:String(c.id),quantity:c.qty,item_price:c.harga};}),nama:v.nama,lokasi:v.lok,pengiriman:v.kir,pembayaran:v.bay,promo:"",cashback:cb,url:location.href,fbp:window.__fbp839(),fbc:window.__fbc839(),user_agent:navigator.userAgent});
       try{
         if(navigator.sendBeacon)navigator.sendBeacon(hook,new Blob([payload],{type:"text/plain"}));
         else fetch(hook,{method:"POST",body:payload,keepalive:true,mode:"no-cors"});
@@ -1873,7 +1873,7 @@ window.__VERSI_LP="8.34";
 window.__cookie839=function(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';};
 window.__fbp839=function(){return window.__cookie839('_fbp');};
 window.__fbc839=function(){var c=window.__cookie839('_fbc');if(c)return c;try{var id=new URLSearchParams(location.search).get('fbclid');if(id)return 'fb.1.'+Date.now()+'.'+id;}catch(e){}return '';};
-window.__VERSI_LP="8.39";
+window.__VERSI_LP="8.40";
 </script>
 <!-- ADD-ONLY V8.38: ViewContent produk/banner ber-ID saat modal dibuka (sekali per item per kunjungan), URL & judul tab ikut modal, counter statis dan video placeholder disembunyikan. Scroll lama jadi event custom ScrollDepth. -->
 <script>
