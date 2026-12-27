@@ -2127,4 +2127,46 @@ setInterval(pasang853,800);pasang853();
 window.__VERSI_LP="8.53";
 })();
 </script>
+
+<script>/* V8.54: link bagikan item pertama yang ada gambarnya diselipkan di akhir pesan checkout WA, supaya WhatsApp bisa menampilkan kartu preview og-image produk. Pesan webhook ke Make, Pixel, dan isi pesanan tidak diubah. Tombol Bagikan tidak disentuh. */
+(function(){
+ var openAsli854=window.open;
+ if(!openAsli854||window.__v854)return;
+ window.__v854=true;
+ function item854(id){
+  try{return (typeof PRODUCTS!=="undefined"?PRODUCTS:[]).concat(typeof BANNERS!=="undefined"?BANNERS:[]).find(function(x){return String(x.id)===String(id);});}catch(e){return null;}
+ }
+ function link854(){
+  try{
+   var cart=(typeof CART!=="undefined"&&CART)?CART:[];
+   if(!cart.length)return "";
+   var pilih=null;
+   for(var i=0;i<cart.length;i++){var it=item854(cart[i].id);if(it&&it.img&&String(it.img).trim()){pilih=cart[i];break;}}
+   if(!pilih)pilih=cart[0];
+   if(typeof shareUrlFor==="function")return shareUrlFor(pilih.id);
+   var base=location.href.split("?")[0].split("#")[0].replace(/index\.html$/,"");
+   if(base.slice(-1)!=="/")base+="/";
+   var isB=(typeof BANNERS!=="undefined")&&BANNERS.some(function(b){return String(b.id)===String(pilih.id);});
+   return base+"bagikan/"+(isB?"banner-":"produk-")+pilih.id+".html";
+  }catch(e){return "";}
+ }
+ window.open=function(url,target,features){
+  try{
+   if(typeof url==="string"&&/^https:\/\/wa\.me\/\d+\?text=/.test(url)){
+    var u=new URL(url);
+    var teks=u.searchParams.get("text")||"";
+    if(teks.indexOf("Halo O-klin! Saya mau pesan:")===0&&teks.indexOf("bagikan/")===-1){
+     var link=link854();
+     if(link){
+      teks+="\n\nLihat di sini:\n"+link;
+      url="https://wa.me/"+u.pathname.replace(/^\//,"")+"?text="+encodeURIComponent(teks);
+     }
+    }
+   }
+  }catch(e){}
+  return openAsli854.call(window,url,target,features);
+ };
+ window.__VERSI_LP="8.54";
+})();
+</script>
 </body></html>
