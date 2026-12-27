@@ -1175,7 +1175,37 @@ function stub817(it,isB){
  +'<meta property="og:description" content="'+esc817(it.singkat||"")+'">'
  +'<meta property="og:image" content="'+esc817(img)+'">'
  +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc817(img)+'">'
- +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script></body></html>'};
+ +'<meta http-equiv="refresh" content="0;url='+tujuan+'"></head><body><script>location.replace("'+tujuan+'")<\/script>
+<script>/* V8.50: sinkron ringkasan keranjang diperbaiki. Lapisan V8.32 tidak pernah jalan karena totalCb827 terkunci di dalam IIFE V8.27, sehingga listener lama bisa menimpa label Cashback Penjual jadi -Rp0 padahal pesan hemat tetap tampil. Lapisan ini menghitung cashback dengan rumus yang sama persis seperti V8.27 dan menulis ulang subtotal, cashback, total, dan pesan hemat. UI pembeli, checkout, Pixel, dan webhook tidak diubah. */
+(function(){
+function item850(id){try{return (typeof PRODUCTS!=="undefined"?PRODUCTS:[]).concat(typeof BANNERS!=="undefined"?BANNERS:[]).find(function(x){return String(x.id)===String(id);});}catch(e){return null;}}
+function cbPerUnit850(harga,it){
+  harga=+harga||0;
+  if(!it||harga<=0)return 0;
+  var n=Math.max(0,parseFloat(it.cashbackNilai)||0);
+  if(!(it.cashbackJenis==="rupiah"||it.cashbackJenis==="persen")||n<=0)return 0;
+  var cb=(it.cashbackJenis==="persen")?Math.floor(harga*n/100/100)*100:n;
+  return Math.min(harga,Math.max(0,cb));
+}
+function totalCb850(){try{return (typeof CART!=="undefined"?CART:[]).reduce(function(s,c){return s+cbPerUnit850(c.harga,item850(c.id))*(+c.qty||0);},0);}catch(e){return 0;}}
+window.totalCb827=totalCb850;
+function sinkron850(){
+  try{
+    if(typeof CART==="undefined"||typeof rp!=="function")return;
+    var sub=CART.reduce(function(s,c){return s+c.harga*c.qty;},0);
+    var cb=totalCb850();
+    var st=document.getElementById("subtotal");if(st)st.textContent=rp(sub);
+    var pv=document.getElementById("promoVal");if(pv)pv.textContent="-"+rp(cb);
+    var tb=document.getElementById("totalBayar");if(tb)tb.textContent=rp(sub-cb);
+    var msg=document.getElementById("cbMsg827");
+    if(msg)msg.textContent=cb>0?("Kamu hemat "+rp(cb)+" dari cashback penjual."):"";
+  }catch(e){}
+}
+setInterval(sinkron850,400);sinkron850();
+window.__VERSI_LP="8.50";
+})();
+</script>
+</body></html>'};
 }
 window.downloadBagikan=function(){
  var files=[];
