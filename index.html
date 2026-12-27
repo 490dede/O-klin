@@ -2076,4 +2076,71 @@ window.downloadBagikan=function(){
 };
 })();
 </script>
+
+<script>/* V8.52: file bagikan meneruskan parameter iklan (ad_id, adset_id, campaign_id, utm_*, fbclid, dan parameter lain) saat redirect ke LP. Parameter produk/banner lama dibuang supaya tidak bentrok dengan tujuan file bagikan. Meta refresh hanya di dalam noscript, supaya tidak mendahului script dan membuang parameter. Og title/description/image tidak diubah. Lapisan sinkron cashback juga ditaruh di sini karena lapisan V8.50 tersisip di dalam teks stub bagikan sehingga tidak jalan di LP. UI pembeli, checkout, Pixel, dan webhook tidak diubah. */
+(function(){
+function esc852(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function base852(){var b=location.href.split("?")[0].split("#")[0].replace(/index\.html$/,"");if(b.slice(-1)!=="/")b+="/";return b;}
+function stub852(it,isB){
+ var toko=(document.querySelector(".logo")?document.querySelector(".logo").textContent.trim():"")||document.title;
+ var judul=it.nama+" - "+toko;
+ var img=it.img||""; if(img && !/^https?:\/\//.test(img)) img=base852()+img.replace(/^\//,"");
+ var file=(isB?"banner-":"produk-")+it.id+".html";
+ var tujuan="../?"+(isB?"banner=":"produk=")+it.id;
+ return {name:file,isi:'<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>'+esc852(judul)+'</title>'
+ +'<meta property="og:type" content="product"><meta property="og:title" content="'+esc852(judul)+'">'
+ +'<meta property="og:description" content="'+esc852(it.singkat||"")+'">'
+ +'<meta property="og:image" content="'+esc852(img)+'">'
+ +'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+esc852(img)+'">'
+ +'<noscript><meta http-equiv="refresh" content="0;url='+tujuan+'"></noscript></head><body>'
+ +'<a id="lanjut" href="'+tujuan+'">Membuka halaman...</a>'
+ +'<script>(function(){var t="'+tujuan+'";var q=location.search.replace(/^\\?/,"").split("&").filter(function(p){if(!p)return false;var k=p.split("=")[0];try{k=decodeURIComponent(k.replace(/\\+/g," "));}catch(e){}return k!=="produk"&&k!=="banner";}).join("&");if(q)t+="&"+q;if(location.hash)t+=location.hash;var a=document.getElementById("lanjut");if(a)a.href=t;location.replace(t);})();<\/script></body></html>'};
+}
+window.downloadBagikan=function(){
+ var items=[];
+ (typeof PRODUCTS!=="undefined"?PRODUCTS:[]).forEach(function(p){items.push(stub852(p,false));});
+ (typeof BANNERS!=="undefined"?BANNERS:[]).forEach(function(b){items.push(stub852(b,true));});
+ if(!items.length){alert("Data produk/banner belum terbaca.");return;}
+ var perlu=[],selesai=0;
+ items.forEach(function(f){
+  fetch("bagikan/"+f.name+"?cek="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+   if(t.replace(/\s+/g,"")!==f.isi.replace(/\s+/g,""))perlu.push(f);
+  }).catch(function(){perlu.push(f);}).finally(function(){
+   selesai++;
+   if(selesai===items.length){
+    if(!perlu.length){alert("Semua file bagikan di GitHub sudah sama dengan data saat ini. Tidak ada yang perlu di-upload.");return;}
+    perlu.forEach(function(f,i){setTimeout(function(){dlBlob(f.name,new Blob([f.isi],{type:"text/html"}));},i*700);});
+    alert(perlu.length+" file bagikan terdownload: "+perlu.map(function(f){return f.name;}).join(", ")+". Upload SEMUA file itu ke folder bagikan/ di GitHub, replace kalau ditanya, lalu commit.");
+   }
+  });
+ });
+};
+/* sinkron ringkasan keranjang / cashback, sama seperti lapisan V8.50 */
+function item852(id){try{return (typeof PRODUCTS!=="undefined"?PRODUCTS:[]).concat(typeof BANNERS!=="undefined"?BANNERS:[]).find(function(x){return String(x.id)===String(id);});}catch(e){return null;}}
+function cbPerUnit852(harga,it){
+  harga=+harga||0;
+  if(!it||harga<=0)return 0;
+  var n=Math.max(0,parseFloat(it.cashbackNilai)||0);
+  if(!(it.cashbackJenis==="rupiah"||it.cashbackJenis==="persen")||n<=0)return 0;
+  var cb=(it.cashbackJenis==="persen")?Math.floor(harga*n/100/100)*100:n;
+  return Math.min(harga,Math.max(0,cb));
+}
+function totalCb852(){try{return (typeof CART!=="undefined"?CART:[]).reduce(function(s,c){return s+cbPerUnit852(c.harga,item852(c.id))*(+c.qty||0);},0);}catch(e){return 0;}}
+window.totalCb827=totalCb852;
+function sinkron852(){
+  try{
+    if(typeof CART==="undefined"||typeof rp!=="function")return;
+    var sub=CART.reduce(function(s,c){return s+c.harga*c.qty;},0);
+    var cb=totalCb852();
+    var st=document.getElementById("subtotal");if(st)st.textContent=rp(sub);
+    var pv=document.getElementById("promoVal");if(pv)pv.textContent="-"+rp(cb);
+    var tb=document.getElementById("totalBayar");if(tb)tb.textContent=rp(sub-cb);
+    var msg=document.getElementById("cbMsg827");
+    if(msg)msg.textContent=cb>0?("Kamu hemat "+rp(cb)+" dari cashback penjual."):"";
+  }catch(e){}
+}
+setInterval(sinkron852,400);sinkron852();
+window.__VERSI_LP="8.52";
+})();
+</script>
 </body></html>
